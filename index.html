@@ -1,1578 +1,579 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="scroll-smooth">
+<html lang="fa" dir="rtl" data-theme="dark" data-accent="cyan" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mehrsam Codes | AI & Cloud Native Backend Engineer</title>
-  <meta name="description" content="Personal portfolio of Mehrsam — Backend Engineer specializing in AI, Machine Learning, Laravel, Cloud Native Infrastructure, Docker, Kubernetes, and Go." />
+  <title>Mehrsam Codes | 3D AI & Cloud Native Backend</title>
+  <meta name="description" content="3D interactive portfolio for mehrsam-codes.github.io — Python, ML, TensorFlow, Computer Vision, PHP, Laravel, Linux, Docker, Kubernetes, RabbitMQ, Kafka, FastAPI & Go." />
 
-  <!-- Fonts: Vazirmatn (Persian) + JetBrains Mono & Inter (Code & English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <!-- Icons: Lucide -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
     :root {
-      --bg-primary: #06080f;
-      --bg-secondary: #0c111d;
-      --surface: rgba(16, 23, 41, 0.65);
-      --surface-hover: rgba(24, 34, 58, 0.85);
-      --border: rgba(148, 163, 184, 0.14);
-      --border-glow: rgba(56, 189, 248, 0.45);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --accent-cyan: #38bdf8;
-      --accent-indigo: #818cf8;
-      --accent-emerald: #10b981;
-      --accent-amber: #f59e0b;
-      --font-fa: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.36);
+      --ok: #10b981;
+      --font-fa: 'Vazirmatn', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       --font-en: 'Inter', sans-serif;
     }
+    html[data-accent="emerald"] { --accent: #10b981; --accent-2: #06b6d4; --accent-glow: rgba(16, 185, 129, 0.36); }
+    html[data-accent="amber"]   { --accent: #f59e0b; --accent-2: #f97316; --accent-glow: rgba(245, 158, 11, 0.36); }
+    html[data-accent="violet"]  { --accent: #a855f7; --accent-2: #ec4899; --accent-glow: rgba(168, 85, 247, 0.36); }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    html[data-theme="dark"] {
+      --bg: #04070e;
+      --surface: rgba(13, 20, 36, 0.64);
+      --surface-strong: rgba(9, 14, 26, 0.92);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    html[data-theme="light"] {
+      --bg: #eef2f9;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.96);
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
     }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      background: var(--bg);
+      color: var(--text);
       font-family: var(--font-fa);
       line-height: 1.75;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
+    .ltr  { direction: ltr; unicode-bidi: isolate; font-family: var(--font-en); }
+    .mono { direction: ltr; unicode-bidi: isolate; font-family: var(--font-mono); }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-primary);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 99px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent-cyan);
-    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.3); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-    /* Background Canvas */
-    #neural-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.6;
-    }
-
-    /* Ambient Glowing Orbs */
-    .ambient-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(110px);
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.25;
-      animation: floatOrb 18s ease-in-out infinite alternate;
-    }
-    .orb-1 {
-      width: 450px;
-      height: 450px;
-      background: var(--accent-cyan);
-      top: -120px;
-      right: -100px;
-    }
-    .orb-2 {
-      width: 500px;
-      height: 500px;
-      background: var(--accent-indigo);
-      bottom: -150px;
-      left: -120px;
-      animation-delay: -6s;
-    }
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-60px, 50px) scale(1.12); }
-    }
-
-    /* Layout Container */
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .ltr {
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-family: var(--font-en);
-    }
-    .mono {
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-family: var(--font-mono);
-    }
-
-    /* Scroll Progress Bar */
     #scroll-progress {
-      position: fixed;
-      top: 0;
-      right: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan), var(--accent-emerald));
-      z-index: 1000;
-      transition: width 0.1s ease-out;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+      position: fixed; top: 0; right: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--ok));
+      z-index: 1500; box-shadow: 0 0 14px var(--accent-glow);
     }
 
-    /* Navbar */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 999;
-      padding: 1rem 0;
-      transition: all 0.35s ease;
-    }
-    header.scrolled {
-      background: rgba(6, 8, 15, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.75rem 0;
-    }
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      text-decoration: none;
-      color: var(--text-primary);
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent-cyan);
-      box-shadow: 0 0 12px var(--accent-cyan);
-      animation: pulseDot 2s infinite;
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.8); }
-    }
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 2rem;
-    }
-    nav a {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.25s ease;
-      position: relative;
-    }
-    nav a:hover {
-      color: var(--text-primary);
-    }
-    nav a::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      right: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent-cyan);
-      transition: width 0.3s ease;
-    }
-    nav a:hover::after {
-      width: 100%;
-    }
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 1.15rem;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent-cyan);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-    .nav-cta:hover {
-      background: var(--accent-cyan);
-      color: #06080f;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
-      transform: translateY(-1px);
-    }
+    #bg-3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 2; }
 
-    /* Hero Section */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 0 5rem;
+    header { position: fixed; top: 0; inset-inline: 0; z-index: 1000; padding: 0.9rem 0; transition: 0.3s; }
+    header.scrolled { background: var(--surface); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.15rem; }
+    .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); opacity: 0.65; } }
+
+    nav ul { display: flex; list-style: none; gap: 1.4rem; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+    nav a:hover { color: var(--accent); }
+
+    .controls { display: flex; align-items: center; gap: 0.45rem; }
+    .chip-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.72rem;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(12px);
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 4rem;
-      align-items: center;
+    .chip-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); }
+
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 7.5rem 0 4rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center; }
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem;
+      padding: 0.35rem 0.9rem; border-radius: 999px; background: rgba(56,189,248,0.12);
+      border: 1px solid rgba(56,189,248,0.3); color: var(--accent); font-weight: 700;
     }
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.4rem 1rem;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #34d399;
-      font-size: 0.82rem;
-      font-weight: 500;
-      margin-bottom: 1.5rem;
-    }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-    }
-    .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      font-weight: 900;
-      line-height: 1.25;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-    }
-    .gradient-text {
-      background: linear-gradient(135deg, #f8fafc 0%, var(--accent-cyan) 50%, var(--accent-indigo) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .typing-wrapper {
-      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
-      color: var(--accent-cyan);
-      font-weight: 600;
-      min-height: 2.2rem;
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .cursor {
-      display: inline-block;
-      width: 2.5px;
-      height: 1.3em;
-      background: var(--accent-cyan);
-      animation: blink 0.9s infinite;
-    }
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .hero p {
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-      max-width: 600px;
-      margin-bottom: 2.25rem;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 3rem;
-    }
+    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.2; margin: 1.1rem 0; }
+    .grad { background: linear-gradient(120deg, var(--text) 0%, var(--accent) 45%, var(--accent-2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .typed-line { font-size: 1.2rem; color: var(--accent); font-weight: 700; min-height: 2rem; margin-bottom: 1.25rem; }
+    .hero p { color: var(--muted); font-size: 1.03rem; max-width: 620px; margin-bottom: 2.2rem; }
+
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.85rem 1.75rem;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-      border: none;
-      font-family: inherit;
+      display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.85rem 1.65rem;
+      border-radius: 14px; border: 1px solid transparent; font-weight: 700; font-size: 0.94rem;
+      text-decoration: none; cursor: pointer; transition: 0.3s; font-family: inherit;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
-      color: #04070d;
-      box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.4);
-    }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 35px -5px rgba(56, 189, 248, 0.6);
-    }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-    }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.28);
-      transform: translateY(-3px);
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #050811; box-shadow: 0 12px 30px var(--accent-glow); }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); backdrop-filter: blur(12px); }
+    .btn-ghost:hover { border-color: var(--accent); transform: translateY(-3px); }
 
-    /* Hero Stats */
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
+    .tilt-card {
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 1.5rem; backdrop-filter: blur(16px);
+      transform-style: preserve-3d; transition: transform 0.15s ease-out, border-color 0.3s ease; overflow: hidden;
     }
-    .stat-item h3 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--text-primary);
+    .tilt-card::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+      background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 50%), var(--accent-glow), transparent 55%);
     }
-    .stat-item p {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin: 0;
-    }
+    .tilt-card:hover::before { opacity: 1; }
+    .tilt-card:hover { border-color: var(--accent); }
+    .tilt-inner { transform: translateZ(24px); }
+    .floating { animation: floatY 5.5s ease-in-out infinite; }
+    @keyframes floatY { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
 
-    /* Hero Visual Card */
-    .hero-visual {
-      position: relative;
-    }
-    .code-card {
-      background: rgba(10, 15, 28, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 40px rgba(56, 189, 248, 0.1);
-      backdrop-filter: blur(20px);
-      transform: perspective(1000px) rotateY(4deg) rotateX(2deg);
-      transition: transform 0.5s ease;
-    }
-    .code-card:hover {
-      transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
-    }
-    .code-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.85rem 1.25rem;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid var(--border);
-    }
-    .window-dots {
-      display: flex;
-      gap: 0.45rem;
-    }
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-    .dot-r { background: #ef4444; }
-    .dot-y { background: #f59e0b; }
-    .dot-g { background: #10b981; }
-    .code-card-body {
-      padding: 1.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      line-height: 1.85;
-      color: #cbd5e1;
-      direction: ltr;
-      text-align: left;
-      overflow-x: auto;
-    }
-    .tok-kw { color: #c084fc; }
-    .tok-cls { color: #38bdf8; }
-    .tok-str { color: #34d399; }
-    .tok-fn { color: #fbbf24; }
-    .tok-cmt { color: #64748b; font-style: italic; }
+    section { padding: 5.5rem 0; position: relative; z-index: 2; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 3.5rem; }
+    .sec-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-weight: 900; margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
 
-    /* Section Headers */
-    section {
-      padding: 6rem 0;
-      position: relative;
-      z-index: 1;
+    .panel-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--border); background: rgba(148,163,184,0.06);
     }
-    .section-header {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 4rem;
-    }
-    .section-tag {
-      display: inline-block;
-      color: var(--accent-cyan);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.75rem;
-    }
-    .section-header h2 {
-      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
-      font-weight: 800;
-      margin-bottom: 1rem;
-    }
-    .section-header p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-    }
+    .dots { display: flex; gap: 0.4rem; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .dots .r { background: #ef4444; } .dots .y { background: #f59e0b; } .dots .g { background: #10b981; }
 
-    /* Glass Spotlight Cards */
-    .spotlight-card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.85rem;
-      overflow: hidden;
-      transition: transform 0.35s ease, border-color 0.35s ease;
-    }
-    .spotlight-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(56, 189, 248, 0.14),
-        transparent 45%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-    .spotlight-card:hover::before {
-      opacity: 1;
-    }
-    .spotlight-card:hover {
-      border-color: var(--border-glow);
-      transform: translateY(-4px);
-    }
+    .rank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1.35rem; }
+    .meter { height: 9px; border-radius: 99px; background: rgba(148,163,184,0.2); overflow: hidden; margin-top: 0.8rem; }
+    .meter > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok)); }
 
-    /* Filter Tabs */
-    .filter-tabs {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 2.5rem;
-    }
-    .tab-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 0.55rem 1.25rem;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .tab-btn:hover,
-    .tab-btn.active {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.35rem; }
+    .tech-photo-card { padding: 0; display: flex; flex-direction: column; }
+    .tech-photo-card img { width: 100%; height: 150px; object-fit: cover; transition: transform 0.5s ease; }
+    .tech-photo-card:hover img { transform: scale(1.08); }
+    .tech-photo-body { padding: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .tag { font-size: 0.72rem; padding: 0.22rem 0.6rem; border-radius: 999px; background: rgba(56,189,248,0.14); color: var(--accent); font-weight: 700; width: fit-content; }
 
-    /* Tech Stack Grid */
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 1.5rem;
-    }
-    .stack-card {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .stack-card.hidden {
-      display: none;
-    }
-    .stack-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-    .stack-card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-    .stack-card p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      flex-grow: 1;
-    }
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-    .tech-badge {
-      font-size: 0.72rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-family: var(--font-mono);
-    }
-    .status-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-      align-self: flex-start;
-    }
-    .pill-active {
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-    .pill-next {
-      background: rgba(129, 140, 248, 0.15);
-      color: #a5b4fc;
-      border: 1px solid rgba(129, 140, 248, 0.35);
-    }
+    .arena { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.5rem; }
+    .panel { background: var(--surface-strong); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; backdrop-filter: blur(18px); }
+    .lang-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .lang-tab { padding: 0.35rem 0.75rem; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.78rem; cursor: pointer; }
+    .lang-tab.active { background: var(--accent); color: #050811; border-color: var(--accent); font-weight: 700; }
+    textarea.editor { width: 100%; min-height: 310px; flex: 1; padding: 1.1rem; border: none; outline: none; resize: vertical; background: transparent; color: var(--text); font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.75; }
+    .term-log { padding: 1.1rem; min-height: 245px; max-height: 325px; overflow-y: auto; font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); white-space: pre-wrap; flex: 1; }
+    .term-cmd-row { display: flex; gap: 0.5rem; padding: 0.8rem 1.1rem; border-top: 1px solid var(--border); align-items: center; }
+    .term-cmd-row input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-family: var(--font-mono); font-size: 0.86rem; }
 
-    /* Roadmap Timeline */
-    .timeline {
-      position: relative;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 28px;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-indigo), var(--accent-emerald));
-      opacity: 0.35;
-    }
-    .timeline-item {
-      position: relative;
-      padding-right: 76px;
-      margin-bottom: 2.5rem;
-    }
-    .timeline-node {
-      position: absolute;
-      right: 16px;
-      top: 24px;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--bg-primary);
-      border: 3px solid var(--accent-cyan);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
-      z-index: 2;
-    }
-    .timeline-item.future .timeline-node {
-      border-color: var(--accent-indigo);
-      box-shadow: 0 0 18px rgba(129, 140, 248, 0.4);
-    }
-    .timeline-phase {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      margin-bottom: 0.35rem;
-    }
-    .timeline-item.future .timeline-phase {
-      color: #a5b4fc;
-    }
-    .timeline-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.6rem;
-    }
-    .timeline-card p {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      margin-bottom: 1rem;
-    }
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.35rem; }
 
-    /* Interactive Terminal */
-    .terminal-window {
-      max-width: 860px;
-      margin: 0 auto;
-      background: rgba(5, 8, 16, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    .ai-fab {
+      position: fixed; bottom: 24px; left: 24px; z-index: 1200;
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.2rem;
+      border-radius: 999px; border: none; cursor: pointer; font-weight: 800; font-family: inherit;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #050811;
+      box-shadow: 0 14px 35px var(--accent-glow);
     }
-    .terminal-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.85rem 1.25rem;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid var(--border);
+    .ai-drawer {
+      position: fixed; bottom: 88px; left: 24px; width: min(410px, calc(100vw - 48px));
+      max-height: 540px; z-index: 1200; display: none; flex-direction: column;
+      background: var(--surface-strong); border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45); overflow: hidden; backdrop-filter: blur(18px);
     }
-    .terminal-body {
-      padding: 1.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      direction: ltr;
-      text-align: left;
-      min-height: 290px;
-      max-height: 390px;
-      overflow-y: auto;
-    }
-    .term-line {
-      margin-bottom: 0.5rem;
-      line-height: 1.65;
-    }
-    .term-prompt {
-      color: var(--accent-emerald);
-      font-weight: 700;
-    }
-    .term-cmd {
-      color: #f8fafc;
-    }
-    .term-out {
-      color: #94a3b8;
-      white-space: pre-wrap;
-    }
-    .term-input-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-    #term-input {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #f8fafc;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      width: 100%;
-    }
-    .quick-cmds {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      padding: 0.9rem 1.25rem;
-      border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
-      justify-content: center;
-    }
-    .quick-cmd {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--accent-cyan);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .quick-cmd:hover {
-      background: var(--accent-cyan);
-      color: #06080f;
-    }
+    .ai-drawer.open { display: flex; }
+    .ai-msgs { padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; font-size: 0.88rem; }
+    .msg { padding: 0.7rem 0.9rem; border-radius: 14px; max-width: 92%; white-space: pre-wrap; }
+    .msg.user { background: var(--accent); color: #050811; align-self: flex-start; font-weight: 600; }
+    .msg.bot  { background: rgba(148,163,184,0.16); color: var(--text); align-self: flex-end; }
+    .ai-form { display: flex; border-top: 1px solid var(--border); }
+    .ai-form input { flex: 1; padding: 0.8rem 1rem; border: none; outline: none; background: transparent; color: var(--text); font-family: inherit; }
+    .ai-form button { padding: 0 1rem; border: none; background: var(--accent); color: #050811; font-weight: 800; cursor: pointer; font-family: inherit; }
 
-    /* Projects Showcase */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.75rem;
-    }
-    .project-card {
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .project-img {
-      width: 100%;
-      height: 195px;
-      object-fit: cover;
-      border-bottom: 1px solid var(--border);
-      transition: transform 0.5s ease;
-    }
-    .project-card:hover .project-img {
-      transform: scale(1.04);
-    }
-    .project-img-wrap {
-      overflow: hidden;
-    }
-    .project-content {
-      padding: 1.6rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      gap: 0.85rem;
-    }
-    .project-content h3 {
-      font-size: 1.2rem;
-    }
-    .project-content p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      flex-grow: 1;
-    }
+    footer { position: relative; z-index: 2; padding: 3.5rem 0 2.5rem; border-top: 1px solid var(--border); background: var(--surface); backdrop-filter: blur(18px); text-align: center; }
+    .reveal { opacity: 0; transform: translateY(30px); transition: 0.75s cubic-bezier(0.2,0.8,0.2,1); }
+    .reveal.show { opacity: 1; transform: none; }
 
-    /* Philosophy Section */
-    .philosophy-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.5rem;
-    }
-    .philo-num {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--accent-cyan);
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 4rem 0 2.5rem;
-      position: relative;
-      z-index: 1;
-      background: rgba(6, 8, 15, 0.75);
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
-    }
-    .social-links {
-      display: flex;
-      gap: 1rem;
-    }
-    .social-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-    .social-btn:hover {
-      color: var(--accent-cyan);
-      border-color: var(--accent-cyan);
-      transform: translateY(-3px);
-    }
-    .copyright {
-      text-align: center;
-      color: #64748b;
-      font-size: 0.82rem;
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    /* Reveal Animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-      }
-      .code-card {
-        transform: none;
-      }
-      nav ul {
-        display: none;
-      }
-      .hero-stats {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1rem;
-      }
-    }
-    @media (max-width: 600px) {
-      .hero {
-        padding-top: 6.5rem;
-      }
-      .timeline::before {
-        right: 18px;
-      }
-      .timeline-node {
-        right: 6px;
-      }
-      .timeline-item {
-        padding-right: 52px;
-      }
-    }
+    @media (max-width: 960px) { .hero-grid, .arena { grid-template-columns: 1fr; } nav ul { display: none; } }
   </style>
 </head>
 <body>
-
-  <!-- Scroll Progress -->
   <div id="scroll-progress"></div>
+  <canvas id="bg-3d"></canvas>
 
-  <!-- Animated Neural Canvas Background -->
-  <canvas id="neural-canvas"></canvas>
-  <div class="ambient-orb orb-1"></div>
-  <div class="ambient-orb orb-2"></div>
-
-  <!-- Header -->
   <header id="header">
     <div class="container nav-inner">
-      <a href="#" class="brand ltr">
-        <span class="brand-dot"></span>
-        mehrsam<span style="color: var(--accent-cyan);">.codes</span>
-      </a>
+      <a href="#" class="brand ltr"><span class="brand-dot"></span>mehrsam.codes</a>
 
       <nav>
         <ul>
-          <li><a href="#stack">تکنولوژی‌ها</a></li>
+          <li><a href="#rank">رتبه‌بندی</a></li>
+          <li><a href="#gallery">گالری زبان‌ها</a></li>
+          <li><a href="#arena">محیط کد و ترمینال</a></li>
           <li><a href="#roadmap">نقشه راه</a></li>
-          <li><a href="#terminal">ترمینال</a></li>
-          <li><a href="#projects">پروژه‌ها</a></li>
-          <li><a href="#philosophy">فلسفه مهندسی</a></li>
         </ul>
       </nav>
 
-      <a href="https://github.com/mehrsam-codes" target="_blank" rel="noopener" class="nav-cta ltr">
-        <i data-lucide="github" style="width:16px;height:16px;"></i>
-        GitHub
-      </a>
+      <div class="controls">
+        <button class="chip-btn" id="theme-toggle"><i data-lucide="sun-moon" style="width:15px;height:15px;"></i><span id="theme-label">Dark</span></button>
+        <button class="chip-btn accent-btn" data-accent="cyan" title="آبی"><span class="swatch" style="background:#38bdf8"></span></button>
+        <button class="chip-btn accent-btn" data-accent="emerald" title="سبز"><span class="swatch" style="background:#10b981"></span></button>
+        <button class="chip-btn accent-btn" data-accent="amber" title="کهربایی"><span class="swatch" style="background:#f59e0b"></span></button>
+        <button class="chip-btn accent-btn" data-accent="violet" title="بنفش"><span class="swatch" style="background:#a855f7"></span></button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero">
     <div class="container hero-grid">
-      <div class="hero-content reveal">
-        <div class="status-badge">
-          <span class="status-dot"></span>
-          <span>متمرکز بر یادگیری عمیق، معماری و ساخت سیستم‌های واقعی</span>
-        </div>
-
-        <h1>
-          سلام، من <span class="gradient-text">مهرسام</span> هستم؛<br />
-          مهندس بک‌اند در مسیر هوش مصنوعی و زیرساخت‌های Cloud Native
-        </h1>
-
-        <div class="typing-wrapper ltr">
-          <span>&gt;</span>
-          <span id="typed-text"></span>
-          <span class="cursor"></span>
-        </div>
-
+      <div class="reveal">
+        <span class="pill-tag"><i data-lucide="orbit" style="width:14px;height:14px;"></i>3D Engineering Lab · AI & Cloud Native</span>
+        <h1>مهرسام — فضای <span class="grad">سه‌بعدی کدنویسی، هوش مصنوعی و Cloud Native</span></h1>
+        <div class="typed-line ltr" id="typed"></div>
         <p>
-          در حال حاضر تمرکزم روی ترکیب <strong>Python</strong> (یادگیری ماشین، یادگیری عمیق، TensorFlow و بینایی ماشین) با <strong>PHP & Laravel</strong> (OOP و معماری MVC) در کنار زیرساخت‌های <strong>Linux، Docker و Kubernetes</strong> است. هدفم صرفاً افزایش تعداد ابزارها نیست؛ بلکه درک عمیق معماری نرم‌افزار و حل مسائل واقعی است.
+          تمرکز فعلی روی <strong>Python (ML, DL, TensorFlow, Computer Vision)</strong>، <strong>PHP & Laravel (OOP, MVC)</strong> و زیرساخت <strong>Linux, Docker, Kubernetes</strong>؛ و در ادامه <strong>RabbitMQ, Kafka, Microservices, FastAPI</strong> و <strong>Go</strong>.
         </p>
-
-        <div class="hero-actions">
-          <a href="#roadmap" class="btn btn-primary">
-            <i data-lucide="compass" style="width:18px;height:18px;"></i>
-            مشاهده نقشه راه من
-          </a>
-          <a href="#terminal" class="btn btn-ghost">
-            <i data-lucide="terminal" style="width:18px;height:18px;"></i>
-            اجرای ترمینال تعاملی
-          </a>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat-item">
-            <h3 class="ltr">AI + Backend</h3>
-            <p>ترکیب مدل‌سازی و سیستم‌های مقیاس‌پذیر</p>
-          </div>
-          <div class="stat-item">
-            <h3 class="ltr">Cloud Native</h3>
-            <p>Linux، Docker و Kubernetes</p>
-          </div>
-          <div class="stat-item">
-            <h3 class="ltr">Next: Go</h3>
-            <p>میکروسرویس، Kafka و RabbitMQ</p>
-          </div>
+        <div style="display:flex;gap:0.9rem;flex-wrap:wrap;">
+          <a href="#arena" class="btn btn-primary"><i data-lucide="terminal" style="width:17px;height:17px;"></i>ورود به محیط کدنویسی</a>
+          <button class="btn btn-ghost" id="open-ai-hero"><i data-lucide="sparkles" style="width:17px;height:17px;"></i>دستیار AI زنده</button>
+          <a href="https://github.com/mehrsam-codes" target="_blank" rel="noopener" class="btn btn-ghost"><i data-lucide="github" style="width:17px;height:17px;"></i>GitHub</a>
         </div>
       </div>
 
-      <!-- Hero Code Card -->
-      <div class="hero-visual reveal">
-        <div class="code-card">
-          <div class="code-card-header">
-            <div class="window-dots">
-              <span class="dot dot-r"></span>
-              <span class="dot dot-y"></span>
-              <span class="dot dot-g"></span>
-            </div>
-            <span class="mono" style="font-size:0.78rem; color:#64748b;">engineer_profile.py</span>
-          </div>
-          <div class="code-card-body">
-<span class="tok-kw">class</span> <span class="tok-cls">MehrsamEngineer</span>:
-    <span class="tok-kw">def</span> <span class="tok-fn">__init__</span>(self):
-        self.role = <span class="tok-str">"AI & Cloud Native Backend Engineer"</span>
-        self.core_focus = {
-            <span class="tok-str">"ai"</span>: [<span class="tok-str">"Python"</span>, <span class="tok-str">"ML"</span>, <span class="tok-str">"DL"</span>, <span class="tok-str">"TensorFlow"</span>, <span class="tok-str">"CV"</span>],
-            <span class="tok-str">"backend"</span>: [<span class="tok-str">"PHP"</span>, <span class="tok-str">"OOP"</span>, <span class="tok-str">"MVC"</span>, <span class="tok-str">"Laravel"</span>],
-            <span class="tok-str">"infra"</span>: [<span class="tok-str">"Linux"</span>, <span class="tok-str">"Docker"</span>, <span class="tok-str">"Kubernetes"</span>],
-        }
-        self.next_phase = [
-            <span class="tok-str">"RabbitMQ"</span>, <span class="tok-str">"Kafka"</span>, <span class="tok-str">"Microservices"</span>,
-            <span class="tok-str">"FastAPI"</span>, <span class="tok-str">"Go"</span>
-        ]
-
-    <span class="tok-kw">def</span> <span class="tok-fn">mission</span>(self) -> <span class="tok-cls">str</span>:
-        <span class="tok-cmt"># Depth over breadth. Architecture over hype.</span>
-        <span class="tok-kw">return</span> <span class="tok-str">"Build resilient, intelligent systems."</span>
-          </div>
+      <div class="tilt-card floating reveal" style="padding:0;">
+        <div class="panel-top">
+          <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+          <span class="mono" style="font-size:0.78rem;color:var(--muted);">architecture.yml</span>
         </div>
+        <pre class="mono tilt-inner" style="padding:1.35rem;font-size:0.83rem;overflow-x:auto;color:var(--text);">engineer: mehrsam-codes
+endpoint: mehrsam-ai-worker.mehrsamdevelop.workers.dev
+
+active_stack:
+  ai: [Python, ML, DL, TensorFlow, CV]
+  backend: [PHP, OOP, MVC, Laravel]
+  infra: [Linux, Docker, Kubernetes]
+
+next_phase:
+  messaging: [RabbitMQ, Kafka]
+  services: [Microservices, FastAPI, Go]</pre>
       </div>
     </div>
   </section>
 
-  <!-- Tech Stack Section -->
-  <section id="stack">
+  <section id="rank">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Technology Architecture</span>
-        <h2>پشته فنی و حوزه‌های تخصصی</h2>
-        <p>تفکیک دقیق ابزارهایی که هم‌اکنون در حال عمیق‌شدن در آن‌ها هستم و تکنولوژی‌هایی که در فاز بعدی وارد معماری سیستم‌هایم می‌شوند.</p>
+      <div class="sec-head reveal">
+        <h2>تابلو پیشرفت و آمادگی</h2>
+        <p>شاخص‌های تمرکز عملی روی معماری، پیاده‌سازی و زیرساخت.</p>
       </div>
-
-      <div class="filter-tabs reveal">
-        <button class="tab-btn active" data-filter="all">همه حوزه‌ها</button>
-        <button class="tab-btn" data-filter="ai">هوش مصنوعی و داده</button>
-        <button class="tab-btn" data-filter="backend">توسعه بک‌اند</button>
-        <button class="tab-btn" data-filter="infra">زیرساخت و Cloud Native</button>
-        <button class="tab-btn" data-filter="next">گام‌های بعدی</button>
+      <div class="rank-grid">
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>AI & Computer Vision</strong><span class="mono">82%</span></div><div class="meter"><span style="width:82%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>PHP OOP & Laravel</strong><span class="mono">86%</span></div><div class="meter"><span style="width:86%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Linux / Docker / K8s</strong><span class="mono">74%</span></div><div class="meter"><span style="width:74%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Kafka / FastAPI / Go</strong><span class="mono">45%</span></div><div class="meter"><span style="width:45%"></span></div></div></div>
       </div>
+    </div>
+  </section>
 
-      <div class="stack-grid" id="stack-grid">
-        <!-- Python & AI -->
-        <div class="spotlight-card stack-card reveal" data-category="ai">
-          <span class="status-pill pill-active">● تمرکز فعلی</span>
-          <div class="stack-icon"><i data-lucide="brain-circuit"></i></div>
-          <h3 class="ltr">Python & Machine Learning</h3>
-          <p>تحلیل داده، مهندسی ویژگی، مدل‌سازی آماری و طراحی پایپ‌لاین‌های یادگیری ماشین و عمیق برای حل مسائل واقعی.</p>
-          <div class="badge-row">
-            <span class="tech-badge">Python</span>
-            <span class="tech-badge">ML</span>
-            <span class="tech-badge">Deep Learning</span>
-            <span class="tech-badge">TensorFlow</span>
+  <section id="gallery">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>گالری زبان‌ها و تکنولوژی‌ها</h2>
+        <p>ستون‌های اصلی مسیر فنی شما با جلوه سه‌بعدی.</p>
+      </div>
+      <div class="gallery-grid" id="tech-gallery"></div>
+    </div>
+  </section>
+
+  <section id="arena">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>محیط کدنویسی و ترمینال تعاملی</h2>
+        <p>کد را ویرایش کنید، شبیه‌سازی اجرا را ببینید و با دستورات خط فرمان کار کنید.</p>
+      </div>
+      <div class="arena reveal">
+        <div class="panel">
+          <div class="panel-top">
+            <div class="lang-tabs">
+              <button class="lang-tab active" data-lang="python">Python (CV)</button>
+              <button class="lang-tab" data-lang="php">PHP (Laravel)</button>
+              <button class="lang-tab" data-lang="go">Go (Cloud)</button>
+            </div>
+            <button class="btn btn-primary" id="run-code" style="padding:0.45rem 1rem;font-size:0.82rem;">Run Code</button>
           </div>
+          <textarea class="editor" id="code-editor"></textarea>
         </div>
 
-        <!-- Computer Vision -->
-        <div class="spotlight-card stack-card reveal" data-category="ai">
-          <span class="status-pill pill-active">● تمرکز فعلی</span>
-          <div class="stack-icon"><i data-lucide="scan-eye"></i></div>
-          <h3 class="ltr">Computer Vision</h3>
-          <p>پردازش تصویر، تشخیص الگو، شبکه‌های کانولوشنی (CNN) و پیاده‌سازی مدل‌های بینایی ماشین با TensorFlow.</p>
-          <div class="badge-row">
-            <span class="tech-badge">Computer Vision</span>
-            <span class="tech-badge">CNN</span>
-            <span class="tech-badge">Inference</span>
+        <div class="panel">
+          <div class="panel-top">
+            <span class="mono" style="font-size:0.8rem;">mehrsam@3d-lab: ~</span>
+            <button class="chip-btn" id="clear-term">Clear</button>
           </div>
-        </div>
-
-        <!-- PHP & Laravel -->
-        <div class="spotlight-card stack-card reveal" data-category="backend">
-          <span class="status-pill pill-active">● تمرکز فعلی</span>
-          <div class="stack-icon"><i data-lucide="server"></i></div>
-          <h3 class="ltr">PHP & Laravel Ecosystem</h3>
-          <p>برنامه‌نویسی شی‌گرا (OOP)، معماری MVC، طراحی APIهای تمیز، مدیریت دیتابیس و توسعه سرویس‌های بک‌اند مقیاس‌پذیر.</p>
-          <div class="badge-row">
-            <span class="tech-badge">PHP</span>
-            <span class="tech-badge">OOP</span>
-            <span class="tech-badge">MVC</span>
-            <span class="tech-badge">Laravel</span>
-          </div>
-        </div>
-
-        <!-- Linux & Docker -->
-        <div class="spotlight-card stack-card reveal" data-category="infra">
-          <span class="status-pill pill-active">● تمرکز فعلی</span>
-          <div class="stack-icon"><i data-lucide="container"></i></div>
-          <h3 class="ltr">Linux & Docker</h3>
-          <p>تسلط بر محیط لینوکس، مدیریت سرویس‌ها، کانتینرسازی اپلیکیشن‌ها و آماده‌سازی محیط‌های ایزوله برای استقرار استاندارد.</p>
-          <div class="badge-row">
-            <span class="tech-badge">Linux</span>
-            <span class="tech-badge">Docker</span>
-            <span class="tech-badge">Containers</span>
-            <span class="tech-badge">CLI</span>
-          </div>
-        </div>
-
-        <!-- Kubernetes -->
-        <div class="spotlight-card stack-card reveal" data-category="infra">
-          <span class="status-pill pill-active">● تمرکز فعلی</span>
-          <div class="stack-icon"><i data-lucide="network"></i></div>
-          <h3 class="ltr">Kubernetes & Orchestration</h3>
-          <p>مدیریت کلاستر، مقیاس‌پذیری خودکار سرویس‌ها، مدیریت شبکه و استقرار پایدار نرم‌افزار در زیرساخت Cloud Native.</p>
-          <div class="badge-row">
-            <span class="tech-badge">Kubernetes</span>
-            <span class="tech-badge">Cloud Native</span>
-            <span class="tech-badge">Orchestration</span>
-          </div>
-        </div>
-
-        <!-- RabbitMQ & Kafka -->
-        <div class="spotlight-card stack-card reveal" data-category="next">
-          <span class="status-pill pill-next">◐ مرحله بعدی</span>
-          <div class="stack-icon" style="color:#a5b4fc; background:rgba(129,140,248,0.12); border-color:rgba(129,140,248,0.3);"><i data-lucide="workflow"></i></div>
-          <h3 class="ltr">RabbitMQ & Kafka</h3>
-          <p>معماری‌های رویدادمحور (Event-Driven)، صف‌های پیام ناهمگام و استریم داده با توان پردازشی بالا میان سرویس‌ها.</p>
-          <div class="badge-row">
-            <span class="tech-badge">RabbitMQ</span>
-            <span class="tech-badge">Kafka</span>
-            <span class="tech-badge">Microservices</span>
-          </div>
-        </div>
-
-        <!-- FastAPI -->
-        <div class="spotlight-card stack-card reveal" data-category="next">
-          <span class="status-pill pill-next">◐ مرحله بعدی</span>
-          <div class="stack-icon" style="color:#a5b4fc; background:rgba(129,140,248,0.12); border-color:rgba(129,140,248,0.3);"><i data-lucide="zap"></i></div>
-          <h3 class="ltr">FastAPI for AI Serving</h3>
-          <p>سرو کردن مدل‌های یادگیری ماشین و یادگیری عمیق به‌صورت APIهای سریع، تایپ‌سیف و آماده برای محیط پروداکشن.</p>
-          <div class="badge-row">
-            <span class="tech-badge">FastAPI</span>
-            <span class="tech-badge">AsyncIO</span>
-            <span class="tech-badge">MLOps</span>
-          </div>
-        </div>
-
-        <!-- Go -->
-        <div class="spotlight-card stack-card reveal" data-category="next">
-          <span class="status-pill pill-next">◐ مرحله بعدی</span>
-          <div class="stack-icon" style="color:#a5b4fc; background:rgba(129,140,248,0.12); border-color:rgba(129,140,248,0.3);"><i data-lucide="cpu"></i></div>
-          <h3 class="ltr">Go & Distributed Systems</h3>
-          <p>توسعه سرویس‌های پرکارایی، ابزارهای Cloud Native و سیستم‌های توزیع‌شده پس از عمیق‌شدن در پایه‌های معماری.</p>
-          <div class="badge-row">
-            <span class="tech-badge">Golang</span>
-            <span class="tech-badge">Concurrency</span>
-            <span class="tech-badge">Distributed</span>
+          <div class="term-log" id="term-log">[3d-lab] Online. Commands: help, ls, cat architecture.yml, stack, rank, bench, clear</div>
+          <div class="term-cmd-row">
+            <span class="mono" style="color:var(--ok);">$</span>
+            <input type="text" id="term-input" placeholder="Type command and press Enter..." />
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Roadmap Section -->
   <section id="roadmap">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Strategic Roadmap</span>
-        <h2>نقشه راه مهندسی من</h2>
-        <p>یک مسیر مرحله‌به‌مرحله با اولویت «درک عمیق و ساخت پروژه» به جای انباشت سطحی زبان‌ها و فریمورک‌ها.</p>
+      <div class="sec-head reveal">
+        <h2>نقشه راه مهندسی</h2>
+        <p>اول درک عمیق مدل‌سازی، MVC و کانتینرها؛ سپس پیام‌رسان‌ها، FastAPI و Go.</p>
       </div>
-
-      <div class="timeline">
-        <div class="timeline-item reveal">
-          <div class="timeline-node"></div>
-          <div class="spotlight-card timeline-card">
-            <div class="timeline-phase">فاز ۰۱ — مسیر فعال</div>
-            <h3>هوش مصنوعی با Python & TensorFlow</h3>
-            <p>تمرکز عمیق روی مبانی Machine Learning، شبکه‌های عصبی، Deep Learning، پیاده‌سازی با TensorFlow و حل مسائل بینایی ماشین (Computer Vision).</p>
-            <div class="badge-row">
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">Machine Learning</span>
-              <span class="tech-badge">Deep Learning</span>
-              <span class="tech-badge">TensorFlow</span>
-              <span class="tech-badge">Computer Vision</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="timeline-node"></div>
-          <div class="spotlight-card timeline-card">
-            <div class="timeline-phase">فاز ۰۲ — مسیر فعال</div>
-            <h3>مهندسی بک‌اند با PHP & Laravel</h3>
-            <p>تسلط بر برنامه‌نویسی شی‌گرا (OOP)، معماری MVC، الگوهای طراحی و ساخت سرویس‌های وب ساختاریافته و تمیز با فریمورک Laravel.</p>
-            <div class="badge-row">
-              <span class="tech-badge">PHP</span>
-              <span class="tech-badge">OOP</span>
-              <span class="tech-badge">MVC Architecture</span>
-              <span class="tech-badge">Laravel</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="timeline-node"></div>
-          <div class="spotlight-card timeline-card">
-            <div class="timeline-phase">فاز ۰۳ — مسیر فعال (همگام با دو مسیر بالا)</div>
-            <h3>زیرساخت و استقرار Cloud Native</h3>
-            <p>یادگیری اصولی سیستم‌عامل Linux، کانتینرسازی با Docker و ارکستریشن سرویس‌ها با Kubernetes برای اجرای مطمئن نرم‌افزار در دنیای واقعی.</p>
-            <div class="badge-row">
-              <span class="tech-badge">Linux</span>
-              <span class="tech-badge">Docker</span>
-              <span class="tech-badge">Kubernetes</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item future reveal">
-          <div class="timeline-node"></div>
-          <div class="spotlight-card timeline-card">
-            <div class="timeline-phase">فاز ۰۴ — گام بعدی</div>
-            <h3>سیستم‌های توزیع‌شده، پیام‌رسان‌ها و FastAPI</h3>
-            <p>ورود عمیق به RabbitMQ و Kafka، معماری Microservices و استفاده از FastAPI برای پیاده‌سازی و سرو سریع مدل‌های هوش مصنوعی.</p>
-            <div class="badge-row">
-              <span class="tech-badge">RabbitMQ</span>
-              <span class="tech-badge">Kafka</span>
-              <span class="tech-badge">Microservices</span>
-              <span class="tech-badge">FastAPI</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item future reveal">
-          <div class="timeline-node"></div>
-          <div class="spotlight-card timeline-card">
-            <div class="timeline-phase">فاز ۰۵ — افق پیش رو</div>
-            <h3>زبان Go و ابزارهای پرکارایی Cloud Native</h3>
-            <p>در زمان مناسب، اضافه کردن Go به ابزاردستم برای توسعه سرویس‌های بسیار سریع، سیستم‌های توزیع‌شده مقیاس‌پذیر و ابزارهای زیرساختی Cloud Native.</p>
-            <div class="badge-row">
-              <span class="tech-badge">Go (Golang)</span>
-              <span class="tech-badge">High-Performance Services</span>
-              <span class="tech-badge">Cloud Native Tooling</span>
-            </div>
-          </div>
-        </div>
+      <div class="roadmap-grid">
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 01</span><h3 style="margin-top:0.6rem;">Python + TensorFlow + CV</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.4rem;">پایپ‌لاین داده، آموزش شبکه‌های عصبی و حل مسائل بینایی ماشین.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 02</span><h3 style="margin-top:0.6rem;">PHP OOP + MVC + Laravel</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.4rem;">معماری لایه‌ای تمیز، الگوهای طراحی و ساخت APIهای مقیاس‌پذیر.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 03</span><h3 style="margin-top:0.6rem;">Linux + Docker + Kubernetes</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.4rem;">کانتینرسازی سرویس‌ها، مدیریت کلاستر و استقرار پایدار Cloud Native.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 04 & 05</span><h3 style="margin-top:0.6rem;">Kafka, FastAPI & Go</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.4rem;">میکروسرویس‌های رویدادمحور، سرو مدل‌های AI و سرویس‌های پرکارایی.</p></div></div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Terminal -->
-  <section id="terminal">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Interactive CLI</span>
-        <h2>ترمینال تعاملی مهرسام</h2>
-        <p>دستوری را تایپ کنید یا روی دکمه‌های سریع زیر کلیک کنید تا اطلاعات مسیر من را از خط فرمان ببینید.</p>
-      </div>
-
-      <div class="terminal-window reveal">
-        <div class="terminal-bar">
-          <div class="window-dots">
-            <span class="dot dot-r"></span>
-            <span class="dot dot-y"></span>
-            <span class="dot dot-g"></span>
-          </div>
-          <span class="mono" style="font-size:0.78rem; color:#64748b;">mehrsam@cloud-native: ~</span>
-          <span class="mono" style="font-size:0.75rem; color:#10b981;">● ONLINE</span>
-        </div>
-
-        <div class="terminal-body" id="terminal-body">
-          <div class="term-line term-out">Welcome to Mehrsam Codes Interactive Shell v2.0.</div>
-          <div class="term-line term-out">Type 'help' to see available commands.</div>
-          <div class="term-line"><span class="term-prompt">mehrsam@dev:~$</span> <span class="term-cmd">whoami</span></div>
-          <div class="term-line term-out">Backend Engineer focused on AI (Python/TensorFlow) & Cloud Native Infrastructure (Linux/Docker/Kubernetes).</div>
-        </div>
-
-        <div style="padding: 0 1.5rem 1.2rem; direction: ltr;">
-          <div class="term-input-row">
-            <span class="term-prompt">mehrsam@dev:~$</span>
-            <input type="text" id="term-input" placeholder="Type a command (e.g. help, stack, roadmap, go)..." autocomplete="off" />
-          </div>
-        </div>
-
-        <div class="quick-cmds">
-          <button class="quick-cmd" data-cmd="help">help</button>
-          <button class="quick-cmd" data-cmd="stack">stack</button>
-          <button class="quick-cmd" data-cmd="roadmap">roadmap</button>
-          <button class="quick-cmd" data-cmd="philosophy">philosophy</button>
-          <button class="quick-cmd" data-cmd="go">go</button>
-          <button class="quick-cmd" data-cmd="clear">clear</button>
-        </div>
-      </div>
+  <button class="ai-fab" id="ai-toggle"><i data-lucide="bot" style="width:19px;height:19px;"></i>دستیار AI</button>
+  <div class="ai-drawer" id="ai-drawer">
+    <div class="panel-top">
+      <strong>Mehrsam AI Mentor</strong>
+      <button class="chip-btn" id="ai-close">✕</button>
     </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Selected Domains</span>
-        <h2>حوزه‌های پروژه‌سازی و نمونه‌کار</h2>
-        <p>تمرکز من روی پروژه‌هایی است که معماری نرم‌افزار، پردازش هوشمند و استقرار حرفه‌ای را در یک تصویر واقعی کنار هم قرار می‌دهند.</p>
-      </div>
-
-      <div class="projects-grid">
-        <div class="spotlight-card project-card reveal">
-          <div class="project-img-wrap">
-            <img class="project-img" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80" alt="AI & Computer Vision" loading="lazy" />
-          </div>
-          <div class="project-content">
-            <h3>سیستم‌های بینایی ماشین و هوش مصنوعی</h3>
-            <p>طراحی و آموزش مدل‌های یادگیری عمیق با Python و TensorFlow برای تحلیل تصویر و استخراج داده ساختاریافته.</p>
-            <div class="badge-row">
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">TensorFlow</span>
-              <span class="tech-badge">Computer Vision</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="spotlight-card project-card reveal">
-          <div class="project-img-wrap">
-            <img class="project-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80" alt="Backend Architecture" loading="lazy" />
-          </div>
-          <div class="project-content">
-            <h3>پلتفرم‌های بک‌اند ماژولار با Laravel</h3>
-            <p>پیاده‌سازی سیستم‌های مبتنی بر MVC و OOP با تمرکز بر کدنویسی تمیز، مدیریت بهینه درخواست‌ها و معماری قابل توسعه.</p>
-            <div class="badge-row">
-              <span class="tech-badge">PHP</span>
-              <span class="tech-badge">Laravel</span>
-              <span class="tech-badge">OOP / MVC</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="spotlight-card project-card reveal">
-          <div class="project-img-wrap">
-            <img class="project-img" src="https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=900&q=80" alt="Cloud Native Infrastructure" loading="lazy" />
-          </div>
-          <div class="project-content">
-            <h3>زیرساخت کانتینری و Cloud Native</h3>
-            <p>داکرایز کردن سرویس‌ها، مدیریت کلاستر در Kubernetes و آماده‌سازی استقرار خودکار و پایدار روی محیط Linux.</p>
-            <div class="badge-row">
-              <span class="tech-badge">Linux</span>
-              <span class="tech-badge">Docker</span>
-              <span class="tech-badge">Kubernetes</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="ai-msgs" id="ai-msgs">
+      <div class="msg bot">سلام مهرسام! متصل به Workers AI روی کلادفلر. سوالت رو بپرس.</div>
     </div>
-  </section>
+    <form class="ai-form" id="ai-form">
+      <input type="text" id="ai-input" placeholder="سوال فنی یا ایده پروژه..." required />
+      <button type="submit">ارسال</button>
+    </form>
+  </div>
 
-  <!-- Philosophy Section -->
-  <section id="philosophy">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Core Principles</span>
-        <h2>فلسفه یادگیری و مهندسی</h2>
-        <p>چهار اصلی که تمام تصمیم‌های فنی و نقشه راه من بر پایه آن‌ها شکل گرفته است.</p>
-      </div>
-
-      <div class="philosophy-grid">
-        <div class="spotlight-card reveal">
-          <div class="philo-num">01 / DEPTH</div>
-          <h3>یادگیری عمیق به جای کمیت</h3>
-          <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.5rem;">افزایش لیست زبان‌ها و ابزارها هدف نیست؛ تسلط واقعی روی مفاهیم پایه و سازوکار درونی سیستم‌ها اولویت اول است.</p>
-        </div>
-        <div class="spotlight-card reveal">
-          <div class="philo-num">02 / ARCHITECTURE</div>
-          <h3>درک معماری نرم‌افزار</h3>
-          <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.5rem;">از MVC و OOP تا میکروسرویس‌های رویدادمحور؛ هر ابزار جدید باید جایگاه مشخصی در معماری کلان سیستم داشته باشد.</p>
-        </div>
-        <div class="spotlight-card reveal">
-          <div class="philo-num">03 / REAL PROBLEMS</div>
-          <h3>حل مسائل واقعی</h3>
-          <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.5rem;">کدنویسی زمانی ارزشمند است که مسئله‌ای واقعی را با پایداری، سرعت و هزینه نگهداری منطقی حل کند.</p>
-        </div>
-        <div class="spotlight-card reveal">
-          <div class="philo-num">04 / EVOLUTION</div>
-          <h3>تکامل پیوسته با Go و AI</h3>
-          <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.5rem;">پس از تثبیت پایه‌ها، حرکت طبیعی به سمت FastAPI، Kafka و Go برای ساخت سرویس‌های نسل بعدی هوش مصنوعی.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer>
     <div class="container">
-      <div class="footer-inner">
-        <div>
-          <a href="#" class="brand ltr" style="margin-bottom:0.5rem;">
-            <span class="brand-dot"></span>
-            mehrsam<span style="color: var(--accent-cyan);">.codes</span>
-          </a>
-          <p style="color:var(--text-secondary); font-size:0.9rem;">
-            AI & Cloud Native Backend Engineer — Built with passion for clean architecture.
-          </p>
-        </div>
-
-        <div class="social-links">
-          <a href="https://github.com/mehrsam-codes" target="_blank" rel="noopener" class="social-btn" title="GitHub">
-            <i data-lucide="github" style="width:20px;height:20px;"></i>
-          </a>
-          <a href="https://mehrsam-codes.github.io" target="_blank" rel="noopener" class="social-btn" title="Website">
-            <i data-lucide="globe" style="width:20px;height:20px;"></i>
-          </a>
-          <a href="#terminal" class="social-btn" title="Interactive Shell">
-            <i data-lucide="terminal" style="width:20px;height:20px;"></i>
-          </a>
-        </div>
-      </div>
-
-      <div class="copyright ltr">
-        © 2026 mehrsam-codes.github.io — Designed & Engineered for Depth, Clarity, and Scale.
-      </div>
+      <div class="brand ltr" style="justify-content:center;margin-bottom:0.5rem;"><span class="brand-dot"></span>mehrsam<span style="color:var(--accent);">.codes</span></div>
+      <p style="color:var(--muted);font-size:0.88rem;">© 2026 mehrsam-codes.github.io — Three.js 3D + Cloudflare Workers AI</p>
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script>
-    // Initialize Lucide icons
+    const AI_WORKER_URL = "https://mehrsam-ai-worker.mehrsamdevelop.workers.dev";
     lucide.createIcons();
 
-    // Header scroll effect + Scroll progress bar
-    const header = document.getElementById('header');
-    const scrollProgress = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 40);
-      const scrollTop = document.documentElement.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const progress = (scrollTop / scrollHeight) * 100;
-      scrollProgress.style.width = `${progress}%`;
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem("mc_theme") || "dark";
+    const savedAccent = localStorage.getItem("mc_accent") || "cyan";
+    htmlEl.dataset.theme = savedTheme;
+    htmlEl.dataset.accent = savedAccent;
+    document.getElementById("theme-label").textContent = savedTheme === "dark" ? "Dark" : "Light";
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const next = htmlEl.dataset.theme === "dark" ? "light" : "dark";
+      htmlEl.dataset.theme = next;
+      localStorage.setItem("mc_theme", next);
+      document.getElementById("theme-label").textContent = next === "dark" ? "Dark" : "Light";
+      sync3DColors();
     });
-
-    // Typing Effect
-    const phrases = [
-      "Python · Machine Learning · Deep Learning · TensorFlow",
-      "PHP · OOP · MVC Architecture · Laravel",
-      "Linux · Docker · Kubernetes · Cloud Native",
-      "Next: RabbitMQ · Kafka · Microservices · FastAPI · Go"
-    ];
-    let pIdx = 0, cIdx = 0, isDeleting = false;
-    const typedEl = document.getElementById('typed-text');
-    function typeLoop() {
-      const current = phrases[pIdx];
-      typedEl.textContent = current.substring(0, cIdx);
-      let speed = isDeleting ? 28 : 52;
-      if (!isDeleting && cIdx === current.length) {
-        speed = 1900;
-        isDeleting = true;
-      } else if (isDeleting && cIdx === 0) {
-        isDeleting = false;
-        pIdx = (pIdx + 1) % phrases.length;
-        speed = 400;
-      }
-      cIdx += isDeleting ? -1 : 1;
-      setTimeout(typeLoop, speed);
-    }
-    typeLoop();
-
-    // Spotlight Mouse Glow Effect
-    document.querySelectorAll('.spotlight-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    document.querySelectorAll(".accent-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        htmlEl.dataset.accent = btn.dataset.accent;
+        localStorage.setItem("mc_accent", btn.dataset.accent);
+        sync3DColors();
       });
     });
 
-    // Tech Stack Filter Tabs
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const stackCards = document.querySelectorAll('.stack-card');
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        stackCards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
+    const header = document.getElementById("header");
+    const prog = document.getElementById("scroll-progress");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 30);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = `${(window.scrollY / (max || 1)) * 100}%`;
+    });
+
+    const lines = [
+      "Python · TensorFlow · Computer Vision",
+      "PHP · OOP · MVC · Laravel Backend",
+      "Linux · Docker · Kubernetes Cloud Native",
+      "Next: RabbitMQ · Kafka · FastAPI · Go"
+    ];
+    let li = 0, ci = 0, del = false;
+    const typedEl = document.getElementById("typed");
+    (function type() {
+      const cur = lines[li];
+      typedEl.textContent = cur.slice(0, ci);
+      if (!del && ci++ === cur.length) { del = true; setTimeout(type, 1500); return; }
+      if (del && ci-- === 0) { del = false; li = (li + 1) % lines.length; }
+      setTimeout(type, del ? 32 : 60);
+    })();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("show"); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    const techItems = [
+      { name: "Python & TensorFlow", tag: "AI / DL", img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=75" },
+      { name: "Computer Vision", tag: "Vision", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=75" },
+      { name: "PHP & Laravel", tag: "MVC / OOP", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75" },
+      { name: "Linux & CLI", tag: "OS Core", img: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=700&q=75" },
+      { name: "Docker & Kubernetes", tag: "Cloud Native", img: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=700&q=75" },
+      { name: "Kafka & RabbitMQ", tag: "Streaming", img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=75" },
+      { name: "FastAPI", tag: "AI Serving", img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=75" },
+      { name: "Go (Golang)", tag: "Distributed", img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=700&q=75" }
+    ];
+    const galleryEl = document.getElementById("tech-gallery");
+    techItems.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "tilt-card tech-photo-card reveal";
+      card.innerHTML = `<img src="${item.img}" alt="${item.name}" loading="lazy" /><div class="tech-photo-body tilt-inner"><span class="tag">${item.tag}</span><strong>${item.name}</strong></div>`;
+      galleryEl.appendChild(card);
+      io.observe(card);
+    });
+
+    function bindTilt() {
+      document.querySelectorAll(".tilt-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          const rx = ((y / r.height) - 0.5) * -12, ry = ((x / r.width) - 0.5) * 12;
+          card.style.setProperty("--gx", `${x}px`);
+          card.style.setProperty("--gy", `${y}px`);
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)";
         });
       });
-    });
+    }
+    bindTilt();
 
-    // Scroll Reveal Observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Interactive Terminal Logic
-    const termBody = document.getElementById('terminal-body');
-    const termInput = document.getElementById('term-input');
-    const commands = {
-      help: `Available commands:
-  whoami      -> Short bio & engineering identity
-  stack       -> Current active technology stack
-  roadmap     -> Step-by-step learning & architecture plan
-  philosophy  -> Core engineering principles
-  go          -> Why Go is in the roadmap
-  clear       -> Clear terminal output`,
-      whoami: `Mehrsam — Backend Engineer specializing in AI & Cloud Native Infrastructure.
-Website: https://mehrsam-codes.github.io`,
-      stack: `[CURRENT]
-  • AI / ML     : Python, Machine Learning, Deep Learning, TensorFlow, Computer Vision
-  • Backend     : PHP, OOP, MVC Architecture, Laravel
-  • Infra       : Linux, Docker, Kubernetes
-
-[NEXT PHASE]
-  • Distributed : RabbitMQ, Kafka, Microservices, FastAPI, Go`,
-      roadmap: `Phase 1: Deepen Python + ML/DL + TensorFlow + Computer Vision
-Phase 2: Solidify PHP + OOP + MVC + Laravel Backend Architecture
-Phase 3: Master Linux + Docker + Kubernetes Deployment
-Phase 4: Event-driven Systems (RabbitMQ, Kafka), Microservices & FastAPI
-Phase 5: Go for high-performance services & Cloud Native tooling`,
-      philosophy: `"Depth over breadth. Architecture over hype. Real-world projects over checklists."`,
-      go: `Go will enter the stack after mastering the core foundations, targeting high-performance distributed services and Cloud Native tools.`
+    const snippets = {
+      python: `import tensorflow as tf\n\nmodel = tf.keras.Sequential([\n    tf.keras.layers.Conv2D(32, 3, activation="relu"),\n    tf.keras.layers.GlobalAveragePooling2D(),\n    tf.keras.layers.Dense(10, activation="softmax")\n])\nprint("CV pipeline ready -> params:", model.count_params())`,
+      php: `<?php\nnamespace App\\Services;\n\nfinal class VisionDispatchService {\n    public function handle(string $jobId): string {\n        return "Dispatched Laravel queue job #{$jobId}";\n    }\n}`,
+      go: `package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Cloud Native worker healthy on K8s pod")\n}`
     };
+    let activeLang = "python";
+    const editor = document.getElementById("code-editor");
+    const termLog = document.getElementById("term-log");
+    editor.value = snippets.python;
 
-    function runCommand(raw) {
-      const cmd = raw.trim().toLowerCase();
-      if (!cmd) return;
-      if (cmd === 'clear') {
-        termBody.innerHTML = '';
-        return;
-      }
-      const line = document.createElement('div');
-      line.className = 'term-line';
-      line.innerHTML = `<span class="term-prompt">mehrsam@dev:~$</span> <span class="term-cmd">${cmd}</span>`;
-      termBody.appendChild(line);
-
-      const out = document.createElement('div');
-      out.className = 'term-line term-out';
-      out.textContent = commands[cmd] || `Command not found: '${cmd}'. Type 'help' for available commands.`;
-      termBody.appendChild(out);
-      termBody.scrollTop = termBody.scrollHeight;
-    }
-
-    termInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        runCommand(termInput.value);
-        termInput.value = '';
-      }
-    });
-    document.querySelectorAll('.quick-cmd').forEach(btn => {
-      btn.addEventListener('click', () => runCommand(btn.dataset.cmd));
-    });
-
-    // Interactive Neural Network Canvas Background
-    const canvas = document.getElementById('neural-canvas');
-    const ctx = canvas.getContext('2d');
-    let width, height, particles = [];
-    const mouse = { x: null, y: null, radius: 150 };
-
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    window.addEventListener('mousemove', e => {
-      mouse.x = e.x;
-      mouse.y = e.y;
-    });
-
-    const count = Math.min(75, Math.floor((width * height) / 18000));
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: Math.random() * 2 + 1
+    document.querySelectorAll(".lang-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".lang-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeLang = tab.dataset.lang;
+        editor.value = snippets[activeLang];
       });
+    });
+
+    const appendTerm = (t) => { termLog.textContent += `\n${t}`; termLog.scrollTop = termLog.scrollHeight; };
+    document.getElementById("run-code").addEventListener("click", () => {
+      appendTerm(`$ run --lang=${activeLang} (${editor.value.split("\n").length} lines) -> simulated OK`);
+    });
+    document.getElementById("term-input").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const cmd = e.target.value.trim().toLowerCase();
+      e.target.value = "";
+      if (!cmd) return;
+      appendTerm(`$ ${cmd}`);
+      if (cmd === "help") appendTerm("commands: help, ls, cat architecture.yml, stack, rank, bench, clear");
+      else if (cmd === "ls") appendTerm("architecture.yml  docker-compose.yml  k8s/  models/  services/");
+      else if (cmd === "cat architecture.yml") appendTerm("active: Python/TF/CV, PHP/Laravel, Linux/Docker/K8s | next: Kafka, FastAPI, Go");
+      else if (cmd === "stack") appendTerm("Python · TensorFlow · CV · PHP · Laravel · Linux · Docker · K8s · Go");
+      else if (cmd === "rank") appendTerm("AI 82% · Laravel 86% · K8s 74% · Go 45%");
+      else if (cmd === "bench") appendTerm("Simulated throughput: 18.4k req/s");
+      else if (cmd === "clear") termLog.textContent = "[3d-lab] Cleared.";
+      else appendTerm(`unknown command: ${cmd}`);
+    });
+    document.getElementById("clear-term").addEventListener("click", () => { termLog.textContent = "[3d-lab] Cleared."; });
+
+    const drawer = document.getElementById("ai-drawer");
+    const toggleAi = () => drawer.classList.toggle("open");
+    document.getElementById("ai-toggle").addEventListener("click", toggleAi);
+    document.getElementById("open-ai-hero").addEventListener("click", () => drawer.classList.add("open"));
+    document.getElementById("ai-close").addEventListener("click", toggleAi);
+
+    const aiMsgs = document.getElementById("ai-msgs");
+    const history = [];
+    function addMsg(role, text, id = "") {
+      const div = document.createElement("div");
+      div.className = `msg ${role === "user" ? "user" : "bot"}`;
+      if (id) div.id = id;
+      div.textContent = text;
+      aiMsgs.appendChild(div);
+      aiMsgs.scrollTop = aiMsgs.scrollHeight;
+      return div;
     }
 
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 130) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 130) * 0.22})`;
-            ctx.lineWidth = 0.8;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-          }
-        }
-
-        if (mouse.x !== null) {
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < mouse.radius) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - dist / mouse.radius) * 0.4})`;
-            ctx.lineWidth = 1;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-          }
-        }
+    document.getElementById("ai-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("ai-input");
+      const q = inp.value.trim();
+      if (!q) return;
+      addMsg("user", q);
+      inp.value = "";
+      const pending = addMsg("bot", "در حال پردازش...", `ai-${Date.now()}`);
+      try {
+        const res = await fetch(AI_WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: q, history })
+        });
+        const data = await res.json();
+        if (!res.ok) { pending.textContent = data?.error || "خطا از سمت Worker"; return; }
+        pending.textContent = data.reply || "پاسخی دریافت نشد.";
+        history.push({ role: "user", text: q }, { role: "assistant", text: pending.textContent });
+        if (history.length > 12) history.splice(0, history.length - 12);
+      } catch {
+        pending.textContent = "خطای شبکه؛ وضعیت Deploy ورکر را بررسی کنید.";
       }
-      requestAnimationFrame(animate);
+    });
+
+    // Three.js 3D Scene
+    const canvas = document.getElementById("bg-3d");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 1000);
+    camera.position.z = 26;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+    const coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(7.2, 1), new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.28 }));
+    coreMesh.position.set(8, 0, -4);
+    scene.add(coreMesh);
+
+    const ringMesh = new THREE.Mesh(new THREE.TorusGeometry(11.5, 0.08, 12, 120), new THREE.MeshBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.35 }));
+    ringMesh.rotation.x = Math.PI / 2.4;
+    ringMesh.position.copy(coreMesh.position);
+    scene.add(ringMesh);
+
+    const pCount = 900, pos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount * 3; i++) pos[i] = (Math.random() - 0.5) * 65;
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.16, transparent: true, opacity: 0.65 });
+    scene.add(new THREE.Points(pGeo, pMat));
+
+    function sync3DColors() {
+      const st = getComputedStyle(htmlEl);
+      const acc = st.getPropertyValue("--accent").trim() || "#38bdf8";
+      const acc2 = st.getPropertyValue("--accent-2").trim() || "#818cf8";
+      coreMesh.material.color.set(acc);
+      pMat.color.set(acc);
+      ringMesh.material.color.set(acc2);
+      const isLight = htmlEl.dataset.theme === "light";
+      coreMesh.material.opacity = isLight ? 0.18 : 0.28;
+      pMat.opacity = isLight ? 0.38 : 0.65;
     }
-    animate();
+    sync3DColors();
+
+    let mx = 0, my = 0;
+    window.addEventListener("mousemove", (e) => { mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2; });
+    window.addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+    (function animate() {
+      requestAnimationFrame(animate);
+      coreMesh.rotation.y += 0.0028; coreMesh.rotation.x += 0.0014; ringMesh.rotation.z += 0.0022;
+      camera.position.x += (mx * 2.2 - camera.position.x) * 0.04;
+      camera.position.y += (-my * 1.8 - window.scrollY * 0.0048 - camera.position.y) * 0.04;
+      camera.lookAt(0, 0, -4);
+      renderer.render(scene, camera);
+    })();
   </script>
 </body>
 </html>
