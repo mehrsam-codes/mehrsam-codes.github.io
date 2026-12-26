@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mehrsam Codes | 3D AI, Cloud Native &amp; Interactive Lab</title>
-  <meta name="description" content="3D interactive portfolio — Python, ML, TensorFlow, Computer Vision, PHP, Laravel, Linux, Docker, Kubernetes, RabbitMQ, Kafka, FastAPI & Go." />
+  <title>Mehrsam Codes | 3D AI &amp; Core Lab</title>
+  <meta name="description" content="3D interactive portfolio — Python (Pyodide), PHP, Laravel, Go, ML, TensorFlow, Computer Vision, Kafka, RabbitMQ & FastAPI." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,7 @@
 
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
   <script src="./templates.js"></script>
 
   <style>
@@ -96,7 +97,7 @@
     .chip-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
     .swatch { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); }
 
-    .hero { min-height: 95vh; display: flex; align-items: center; padding: 7rem 0 3.2rem; }
+    .hero { min-height: 94vh; display: flex; align-items: center; padding: 7rem 0 3.2rem; }
     .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.8rem; align-items: center; }
     .pill-tag {
       display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.78rem;
@@ -133,8 +134,8 @@
     .floating { animation: floatY 5.5s ease-in-out infinite; }
     @keyframes floatY { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
 
-    section { padding: 4.8rem 0; position: relative; z-index: 2; }
-    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 2.8rem; }
+    section { padding: 4.6rem 0; position: relative; z-index: 2; }
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 2.6rem; }
     .sec-head h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 900; margin-bottom: 0.55rem; }
     .sec-head p { color: var(--muted); }
 
@@ -150,7 +151,7 @@
     .meter { height: 9px; border-radius: 99px; background: rgba(148,163,184,0.2); overflow: hidden; margin-top: 0.75rem; }
     .meter > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok)); }
 
-    .filter-row { display: flex; justify-content: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    .filter-row { display: flex; justify-content: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
     .tech-photo-card { padding: 0; display: flex; flex-direction: column; }
     .tech-photo-card img { width: 100%; height: 144px; object-fit: cover; transition: transform 0.5s ease; }
@@ -171,6 +172,16 @@
     }
     .lang-tab.active { background: var(--accent); color: #050811; border-color: var(--accent); font-weight: 700; }
 
+    .scratch-bar {
+      display: flex; gap: 0.35rem; flex-wrap: wrap; padding: 0.5rem 0.9rem;
+      border-bottom: 1px solid var(--border); background: rgba(148,163,184,0.03);
+    }
+    .scratch-tab {
+      padding: 0.24rem 0.6rem; border-radius: 7px; border: 1px solid var(--border);
+      background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer;
+    }
+    .scratch-tab.active { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.12); }
+
     .tpl-bar {
       display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;
       padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); background: rgba(148,163,184,0.04);
@@ -179,9 +190,9 @@
       padding: 0.4rem 0.65rem; border-radius: 9px; border: 1px solid var(--border);
       background: var(--code-bg); color: var(--text); font-size: 0.8rem; outline: none; font-family: inherit;
     }
-    .tpl-bar select { flex: 1; min-width: 210px; }
+    .tpl-bar select { flex: 1; min-width: 200px; }
 
-    .editor-wrap { display: flex; background: var(--code-bg); min-height: 275px; }
+    .editor-wrap { display: flex; background: var(--code-bg); min-height: 270px; }
     .line-nums {
       width: 44px; padding: 0.9rem 0.4rem; text-align: center;
       font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.7;
@@ -193,10 +204,15 @@
       background: transparent; color: var(--text); font-family: var(--font-mono);
       font-size: 0.84rem; line-height: 1.7; direction: ltr; text-align: left;
     }
+    .telemetry {
+      display: flex; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+      padding: 0.45rem 1rem; border-top: 1px solid var(--border); background: rgba(148,163,184,0.05);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); direction: ltr;
+    }
     .output-box {
       border-top: 1px solid var(--border); background: rgba(16, 185, 129, 0.05);
       padding: 0.8rem 1rem; font-family: var(--font-mono); font-size: 0.82rem;
-      color: var(--ok); white-space: pre-wrap; min-height: 78px; max-height: 165px; overflow-y: auto;
+      color: var(--ok); white-space: pre-wrap; min-height: 82px; max-height: 175px; overflow-y: auto;
       direction: ltr; text-align: left;
     }
 
@@ -212,7 +228,7 @@
     .q-btn:hover { background: var(--accent); color: #050811; }
 
     .term-log {
-      padding: 0.95rem 1rem; min-height: 290px; max-height: 410px; overflow-y: auto;
+      padding: 0.95rem 1rem; min-height: 290px; max-height: 430px; overflow-y: auto;
       font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.65;
       color: var(--muted); white-space: pre-wrap; flex: 1; direction: ltr; text-align: left;
       background: var(--code-bg);
@@ -235,12 +251,7 @@
     .kpi { padding: 0.85rem; border-radius: 14px; border: 1px solid var(--border); background: rgba(148,163,184,0.06); text-align: center; }
     .kpi strong { display: block; font-size: 1.25rem; color: var(--accent); }
 
-    .todo-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.8rem; }
-    .todo-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 0.6rem;
-      padding: 0.62rem 0.85rem; border-radius: 12px; border: 1px solid var(--border); background: rgba(148,163,184,0.05);
-    }
-    .todo-item.done span { text-decoration: line-through; opacity: 0.55; }
+    .challenge-box { padding: 0.95rem; border-radius: 14px; border: 1px solid var(--border); background: rgba(148,163,184,0.05); margin-top: 0.7rem; }
 
     .ai-section-box {
       max-width: 960px; margin: 0 auto; background: var(--surface-strong);
@@ -304,8 +315,8 @@
         <ul>
           <li><a href="#rank">پیشرفت</a></li>
           <li><a href="#gallery">تکنولوژی‌ها</a></li>
-          <li><a href="#arena">کد و خروجی</a></li>
-          <li><a href="#sim">شبیه‌ساز و کاربان</a></li>
+          <li><a href="#arena">هسته کد و خروجی</a></li>
+          <li><a href="#sim">شبیه‌ساز و چالش</a></li>
           <li><a href="#assistant">دستیار AI</a></li>
           <li><a href="#roadmap">نقشه راه</a></li>
         </ul>
@@ -325,35 +336,34 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="reveal">
-        <span class="pill-tag"><i data-lucide="orbit" style="width:14px;height:14px;"></i>3D Lab · 135 Templates · Live AI · CLI</span>
-        <h1>فضای <span class="grad">سه‌بعدی کدنویسی، هوش مصنوعی و Cloud Native</span></h1>
+        <span class="pill-tag"><i data-lucide="cpu" style="width:14px;height:14px;"></i>Pyodide Python · PHP &amp; Go Core · 135 Templates</span>
+        <h1>فضای <span class="grad">سه‌بعدی اجرای کد، هوش مصنوعی و بک‌اند</span></h1>
         <div class="typed-line ltr" id="typed"></div>
         <p>
-          تمرکز فعلی روی <strong>Python (ML, DL, TensorFlow, Computer Vision)</strong>، <strong>PHP &amp; Laravel (OOP, MVC, Livewire)</strong> و زیرساخت <strong>Linux, Docker, Kubernetes</strong>؛ و در ادامه <strong>RabbitMQ, Kafka, Microservices, FastAPI</strong> و <strong>Go</strong>.
+          تمرکز فعلی روی <strong>Python (ML, DL, TensorFlow, Computer Vision)</strong> و <strong>PHP &amp; Laravel (OOP, MVC)</strong>؛ و در ادامه <strong>RabbitMQ, Kafka, FastAPI</strong> و <strong>Go</strong>.
         </p>
         <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
-          <a href="#arena" class="btn btn-primary"><i data-lucide="play" style="width:17px;height:17px;"></i>اجرای قالب‌ها</a>
+          <a href="#arena" class="btn btn-primary"><i data-lucide="play" style="width:17px;height:17px;"></i>اجرای کد در هسته</a>
           <a href="#assistant" class="btn btn-ghost"><i data-lucide="bot" style="width:17px;height:17px;"></i>چت با دستیار AI</a>
-          <a href="https://github.com/mehrsam-codes" target="_blank" rel="noopener" class="btn btn-ghost"><i data-lucide="github" style="width:17px;height:17px;"></i>GitHub</a>
+          <a href="https://mehrsammirshekar.ir/%d8%aa%d9%85%d8%a7%d8%b3-%d8%a8%d8%a7-%d9%85%d9%86/" target="_blank" rel="noopener" class="btn btn-ghost"><i data-lucide="globe" style="width:17px;height:17px;"></i>تماس با مهرسام</a>
         </div>
       </div>
 
       <div class="tilt-card floating reveal" style="padding:0;">
         <div class="panel-top">
           <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-          <span class="mono" style="font-size:0.76rem;color:var(--muted);">architecture.yml</span>
+          <span class="mono" style="font-size:0.76rem;color:var(--muted);">runtime.yml</span>
         </div>
         <pre class="mono tilt-inner" style="padding:1.3rem;font-size:0.82rem;overflow-x:auto;color:var(--text);">site: mehrsam-codes.github.io
-ai_worker: mehrsam-ai-worker.mehrsamdevelop.workers.dev
+personal: mehrsammirshekar.ir
+phone: 09961885896
 
-active_stack:
-  ai: [Python, ML, DL, TensorFlow, CV]
-  backend: [PHP, OOP, MVC, Laravel, Livewire]
-  infra: [Linux, Docker, Kubernetes]
+runtimes:
+  python: pyodide-wasm-core
+  php:    browser-eval-core
+  go:     browser-eval-core
 
-next_phase:
-  messaging: [RabbitMQ, Kafka]
-  services: [Microservices, FastAPI, Go]</pre>
+next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
       </div>
     </div>
   </section>
@@ -362,13 +372,13 @@ next_phase:
     <div class="container">
       <div class="sec-head reveal">
         <h2>تابلو پیشرفت و آمادگی</h2>
-        <p>شاخص‌های تمرکز عملی روی معماری، پیاده‌سازی و زیرساخت.</p>
+        <p>شاخص‌های تمرکز عملی روی هوش مصنوعی، بک‌اند و معماری توزیع‌شده.</p>
       </div>
       <div class="rank-grid">
-        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>AI &amp; Computer Vision</strong><span class="mono">84%</span></div><div class="meter"><span style="width:84%"></span></div></div></div>
-        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>PHP OOP &amp; Laravel</strong><span class="mono">88%</span></div><div class="meter"><span style="width:88%"></span></div></div></div>
-        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Linux / Docker / K8s</strong><span class="mono">76%</span></div><div class="meter"><span style="width:76%"></span></div></div></div>
-        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Kafka / FastAPI / Go</strong><span class="mono">48%</span></div><div class="meter"><span style="width:48%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>AI &amp; Computer Vision</strong><span class="mono">85%</span></div><div class="meter"><span style="width:85%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>PHP OOP &amp; Laravel</strong><span class="mono">89%</span></div><div class="meter"><span style="width:89%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Python Core &amp; NumPy</strong><span class="mono">84%</span></div><div class="meter"><span style="width:84%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Kafka / FastAPI / Go</strong><span class="mono">52%</span></div><div class="meter"><span style="width:52%"></span></div></div></div>
       </div>
     </div>
   </section>
@@ -383,7 +393,7 @@ next_phase:
         <button class="chip-btn filter-btn active" data-filter="all">همه</button>
         <button class="chip-btn filter-btn" data-filter="ai">هوش مصنوعی</button>
         <button class="chip-btn filter-btn" data-filter="backend">بک‌اند</button>
-        <button class="chip-btn filter-btn" data-filter="infra">زیرساخت</button>
+        <button class="chip-btn filter-btn" data-filter="stream">پیام‌رسان و سرویس</button>
       </div>
       <div class="gallery-grid" id="tech-gallery"></div>
     </div>
@@ -392,8 +402,8 @@ next_phase:
   <section id="arena">
     <div class="container">
       <div class="sec-head reveal">
-        <h2>محیط کدنویسی، ۴۵ قالب هر زبان و خروجی زنده</h2>
-        <p>بیش از ۴۰ قالب آماده برای <strong>Python</strong>، <strong>PHP</strong> و <strong>Go</strong> همراه با نمایش خروجی کد در باکس Output و ترمینال.</p>
+        <h2>محیط کدنویسی، هسته Python/PHP/Go و خروجی زنده</h2>
+        <p>کد پایتون با <strong>Pyodide</strong> واقعی اجرا می‌شود و PHP/Go با هسته داخلی + ۴۵ قالب آماده هر زبان ارزیابی می‌شوند.</p>
       </div>
       <div class="arena reveal">
         <div class="panel">
@@ -409,6 +419,12 @@ next_phase:
             </div>
           </div>
 
+          <div class="scratch-bar" id="scratch-bar">
+            <button class="scratch-tab active" data-slot="0">main</button>
+            <button class="scratch-tab" data-slot="1">scratch_1</button>
+            <button class="scratch-tab" data-slot="2">scratch_2</button>
+          </div>
+
           <div class="tpl-bar">
             <input type="text" id="tpl-search" placeholder="جست‌وجو در قالب‌ها..." style="width:160px;" />
             <select id="tpl-select"></select>
@@ -420,30 +436,34 @@ next_phase:
             <textarea class="editor" id="code-editor" spellcheck="false"></textarea>
           </div>
 
+          <div class="telemetry">
+            <span id="tel-engine">engine: pyodide-ready</span>
+            <span id="tel-stats">lines: 1 | time: 0ms</span>
+          </div>
+
           <div class="panel-top" style="border-top:1px solid var(--border);border-bottom:none;">
             <span class="mono" style="font-size:0.75rem;color:var(--ok);">STDOUT / OUTPUT</span>
             <button class="chip-btn" id="clear-output">Clear Output</button>
           </div>
-          <pre class="output-box" id="code-output">// Click "Run & Output" to execute selected template.</pre>
+          <pre class="output-box" id="code-output">// Write code or pick a template and click "Run & Output".</pre>
         </div>
 
         <div class="panel">
           <div class="panel-top">
-            <span class="mono" style="font-size:0.78rem;"><span class="ai-status-dot"></span> lab@cloud-native: ~</span>
+            <span class="mono" style="font-size:0.78rem;"><span class="ai-status-dot"></span> core@python-php-go: ~</span>
             <button class="chip-btn" id="clear-term">Clear</button>
           </div>
           <div class="term-quick">
             <button class="q-btn" data-cmd="help">help</button>
-            <button class="q-btn" data-cmd="neofetch">neofetch</button>
+            <button class="q-btn" data-cmd="cores">cores</button>
             <button class="q-btn" data-cmd="templates">templates</button>
             <button class="q-btn" data-cmd="run">run</button>
             <button class="q-btn" data-cmd="stack">stack</button>
-            <button class="q-btn" data-cmd="bench">bench</button>
             <button class="q-btn" data-cmd="ask سلام">ask AI</button>
           </div>
           <div class="term-log" id="term-log"></div>
           <div class="term-cmd-row">
-            <span class="mono t-ok">user@lab:~$</span>
+            <span class="mono t-ok">core@lab:~$</span>
             <input type="text" id="term-input" placeholder="Type command (Tab autocomplete, ↑/↓ history)..." autocomplete="off" />
           </div>
         </div>
@@ -454,38 +474,43 @@ next_phase:
   <section id="sim">
     <div class="container">
       <div class="sec-head reveal">
-        <h2>شبیه‌ساز کلاستر و میز کار «کاربان»</h2>
-        <p>تغییر پارامترهای زیرساخت و مدیریت تسک‌های سریع با ذخیره‌سازی محلی.</p>
+        <h2>شبیه‌ساز هسته زبان‌ها و چالش کدنویسی</h2>
+        <p>تنظیم تعداد Worker Threadها برای Python/PHP/Go و تولید چالش تمرینی فوری.</p>
       </div>
       <div class="sim-grid">
         <div class="tilt-card reveal">
           <div class="tilt-inner">
-            <h3 style="margin-bottom:0.9rem;">شبیه‌ساز Kubernetes &amp; RPS</h3>
+            <h3 style="margin-bottom:0.9rem;">شبیه‌ساز Worker Pool هسته‌ها</h3>
             <div class="slider-row">
-              <label><span>تعداد نودها (Nodes)</span><span class="mono" id="lbl-nodes">4</span></label>
-              <input type="range" id="rng-nodes" min="1" max="16" value="4" />
+              <label><span>تعداد Threadها (Workers)</span><span class="mono" id="lbl-workers">4</span></label>
+              <input type="range" id="rng-workers" min="1" max="16" value="4" />
             </div>
             <div class="slider-row">
-              <label><span>ترافیک ورودی (k req/s)</span><span class="mono" id="lbl-rps">18</span></label>
-              <input type="range" id="rng-rps" min="2" max="120" value="18" />
+              <label><span>صف پردازش (Jobs/s)</span><span class="mono" id="lbl-jobs">24</span></label>
+              <input type="range" id="rng-jobs" min="2" max="120" value="24" />
             </div>
-            <button class="btn btn-ghost" id="btn-sim-log">ارسال گزارش به ترمینال</button>
+            <button class="btn btn-ghost" id="btn-sim-log">ارسال گزارش هسته به ترمینال</button>
             <div class="kpi-row">
-              <div class="kpi"><small style="color:var(--muted);">p95 Latency</small><strong class="mono" id="kpi-lat">14ms</strong></div>
-              <div class="kpi"><small style="color:var(--muted);">CPU Load</small><strong class="mono" id="kpi-cpu">42%</strong></div>
-              <div class="kpi"><small style="color:var(--muted);">Health</small><strong class="mono" id="kpi-ok" style="color:var(--ok);">OK</strong></div>
+              <div class="kpi"><small style="color:var(--muted);">Queue Delay</small><strong class="mono" id="kpi-lat">12ms</strong></div>
+              <div class="kpi"><small style="color:var(--muted);">Core Load</small><strong class="mono" id="kpi-cpu">38%</strong></div>
+              <div class="kpi"><small style="color:var(--muted);">Status</small><strong class="mono" id="kpi-ok" style="color:var(--ok);">READY</strong></div>
             </div>
           </div>
         </div>
 
         <div class="tilt-card reveal">
           <div class="tilt-inner">
-            <h3 style="margin-bottom:0.7rem;">تسک‌های سریع کاربان</h3>
-            <form id="todo-form" style="display:flex;gap:0.45rem;">
-              <input type="text" id="todo-input" placeholder="تسک جدید (مثلاً تست API کاربان)..." style="flex:1;padding:0.62rem 0.85rem;border-radius:11px;border:1px solid var(--border);background:var(--code-bg);color:var(--text);font-family:inherit;outline:none;" />
-              <button class="btn btn-primary" type="submit" style="padding:0.62rem 1rem;">افزودن</button>
-            </form>
-            <ul class="todo-list" id="todo-list"></ul>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <h3>چالش سریع کدنویسی</h3>
+              <button class="btn btn-primary" id="btn-challenge" style="padding:0.48rem 0.9rem;font-size:0.8rem;">چالش جدید</button>
+            </div>
+            <div class="challenge-box">
+              <div id="challenge-text" style="font-size:0.92rem;color:var(--text);">روی «چالش جدید» کلیک کن تا یک تمرین برای زبان فعلی در ادیتور بارگذاری شود.</div>
+              <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <button class="chip-btn" id="btn-check-challenge">بررسی خروجی چالش</button>
+                <span class="mono" id="challenge-status" style="font-size:0.78rem;color:var(--accent);">idle</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -496,7 +521,7 @@ next_phase:
     <div class="container">
       <div class="sec-head reveal">
         <h2>دستیار هوش مصنوعی زنده</h2>
-        <p>متصل به Cloudflare Workers AI رایگان. مخاطب «کاربر» است و می‌توانی اسمت و علاقه‌ات را بگویی تا همکاری کنیم.</p>
+        <p>متصل به Cloudflare Workers AI. مخاطب «کاربر» است و برای همکاری لینک تماس و شماره مستقیم ارائه می‌شود.</p>
       </div>
 
       <div class="ai-section-box reveal">
@@ -530,13 +555,13 @@ next_phase:
     <div class="container">
       <div class="sec-head reveal">
         <h2>نقشه راه مهندسی</h2>
-        <p>مسیر منظم از مدل‌سازی و MVC تا کانتینرها، پیام‌رسان‌ها، FastAPI و Go.</p>
+        <p>مسیر منظم از مدل‌سازی و MVC تا پیام‌رسان‌ها، FastAPI و Go.</p>
       </div>
       <div class="roadmap-grid">
         <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 01</span><h3 style="margin-top:0.55rem;">Python + TensorFlow + CV</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">پایپ‌لاین داده، آموزش شبکه‌های عصبی و بینایی ماشین.</p></div></div>
-        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 02</span><h3 style="margin-top:0.55rem;">PHP OOP + MVC + Laravel</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">معماری لایه‌ای تمیز، Livewire و APIهای مقیاس‌پذیر.</p></div></div>
-        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 03</span><h3 style="margin-top:0.55rem;">Linux + Docker + Kubernetes</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">کانتینرسازی سرویس‌ها، مدیریت کلاستر و استقرار پایدار.</p></div></div>
-        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 04 &amp; 05</span><h3 style="margin-top:0.55rem;">Kafka, FastAPI &amp; Go</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">میکروسرویس‌های رویدادمحور، سرو مدل‌های AI و سرویس‌های پرکارایی.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 02</span><h3 style="margin-top:0.55rem;">PHP OOP + MVC + Laravel</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">معماری لایه‌ای تمیز و APIهای مقیاس‌پذیر.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 03</span><h3 style="margin-top:0.55rem;">RabbitMQ &amp; Kafka</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">صف پیام، استریم رویداد و پردازش ناهمگام.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 04</span><h3 style="margin-top:0.55rem;">FastAPI &amp; Go</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">سرو مدل‌های هوش مصنوعی و سرویس‌های پرکارایی.</p></div></div>
       </div>
     </div>
   </section>
@@ -553,12 +578,14 @@ next_phase:
   <footer>
     <div class="container">
       <div class="brand ltr" style="justify-content:center;margin-bottom:0.45rem;"><span class="brand-dot"></span>mehrsam<span style="color:var(--accent);">.codes</span></div>
-      <p style="color:var(--muted);font-size:0.86rem;">© 2026 mehrsam-codes.github.io — Three.js 3D + 135 Code Templates + Cloudflare Workers AI</p>
+      <p style="color:var(--muted);font-size:0.86rem;">© 2026 mehrsam-codes.github.io — Pyodide Python + PHP/Go Core + Workers AI</p>
     </div>
   </footer>
 
   <script>
     const AI_WORKER_URL = "https://mehrsam-ai-worker.mehrsamdevelop.workers.dev";
+    const CONTACT_URL = "https://mehrsammirshekar.ir/%d8%aa%d9%85%d8%a7%d8%b3-%d8%a8%d8%a7-%d9%85%d9%86/";
+    const PHONE_NUMBER = "09961885896";
     lucide.createIcons();
 
     const htmlEl = document.documentElement;
@@ -592,10 +619,9 @@ next_phase:
     });
 
     const lines = [
-      "Python · TensorFlow · Computer Vision",
-      "PHP · OOP · MVC · Laravel & Livewire",
-      "Linux · Docker · Kubernetes Cloud Native",
-      "Next: RabbitMQ · Kafka · FastAPI · Go"
+      "Python (Pyodide) · TensorFlow · Computer Vision",
+      "PHP · OOP · MVC · Laravel Backend",
+      "RabbitMQ · Kafka · FastAPI · Go"
     ];
     let li = 0, ci = 0, del = false;
     const typedEl = document.getElementById("typed");
@@ -617,22 +643,10 @@ next_phase:
       { name: "Computer Vision", tag: "Vision", cat: "ai", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=75" },
       { name: "PHP & Laravel", tag: "MVC / OOP", cat: "backend", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75" },
       { name: "FastAPI", tag: "AI Serving", cat: "backend", img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=75" },
-      { name: "Go (Golang)", tag: "Distributed", cat: "backend", img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=700&q=75" },
-      { name: "Linux & CLI", tag: "OS Core", cat: "infra", img: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=700&q=75" },
-      { name: "Docker & Kubernetes", tag: "Cloud Native", cat: "infra", img: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=700&q=75" },
-      { name: "Kafka & RabbitMQ", tag: "Streaming", cat: "infra", img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=75" }
+      { name: "Go (Golang)", tag: "Distributed", cat: "stream", img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=700&q=75" },
+      { name: "Kafka & RabbitMQ", tag: "Streaming", cat: "stream", img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=75" }
     ];
     const galleryEl = document.getElementById("tech-gallery");
-    function renderGallery(cat = "all") {
-      galleryEl.innerHTML = "";
-      techItems.filter((t) => cat === "all" || t.cat === cat).forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "tilt-card tech-photo-card reveal show";
-        card.innerHTML = `<img src="${item.img}" alt="${item.name}" loading="lazy" /><div class="tech-photo-body tilt-inner"><span class="tag">${item.tag}</span><strong>${item.name}</strong></div>`;
-        bindTilt(card);
-        galleryEl.appendChild(card);
-      });
-    }
     function bindTilt(card) {
       card.addEventListener("mousemove", (e) => {
         const r = card.getBoundingClientRect();
@@ -647,6 +661,16 @@ next_phase:
       });
     }
     document.querySelectorAll(".tilt-card").forEach(bindTilt);
+    function renderGallery(cat = "all") {
+      galleryEl.innerHTML = "";
+      techItems.filter((t) => cat === "all" || t.cat === cat).forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "tilt-card tech-photo-card reveal show";
+        card.innerHTML = `<img src="${item.img}" alt="${item.name}" loading="lazy" /><div class="tech-photo-body tilt-inner"><span class="tag">${item.tag}</span><strong>${item.name}</strong></div>`;
+        bindTilt(card);
+        galleryEl.appendChild(card);
+      });
+    }
     renderGallery("all");
     document.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -656,7 +680,6 @@ next_phase:
       });
     });
 
-    // Fallback templates if templates.js wasn't loaded
     const fallbackBank = window.CODE_TEMPLATES || {
       python: Array.from({ length: 45 }, (_, i) => ({ id: `py-${i+1}`, title: `${i+1}. Python Sample ${i+1}`, code: `print("Python template #${i+1} ready")`, output: `Python template #${i+1} ready` })),
       php:    Array.from({ length: 45 }, (_, i) => ({ id: `php-${i+1}`, title: `${i+1}. PHP Sample ${i+1}`, code: `<?php\necho "PHP template #${i+1} ready";`, output: `PHP template #${i+1} ready` })),
@@ -664,17 +687,29 @@ next_phase:
     };
 
     let activeLang = "python";
+    let activeSlot = 0;
     let filteredTemplates = [];
+    const scratchStore = JSON.parse(localStorage.getItem("mc_scratch_v1") || '{"python":["","",""],"php":["","",""],"go":["","",""]}');
+
     const editor = document.getElementById("code-editor");
     const lineNums = document.getElementById("line-nums");
     const tplSelect = document.getElementById("tpl-select");
     const tplSearch = document.getElementById("tpl-search");
     const tplCount = document.getElementById("tpl-count");
     const codeOutput = document.getElementById("code-output");
+    const telEngine = document.getElementById("tel-engine");
+    const telStats = document.getElementById("tel-stats");
 
     function updateLineNums() {
-      const count = editor.value.split("\n").length;
-      lineNums.innerHTML = Array.from({ length: count }, (_, i) => i + 1).join("<br>");
+      const linesArr = editor.value.split("\n");
+      lineNums.innerHTML = Array.from({ length: linesArr.length }, (_, i) => i + 1).join("<br>");
+      const curTime = telStats.dataset.ms || "0";
+      telStats.textContent = `lines: ${linesArr.length} | time: ${curTime}ms`;
+    }
+
+    function saveScratch() {
+      scratchStore[activeLang][activeSlot] = editor.value;
+      localStorage.setItem("mc_scratch_v1", JSON.stringify(scratchStore));
     }
 
     function applyTemplateList(query = "") {
@@ -683,15 +718,19 @@ next_phase:
       filteredTemplates = q ? source.filter((t) => t.title.toLowerCase().includes(q) || t.code.toLowerCase().includes(q)) : source;
       tplCount.textContent = `${filteredTemplates.length}/${source.length}`;
       tplSelect.innerHTML = filteredTemplates.map((t, idx) => `<option value="${idx}">${t.title}</option>`).join("");
-      if (filteredTemplates[0]) {
+      const savedSlot = scratchStore[activeLang][activeSlot];
+      if (savedSlot) {
+        editor.value = savedSlot;
+      } else if (filteredTemplates[0]) {
         editor.value = filteredTemplates[0].code;
-        updateLineNums();
-        codeOutput.textContent = `// Selected: ${filteredTemplates[0].title}\n// Click "Run & Output" to print output.`;
       }
+      updateLineNums();
+      telEngine.textContent = `engine: ${activeLang === "python" ? "pyodide-wasm" : "core-eval"}`;
     }
 
     document.querySelectorAll(".lang-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
+        saveScratch();
         document.querySelectorAll(".lang-tab").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
         activeLang = tab.dataset.lang;
@@ -700,30 +739,106 @@ next_phase:
       });
     });
 
+    document.querySelectorAll(".scratch-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        saveScratch();
+        document.querySelectorAll(".scratch-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeSlot = Number(tab.dataset.slot);
+        const saved = scratchStore[activeLang][activeSlot];
+        if (saved) editor.value = saved;
+        updateLineNums();
+      });
+    });
+
     tplSearch.addEventListener("input", () => applyTemplateList(tplSearch.value));
     tplSelect.addEventListener("change", () => {
       const item = filteredTemplates[Number(tplSelect.value)];
       if (item) {
         editor.value = item.code;
+        saveScratch();
         updateLineNums();
-        codeOutput.textContent = `// Ready: ${item.title}`;
+        codeOutput.textContent = `// Selected: ${item.title}`;
       }
     });
-    editor.addEventListener("input", updateLineNums);
-
+    editor.addEventListener("input", () => { saveScratch(); updateLineNums(); });
     document.getElementById("copy-code").addEventListener("click", () => {
       navigator.clipboard?.writeText(editor.value);
       logTerm("Code copied to clipboard.", "t-ok");
     });
-    document.getElementById("clear-output").addEventListener("click", () => {
-      codeOutput.textContent = "";
-    });
+    document.getElementById("clear-output").addEventListener("click", () => { codeOutput.textContent = ""; });
+
+    let pyodideReady = null;
+    async function ensurePyodide() {
+      if (typeof loadPyodide !== "function") return null;
+      if (!pyodideReady) {
+        telEngine.textContent = "engine: loading pyodide...";
+        pyodideReady = loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" })
+          .then((py) => { telEngine.textContent = "engine: pyodide-ready"; return py; })
+          .catch(() => { telEngine.textContent = "engine: pyodide-fallback"; return null; });
+      }
+      return pyodideReady;
+    }
+
+    function evalSimpleCore(lang, code) {
+      const lines = code.split("\n");
+      const out = [];
+      const vars = Object.create(null);
+      const pyFuncs = Object.create(null);
+
+      for (let i = 0; i < lines.length; i++) {
+        const m = lines[i].match(/^\s*def\s+([a-zA-Z_]\w*)\s*\(([^)]*)\)\s*:/);
+        if (m && lines[i + 1]) {
+          const ret = lines[i + 1].match(/^\s*return\s+(.+)/);
+          if (ret) pyFuncs[m[1]] = { params: m[2].split(",").map((s) => s.trim()).filter(Boolean), expr: ret[1].trim() };
+        }
+      }
+
+      const evalExpr = (expr) => {
+        let e = expr.trim();
+        e = e.replace(/([a-zA-Z_]\w*)\(([^()]*)\)/g, (full, fn, argsStr) => {
+          if (fn === "print" || fn === "echo" || fn === "println") return full;
+          if (pyFuncs[fn]) {
+            const args = argsStr.trim() ? argsStr.split(",").map((a) => evalExpr(a)) : [];
+            let body = pyFuncs[fn].expr;
+            pyFuncs[fn].params.forEach((p, idx) => {
+              body = body.replace(new RegExp(`\\b${p}\\b`, "g"), JSON.stringify(args[idx] ?? ""));
+            });
+            try { return String(Function(`"use strict"; return (${body});`)()); } catch { return ""; }
+          }
+          return full;
+        });
+        for (const [k, v] of Object.entries(vars)) {
+          e = e.replace(new RegExp(`\\b${k}\\b`, "g"), typeof v === "string" ? JSON.stringify(v) : String(v));
+        }
+        e = e.replace(/\bTrue\b/g, "true").replace(/\bFalse\b/g, "false").replace(/\bNone\b/g, "null");
+        try {
+          const val = Function(`"use strict"; return (${e});`)();
+          return val === undefined ? "" : String(val);
+        } catch {
+          return e.replace(/^['"]|['"]$/g, "");
+        }
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.replace(/^\s*<\?php|\?>\s*$/g, "").trim();
+        if (!line || line.startsWith("#") || line.startsWith("//") || line.startsWith("package ") || line.startsWith("import ")) continue;
+        const assign = line.match(/^\$?([a-zA-Z_]\w*)\s*:?=\s*(.+?);?$/);
+        if (assign && !line.startsWith("print") && !line.startsWith("echo")) {
+          vars[assign[1]] = evalExpr(assign[2]);
+          continue;
+        }
+        const printMatch = line.match(/^(?:print|println|echo)\s*\(?(.+?)\)?;?$/);
+        if (printMatch) out.push(evalExpr(printMatch[1]));
+      }
+      return out.join("\n").trim();
+    }
 
     const termLog = document.getElementById("term-log");
     const termInput = document.getElementById("term-input");
     const cmdHistory = [];
     let histIdx = -1;
-    const allCmds = ["help", "neofetch", "templates", "run", "stack", "roadmap", "rank", "bench", "theme", "ask", "clear"];
+    const allCmds = ["help", "cores", "templates", "run", "stack", "ask", "clear"];
 
     function logTerm(text, cls = "") {
       const line = document.createElement("div");
@@ -733,17 +848,49 @@ next_phase:
       termLog.scrollTop = termLog.scrollHeight;
     }
 
-    function runActiveTemplate() {
+    async function runActiveTemplate() {
+      const start = performance.now();
+      const code = editor.value;
       const item = filteredTemplates[Number(tplSelect.value)];
-      const out = item ? item.output : `[ok] ${activeLang} executed`;
-      codeOutput.textContent = out;
-      logTerm(`$ run --lang=${activeLang} (${item ? item.title : "custom"})`, "t-acc");
-      logTerm(`[STDOUT] ${out}`, "t-ok");
+      codeOutput.textContent = `Running ${activeLang} core...`;
+      logTerm(`$ run --lang=${activeLang} (slot=${activeSlot})`, "t-acc");
+
+      if (activeLang === "python") {
+        const py = await ensurePyodide();
+        if (py) {
+          try {
+            await py.runPythonAsync(`import sys, io\n_buf = io.StringIO()\n_old_out, _old_err = sys.stdout, sys.stderr\nsys.stdout = _buf\nsys.stderr = _buf`);
+            await py.runPythonAsync(code);
+            const stdout = await py.runPythonAsync(`sys.stdout = _old_out\nsys.stderr = _old_err\n_buf.getvalue()`);
+            const ms = Math.round(performance.now() - start);
+            telStats.dataset.ms = String(ms);
+            updateLineNums();
+            const finalOut = String(stdout || "").trim() || "(no stdout)";
+            codeOutput.textContent = finalOut;
+            logTerm(`[PYODIDE ${ms}ms]\n${finalOut}`, "t-ok");
+            return finalOut;
+          } catch (err) {
+            const msg = String(err?.message || err);
+            codeOutput.textContent = msg;
+            logTerm(`[PYTHON ERR] ${msg}`, "t-err");
+            return msg;
+          }
+        }
+      }
+
+      const coreOut = evalSimpleCore(activeLang, code);
+      const finalOut = coreOut || (item ? item.output : `[ok] ${activeLang} executed`);
+      const ms = Math.round(performance.now() - start);
+      telStats.dataset.ms = String(ms);
+      updateLineNums();
+      codeOutput.textContent = finalOut;
+      logTerm(`[${activeLang.toUpperCase()} CORE ${ms}ms] ${finalOut}`, "t-ok");
+      return finalOut;
     }
 
     document.getElementById("run-code").addEventListener("click", runActiveTemplate);
     applyTemplateList("");
-    logTerm("[3d-lab] Ready. 45 templates per language (Python, PHP, Go). Type 'help'.", "t-acc");
+    logTerm("[core-lab] Python (Pyodide) + PHP/Go Core ready. Type 'help'.", "t-acc");
 
     async function askWorkerAI(promptText) {
       const res = await fetch(AI_WORKER_URL, {
@@ -761,59 +908,19 @@ next_phase:
       if (!cmdStr) return;
       cmdHistory.push(cmdStr);
       histIdx = cmdHistory.length;
-      logTerm(`user@lab:~$ ${cmdStr}`, "t-acc");
-
+      logTerm(`core@lab:~$ ${cmdStr}`, "t-acc");
       const lower = cmdStr.toLowerCase();
       if (lower === "clear") { termLog.innerHTML = ""; return; }
-      if (lower === "help") {
-        logTerm("Commands: help | neofetch | templates | run | stack | roadmap | rank | bench | theme <dark|light> | ask <q> | clear");
-        return;
-      }
-      if (lower === "templates") {
-        logTerm(`Python: ${(fallbackBank.python||[]).length} | PHP: ${(fallbackBank.php||[]).length} | Go: ${(fallbackBank.go||[]).length}`, "t-ok");
-        return;
-      }
-      if (lower === "run") { runActiveTemplate(); return; }
-      if (lower === "neofetch") {
-        logTerm("OS: Cloud Native Linux | AI: Python, TF, CV | Backend: PHP, Laravel | Next: Kafka, FastAPI, Go", "t-ok");
-        return;
-      }
-      if (lower === "stack") {
-        logTerm("Python · TensorFlow · CV · PHP · OOP · MVC · Laravel · Livewire · Linux · Docker · K8s · Kafka · FastAPI · Go");
-        return;
-      }
-      if (lower === "roadmap") {
-        logTerm("P1: Python/TF/CV -> P2: PHP/Laravel -> P3: Linux/Docker/K8s -> P4: Kafka/RabbitMQ/FastAPI -> P5: Go");
-        return;
-      }
-      if (lower === "rank") {
-        logTerm("AI/CV: 84% | Laravel: 88% | Linux/Docker/K8s: 76% | Kafka/FastAPI/Go: 48%");
-        return;
-      }
-      if (lower === "bench") {
-        logTerm("Throughput: 18,420 req/s | p95: 14ms | status: HEALTHY", "t-ok");
-        return;
-      }
-      if (lower.startsWith("theme ")) {
-        const mode = lower.split(" ")[1];
-        if (mode === "dark" || mode === "light") {
-          htmlEl.dataset.theme = mode;
-          localStorage.setItem("mc_theme", mode);
-          document.getElementById("theme-label").textContent = mode === "dark" ? "Dark" : "Light";
-          sync3DColors();
-          logTerm(`Theme switched to ${mode}.`, "t-ok");
-        } else logTerm("Usage: theme dark | theme light", "t-err");
-        return;
-      }
+      if (lower === "help") { logTerm("Commands: help | cores | templates | run | stack | ask <q> | clear"); return; }
+      if (lower === "cores") { logTerm("python: pyodide-wasm | php: eval-core | go: eval-core", "t-ok"); return; }
+      if (lower === "templates") { logTerm(`Python: ${(fallbackBank.python||[]).length} | PHP: ${(fallbackBank.php||[]).length} | Go: ${(fallbackBank.go||[]).length}`, "t-ok"); return; }
+      if (lower === "run") { await runActiveTemplate(); return; }
+      if (lower === "stack") { logTerm("Python · TensorFlow · CV · PHP · OOP · MVC · Laravel · RabbitMQ · Kafka · FastAPI · Go"); return; }
       if (lower.startsWith("ask ")) {
         const q = cmdStr.slice(4).trim();
         logTerm("[AI] Querying Cloudflare Worker...", "t-acc");
-        try {
-          const reply = await askWorkerAI(q);
-          logTerm(`[AI] ${reply}`, "t-ok");
-        } catch (err) {
-          logTerm(`[AI Error] ${err.message}`, "t-err");
-        }
+        try { const reply = await askWorkerAI(q); logTerm(`[AI] ${reply}`, "t-ok"); }
+        catch (err) { logTerm(`[AI Error] ${err.message}`, "t-err"); }
         return;
       }
       logTerm(`Command not found: ${cmdStr}. Type 'help'.`, "t-err");
@@ -821,70 +928,63 @@ next_phase:
 
     document.getElementById("clear-term").addEventListener("click", () => { termLog.innerHTML = ""; });
     document.querySelectorAll(".q-btn").forEach((b) => b.addEventListener("click", () => execCommand(b.dataset.cmd)));
-
     termInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { const v = termInput.value; termInput.value = ""; execCommand(v); }
       else if (e.key === "ArrowUp" && cmdHistory.length) { e.preventDefault(); histIdx = Math.max(0, histIdx - 1); termInput.value = cmdHistory[histIdx] || ""; }
       else if (e.key === "ArrowDown" && cmdHistory.length) { e.preventDefault(); histIdx = Math.min(cmdHistory.length, histIdx + 1); termInput.value = cmdHistory[histIdx] || ""; }
-      else if (e.key === "Tab") {
-        e.preventDefault();
-        const p = termInput.value.trim().toLowerCase();
-        const m = allCmds.find((c) => c.startsWith(p));
-        if (m) termInput.value = m;
-      }
+      else if (e.key === "Tab") { e.preventDefault(); const p = termInput.value.trim().toLowerCase(); const m = allCmds.find((c) => c.startsWith(p)); if (m) termInput.value = m; }
     });
 
-    // Cluster simulator
-    const rngNodes = document.getElementById("rng-nodes");
-    const rngRps = document.getElementById("rng-rps");
+    // Worker pool simulator
+    const rngWorkers = document.getElementById("rng-workers");
+    const rngJobs = document.getElementById("rng-jobs");
     function updateSim() {
-      const nodes = Number(rngNodes.value);
-      const rps = Number(rngRps.value);
-      document.getElementById("lbl-nodes").textContent = nodes;
-      document.getElementById("lbl-rps").textContent = rps;
-      const load = (rps * 1000) / (nodes * 5200);
-      const cpu = Math.min(99, Math.max(8, Math.round(load * 58)));
-      const lat = Math.min(240, Math.max(5, Math.round(8 + load * 26)));
+      const workers = Number(rngWorkers.value);
+      const jobs = Number(rngJobs.value);
+      document.getElementById("lbl-workers").textContent = workers;
+      document.getElementById("lbl-jobs").textContent = jobs;
+      const load = jobs / (workers * 18);
+      const cpu = Math.min(99, Math.max(6, Math.round(load * 55)));
+      const lat = Math.min(220, Math.max(4, Math.round(6 + load * 22)));
       const okEl = document.getElementById("kpi-ok");
       document.getElementById("kpi-cpu").textContent = `${cpu}%`;
       document.getElementById("kpi-lat").textContent = `${lat}ms`;
-      if (cpu > 85) { okEl.textContent = "WARN"; okEl.style.color = "var(--warn)"; }
-      else { okEl.textContent = "OK"; okEl.style.color = "var(--ok)"; }
+      if (cpu > 85) { okEl.textContent = "BUSY"; okEl.style.color = "var(--warn)"; }
+      else { okEl.textContent = "READY"; okEl.style.color = "var(--ok)"; }
     }
-    rngNodes.addEventListener("input", updateSim);
-    rngRps.addEventListener("input", updateSim);
+    rngWorkers.addEventListener("input", updateSim);
+    rngJobs.addEventListener("input", updateSim);
     updateSim();
     document.getElementById("btn-sim-log").addEventListener("click", () => {
-      logTerm(`[sim] nodes=${rngNodes.value} rps=${rngRps.value}k cpu=${document.getElementById("kpi-cpu").textContent} p95=${document.getElementById("kpi-lat").textContent}`, "t-warn");
+      logTerm(`[core-sim] workers=${rngWorkers.value} jobs=${rngJobs.value}/s load=${document.getElementById("kpi-cpu").textContent} delay=${document.getElementById("kpi-lat").textContent}`, "t-warn");
     });
 
-    // Karban local todos
-    const todoList = document.getElementById("todo-list");
-    let todos = JSON.parse(localStorage.getItem("mc_karban_todos") || '[{"text":"بررسی ۴۵ قالب Python/PHP/Go","done":false},{"text":"تست پاسخ دستیار AI","done":false}]');
-    function renderTodos() {
-      todoList.innerHTML = "";
-      todos.forEach((t, i) => {
-        const liEl = document.createElement("li");
-        liEl.className = `todo-item ${t.done ? "done" : ""}`;
-        liEl.innerHTML = `<span>${t.text}</span><div style="display:flex;gap:0.35rem;"><button class="chip-btn" data-toggle="${i}">✓</button><button class="chip-btn" data-del="${i}">✕</button></div>`;
-        todoList.appendChild(liEl);
-      });
-      localStorage.setItem("mc_karban_todos", JSON.stringify(todos));
-    }
-    renderTodos();
-    document.getElementById("todo-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("todo-input");
-      if (!inp.value.trim()) return;
-      todos.unshift({ text: inp.value.trim(), done: false });
-      inp.value = "";
-      renderTodos();
+    // Mini challenge
+    const challenges = {
+      python: { prompt: "تابعی بنویس که مجموع اعداد ۱ تا ۵ را برگرداند و چاپ کند.", expected: "15", starter: "def total():\n    return sum(range(1, 6))\nprint(total())" },
+      php:    { prompt: "متغیر $x = 12 را تعریف کن و مقدارش را echo کن.", expected: "12", starter: "<?php\n$x = 12;\necho $x;" },
+      go:     { prompt: "پیام core-ok را با println چاپ کن.", expected: "core-ok", starter: "package main\nfunc main(){ println(\"core-ok\") }" }
+    };
+    const chText = document.getElementById("challenge-text");
+    const chStatus = document.getElementById("challenge-status");
+    document.getElementById("btn-challenge").addEventListener("click", () => {
+      const ch = challenges[activeLang] || challenges.python;
+      chText.textContent = ch.prompt;
+      editor.value = ch.starter;
+      saveScratch();
+      updateLineNums();
+      chStatus.textContent = `expected: ${ch.expected}`;
     });
-    todoList.addEventListener("click", (e) => {
-      const tg = e.target.dataset.toggle;
-      const dl = e.target.dataset.del;
-      if (tg !== undefined) { todos[Number(tg)].done = !todos[Number(tg)].done; renderTodos(); }
-      if (dl !== undefined) { todos.splice(Number(dl), 1); renderTodos(); }
+    document.getElementById("btn-check-challenge").addEventListener("click", async () => {
+      const ch = challenges[activeLang] || challenges.python;
+      const out = await runActiveTemplate();
+      if (String(out || "").includes(ch.expected)) {
+        chStatus.textContent = "PASSED ✓";
+        chStatus.style.color = "var(--ok)";
+      } else {
+        chStatus.textContent = `RETRY (expected ${ch.expected})`;
+        chStatus.style.color = "var(--warn)";
+      }
     });
 
     // AI Chat
@@ -901,7 +1001,7 @@ next_phase:
     function renderChat() {
       aiMsgs.innerHTML = "";
       if (!chatHistory.length) {
-        addMsgEl("bot", "مدل هوش مصنوعی مهرسام آماده است.\nسلام کاربر! اسمت چیه و به چه حوزه‌ای علاقه داری؟ می‌توانیم با هم همکاری کنیم.");
+        addMsgEl("bot", `مدل هوش مصنوعی مهرسام آماده است.\nسلام کاربر! اسمت چیه و به چه حوزه‌ای علاقه داری؟ می‌توانیم با هم همکاری کنیم.\nتماس: ${CONTACT_URL}\nتلفن: ${PHONE_NUMBER}`);
         return;
       }
       chatHistory.forEach((m) => addMsgEl(m.role === "user" ? "user" : "bot", m.text));
@@ -937,15 +1037,15 @@ next_phase:
       renderChat();
     });
 
-    // Command Palette (Ctrl + K)
+    // Command Palette
     const palette = document.getElementById("cmd-palette");
     const cmdSearch = document.getElementById("cmd-search");
     const cmdResults = document.getElementById("cmd-results");
     const paletteActions = [
-      { label: "رفتن به کد و خروجی", key: "#arena", fn: () => (location.hash = "#arena") },
+      { label: "رفتن به هسته کد و خروجی", key: "#arena", fn: () => (location.hash = "#arena") },
       { label: "رفتن به دستیار AI", key: "#assistant", fn: () => (location.hash = "#assistant") },
       { label: "تغییر تم Dark / Light", key: "Theme", fn: () => document.getElementById("theme-toggle").click() },
-      { label: "اجرای قالب انتخاب‌شده", key: "Run", fn: runActiveTemplate },
+      { label: "اجرای کد در هسته", key: "Run", fn: runActiveTemplate },
       { label: "پاک کردن تاریخچه چت", key: "Reset", fn: () => document.getElementById("ai-clear-chat").click() }
     ];
     function openPalette() { palette.classList.add("open"); cmdSearch.value = ""; renderPalette(""); setTimeout(() => cmdSearch.focus(), 20); }
@@ -953,9 +1053,7 @@ next_phase:
     function renderPalette(q) {
       const list = paletteActions.filter((a) => a.label.includes(q) || a.key.toLowerCase().includes(q.toLowerCase()));
       cmdResults.innerHTML = list.map((a, i) => `<button class="cmd-item" data-idx="${i}"><span>${a.label}</span><span class="mono">${a.key}</span></button>`).join("");
-      cmdResults.querySelectorAll(".cmd-item").forEach((btn, i) => {
-        btn.addEventListener("click", () => { list[i].fn(); closePalette(); });
-      });
+      cmdResults.querySelectorAll(".cmd-item").forEach((btn, i) => { btn.addEventListener("click", () => { list[i].fn(); closePalette(); }); });
     }
     document.getElementById("open-palette").addEventListener("click", openPalette);
     cmdSearch.addEventListener("input", () => renderPalette(cmdSearch.value));
@@ -974,17 +1072,11 @@ next_phase:
     renderer.setSize(innerWidth, innerHeight);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 
-    const coreMesh = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(7.2, 1),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.28 })
-    );
+    const coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(7.2, 1), new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.28 }));
     coreMesh.position.set(8, 0, -4);
     scene.add(coreMesh);
 
-    const ringMesh = new THREE.Mesh(
-      new THREE.TorusGeometry(11.5, 0.08, 12, 120),
-      new THREE.MeshBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.35 })
-    );
+    const ringMesh = new THREE.Mesh(new THREE.TorusGeometry(11.5, 0.08, 12, 120), new THREE.MeshBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.35 }));
     ringMesh.rotation.x = Math.PI / 2.4;
     ringMesh.position.copy(coreMesh.position);
     scene.add(ringMesh);
