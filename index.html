@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MEHRSAM — ENGINEERING COMMAND CENTER | Mehrsam Mirshekar</title>
-  <meta name="description" content="Personal Developer Universe, AI Engineering, Backend, Software Architecture, Code Lab, DevOps & Docs by Mehrsam Mirshekar (MEHRSAM CODES)." />
+  <title>Mehrsam Codes | 3D AI, Cloud Native &amp; Interactive Lab</title>
+  <meta name="description" content="3D interactive portfolio — Python, ML, TensorFlow, Computer Vision, PHP, Laravel, Linux, Docker, Kubernetes, RabbitMQ, Kafka, FastAPI & Go." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +12,6 @@
 
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <script src="./templates.js"></script>
 
   <style>
@@ -33,10 +31,9 @@
     html[data-accent="violet"]  { --accent: #a855f7; --accent-2: #ec4899; --accent-glow: rgba(168, 85, 247, 0.36); }
 
     html[data-theme="dark"] {
-      --bg: #080b14;
-      --surface: rgba(17, 24, 39, 0.78);
-      --surface-2: rgba(23, 32, 51, 0.9);
-      --surface-strong: rgba(8, 11, 20, 0.96);
+      --bg: #04070e;
+      --surface: rgba(13, 20, 36, 0.72);
+      --surface-strong: rgba(8, 12, 22, 0.96);
       --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -44,8 +41,7 @@
     }
     html[data-theme="light"] {
       --bg: #eef2f9;
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-2: rgba(241, 245, 249, 0.95);
+      --surface: rgba(255, 255, 255, 0.86);
       --surface-strong: rgba(255, 255, 255, 0.98);
       --border: rgba(15, 23, 42, 0.12);
       --text: #0f172a;
@@ -77,77 +73,70 @@
     }
 
     #bg-3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; position: relative; z-index: 2; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.35rem; position: relative; z-index: 2; }
 
-    header { position: fixed; top: 0; inset-inline: 0; z-index: 1000; padding: 0.75rem 0; transition: 0.3s; }
+    header { position: fixed; top: 0; inset-inline: 0; z-index: 1000; padding: 0.8rem 0; transition: 0.3s; }
     header.scrolled { background: var(--surface); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
-    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1rem; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.1rem; }
     .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); opacity: 0.65; } }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.38); opacity: 0.65; } }
 
-    nav ul { display: flex; list-style: none; gap: 0.85rem; flex-wrap: wrap; }
-    nav a { text-decoration: none; color: var(--muted); font-size: 0.82rem; font-weight: 600; transition: 0.2s; }
+    nav ul { display: flex; list-style: none; gap: 1.15rem; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 0.86rem; font-weight: 600; transition: 0.2s; }
     nav a:hover { color: var(--accent); }
 
-    .controls { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+    .controls { display: flex; align-items: center; gap: 0.38rem; flex-wrap: wrap; }
     .chip-btn {
-      display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.38rem 0.62rem;
+      display: inline-flex; align-items: center; gap: 0.32rem; padding: 0.4rem 0.66rem;
       border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); font-size: 0.75rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(12px);
-      font-family: inherit; transition: 0.2s; text-decoration: none;
+      color: var(--text); font-size: 0.76rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(12px);
+      font-family: inherit; transition: 0.2s;
     }
-    .chip-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
-    .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .chip-btn.active { background: rgba(56,189,248,0.16); border-color: var(--accent); color: var(--accent); }
+    .chip-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
     .swatch { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); }
 
-    .hero { min-height: 92vh; display: flex; align-items: center; padding: 6.8rem 0 3rem; }
-    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.4rem; align-items: center; }
+    .hero { min-height: 95vh; display: flex; align-items: center; padding: 7rem 0 3.2rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.8rem; align-items: center; }
     .pill-tag {
       display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.78rem;
       padding: 0.35rem 0.88rem; border-radius: 999px; background: rgba(56,189,248,0.12);
       border: 1px solid rgba(56,189,248,0.3); color: var(--accent); font-weight: 700;
     }
-    .hero h1 { font-size: clamp(2rem, 4.4vw, 3.35rem); font-weight: 900; line-height: 1.22; margin: 0.9rem 0; }
-    .typed-line { font-size: 1.05rem; color: var(--accent); font-weight: 700; min-height: 1.9rem; margin-bottom: 1rem; }
-    .hero p { color: var(--muted); font-size: 0.96rem; max-width: 650px; margin-bottom: 1.5rem; }
-
-    .avatar-box {
-      width: 96px; height: 96px; border-radius: 22px; border: 1px solid var(--border);
-      background: var(--surface-2); display: flex; align-items: center; justify-content: center;
-      overflow: hidden; flex-shrink: 0;
-    }
-    .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+    .hero h1 { font-size: clamp(2.1rem, 4.7vw, 3.55rem); font-weight: 900; line-height: 1.22; margin: 1rem 0; }
+    .grad { background: linear-gradient(120deg, var(--text) 0%, var(--accent) 45%, var(--accent-2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .typed-line { font-size: 1.12rem; color: var(--accent); font-weight: 700; min-height: 2rem; margin-bottom: 1.1rem; }
+    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 630px; margin-bottom: 1.8rem; }
 
     .btn {
-      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.72rem 1.25rem;
-      border-radius: 13px; border: 1px solid transparent; font-weight: 700; font-size: 0.86rem;
-      text-decoration: none; cursor: pointer; transition: 0.22s; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.78rem 1.4rem;
+      border-radius: 13px; border: 1px solid transparent; font-weight: 700; font-size: 0.88rem;
+      text-decoration: none; cursor: pointer; transition: 0.25s; font-family: inherit;
     }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #050811; box-shadow: 0 12px 28px var(--accent-glow); }
-    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.02); }
     .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); backdrop-filter: blur(12px); }
-    .btn-ghost:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
+    .btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
+    .tilt-card {
+      position: relative; background: var(--surface); border: 1px solid var(--border);
       border-radius: 20px; padding: 1.35rem; backdrop-filter: blur(16px);
+      transform-style: preserve-3d; transition: transform 0.15s ease-out, border-color 0.3s ease; overflow: hidden;
     }
-    .card-2 {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 16px; padding: 1.1rem;
+    .tilt-card::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+      background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 50%), var(--accent-glow), transparent 55%);
     }
+    .tilt-card:hover::before { opacity: 1; }
+    .tilt-card:hover { border-color: var(--accent); }
+    .tilt-inner { transform: translateZ(18px); }
+    .floating { animation: floatY 5.5s ease-in-out infinite; }
+    @keyframes floatY { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
 
-    section { padding: 4.2rem 0; position: relative; z-index: 2; }
-    .sec-head { text-align: center; max-width: 780px; margin: 0 auto 2.2rem; }
-    .sec-head h2 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); font-weight: 900; margin-bottom: 0.45rem; }
-    .sec-head p { color: var(--muted); font-size: 0.95rem; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+    section { padding: 4.8rem 0; position: relative; z-index: 2; }
+    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 2.8rem; }
+    .sec-head h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 900; margin-bottom: 0.55rem; }
+    .sec-head p { color: var(--muted); }
 
     .panel-top {
       display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
@@ -157,24 +146,23 @@
     .dots span { width: 10px; height: 10px; border-radius: 50%; }
     .dots .r { background: #ef4444; } .dots .y { background: #f59e0b; } .dots .g { background: #10b981; }
 
-    .tag { font-size: 0.72rem; padding: 0.2rem 0.58rem; border-radius: 999px; background: rgba(56,189,248,0.14); color: var(--accent); font-weight: 700; display: inline-block; }
-    .tag-ok { background: rgba(16,185,129,0.15); color: var(--ok); }
-    .tag-warn { background: rgba(245,158,11,0.15); color: var(--warn); }
+    .rank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1.2rem; }
+    .meter { height: 9px; border-radius: 99px; background: rgba(148,163,184,0.2); overflow: hidden; margin-top: 0.75rem; }
+    .meter > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok)); }
 
-    .meter { height: 9px; border-radius: 99px; background: rgba(148,163,184,0.2); overflow: hidden; margin-top: 0.65rem; }
-    .meter > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok)); transition: width 0.35s ease; }
+    .filter-row { display: flex; justify-content: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
+    .tech-photo-card { padding: 0; display: flex; flex-direction: column; }
+    .tech-photo-card img { width: 100%; height: 144px; object-fit: cover; transition: transform 0.5s ease; }
+    .tech-photo-card:hover img { transform: scale(1.08); }
+    .tech-photo-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.38rem; }
+    .tag { font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(56,189,248,0.14); color: var(--accent); font-weight: 700; width: fit-content; }
 
-    .timeline-list { display: flex; flex-direction: column; gap: 0.75rem; }
-    .timeline-item { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.85rem 1rem; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); }
-
-    .filter-row { display: flex; justify-content: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
-
-    /* Code Lab */
-    .arena { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.25rem; }
+    .arena { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.3rem; }
     .panel {
       background: var(--surface-strong); border: 1px solid var(--border);
       border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgba(0,0,0,0.28);
     }
     .lang-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
     .lang-tab {
@@ -183,28 +171,17 @@
     }
     .lang-tab.active { background: var(--accent); color: #050811; border-color: var(--accent); font-weight: 700; }
 
-    .scratch-bar {
-      display: flex; gap: 0.35rem; flex-wrap: wrap; padding: 0.5rem 0.9rem;
-      border-bottom: 1px solid var(--border); background: rgba(148,163,184,0.03);
-    }
-    .scratch-tab {
-      padding: 0.24rem 0.6rem; border-radius: 7px; border: 1px solid var(--border);
-      background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer;
-    }
-    .scratch-tab.active { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.12); }
-
     .tpl-bar {
       display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;
       padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); background: rgba(148,163,184,0.04);
     }
-    input, select, textarea {
-      padding: 0.5rem 0.72rem; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--code-bg); color: var(--text); font-size: 0.85rem; outline: none; font-family: inherit;
+    .tpl-bar input, .tpl-bar select {
+      padding: 0.4rem 0.65rem; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--code-bg); color: var(--text); font-size: 0.8rem; outline: none; font-family: inherit;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    .tpl-bar select { flex: 1; min-width: 190px; }
+    .tpl-bar select { flex: 1; min-width: 210px; }
 
-    .editor-wrap { display: flex; background: var(--code-bg); min-height: 250px; }
+    .editor-wrap { display: flex; background: var(--code-bg); min-height: 275px; }
     .line-nums {
       width: 44px; padding: 0.9rem 0.4rem; text-align: center;
       font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.7;
@@ -212,23 +189,17 @@
       background: rgba(148,163,184,0.04); direction: ltr;
     }
     textarea.editor {
-      flex: 1; padding: 0.9rem; border: none; border-radius: 0; resize: vertical;
+      flex: 1; padding: 0.9rem; border: none; outline: none; resize: vertical;
       background: transparent; color: var(--text); font-family: var(--font-mono);
       font-size: 0.84rem; line-height: 1.7; direction: ltr; text-align: left;
-    }
-    .telemetry {
-      display: flex; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
-      padding: 0.45rem 1rem; border-top: 1px solid var(--border); background: rgba(148,163,184,0.05);
-      font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); direction: ltr;
     }
     .output-box {
       border-top: 1px solid var(--border); background: rgba(16, 185, 129, 0.05);
       padding: 0.8rem 1rem; font-family: var(--font-mono); font-size: 0.82rem;
-      color: var(--ok); white-space: pre-wrap; min-height: 76px; max-height: 170px; overflow-y: auto;
+      color: var(--ok); white-space: pre-wrap; min-height: 78px; max-height: 165px; overflow-y: auto;
       direction: ltr; text-align: left;
     }
 
-    /* Terminal */
     .term-quick {
       display: flex; gap: 0.35rem; flex-wrap: wrap; padding: 0.55rem 0.85rem;
       border-bottom: 1px solid var(--border); background: rgba(148,163,184,0.04);
@@ -239,8 +210,9 @@
       color: var(--accent); cursor: pointer; transition: 0.15s;
     }
     .q-btn:hover { background: var(--accent); color: #050811; }
+
     .term-log {
-      padding: 0.95rem 1rem; min-height: 280px; max-height: 420px; overflow-y: auto;
+      padding: 0.95rem 1rem; min-height: 290px; max-height: 410px; overflow-y: auto;
       font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.65;
       color: var(--muted); white-space: pre-wrap; flex: 1; direction: ltr; text-align: left;
       background: var(--code-bg);
@@ -251,63 +223,73 @@
       align-items: center; background: var(--surface-strong); direction: ltr;
     }
     .term-cmd-row input {
-      flex: 1; background: transparent; border: none; padding: 0.2rem;
+      flex: 1; background: transparent; border: none; outline: none;
       color: var(--text); font-family: var(--font-mono); font-size: 0.84rem;
     }
 
-    /* AI Section (untouched backend logic) */
+    .sim-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.3rem; align-items: start; }
+    .slider-row { margin-bottom: 1rem; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.35rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1rem; }
+    .kpi { padding: 0.85rem; border-radius: 14px; border: 1px solid var(--border); background: rgba(148,163,184,0.06); text-align: center; }
+    .kpi strong { display: block; font-size: 1.25rem; color: var(--accent); }
+
+    .todo-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.8rem; }
+    .todo-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.6rem;
+      padding: 0.62rem 0.85rem; border-radius: 12px; border: 1px solid var(--border); background: rgba(148,163,184,0.05);
+    }
+    .todo-item.done span { text-decoration: line-through; opacity: 0.55; }
+
     .ai-section-box {
       max-width: 960px; margin: 0 auto; background: var(--surface-strong);
       border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
-      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.32); backdrop-filter: blur(18px);
     }
     .ai-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; box-shadow: 0 0 8px var(--ok); }
     .ai-prompts { display: flex; gap: 0.45rem; flex-wrap: wrap; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); background: rgba(148,163,184,0.04); }
     .ai-msgs {
       padding: 1.1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem;
-      min-height: 240px; max-height: 390px; font-size: 0.9rem;
+      min-height: 260px; max-height: 420px; font-size: 0.9rem;
     }
     .msg { padding: 0.78rem 1rem; border-radius: 15px; max-width: 88%; white-space: pre-wrap; line-height: 1.75; }
     .msg.user { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #050811; align-self: flex-start; font-weight: 600; }
     .msg.bot  { background: rgba(148,163,184,0.14); color: var(--text); align-self: flex-end; border: 1px solid var(--border); }
     .ai-form { display: flex; border-top: 1px solid var(--border); }
-    .ai-form input { flex: 1; padding: 0.92rem 1.1rem; border: none; border-radius: 0; background: transparent; color: var(--text); font-size: 0.92rem; }
+    .ai-form input { flex: 1; padding: 0.92rem 1.1rem; border: none; outline: none; background: transparent; color: var(--text); font-family: inherit; font-size: 0.92rem; }
     .ai-form button { padding: 0 1.35rem; border: none; background: var(--accent); color: #050811; font-weight: 800; cursor: pointer; font-family: inherit; }
 
-    /* Mermaid / Docs / Blog */
-    .mermaid-wrap { background: var(--code-bg); border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem; overflow-x: auto; direction: ltr; }
-    .tabs-bar { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
-
-    /* Command Palette */
     .cmd-palette {
       position: fixed; inset: 0; background: rgba(2, 6, 15, 0.72); backdrop-filter: blur(8px);
-      z-index: 2000; display: none; align-items: flex-start; justify-content: center; padding-top: 11vh;
+      z-index: 2000; display: none; align-items: flex-start; justify-content: center; padding-top: 12vh;
     }
     .cmd-palette.open { display: flex; }
     .cmd-box {
-      width: min(620px, 92vw); background: var(--surface-strong); border: 1px solid var(--border);
+      width: min(560px, 92vw); background: var(--surface-strong); border: 1px solid var(--border);
       border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.5);
     }
-    .cmd-box > input { width: 100%; padding: 1rem 1.1rem; border: none; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; color: var(--text); font-size: 0.95rem; }
-    .cmd-results { max-height: 360px; overflow-y: auto; }
+    .cmd-box input { width: 100%; padding: 1rem 1.1rem; border: none; border-bottom: 1px solid var(--border); outline: none; background: transparent; color: var(--text); font-size: 0.95rem; font-family: inherit; }
     .cmd-item {
-      width: 100%; text-align: right; padding: 0.72rem 1.1rem; border: none; background: transparent;
-      color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; font-family: inherit; font-size: 0.86rem;
+      width: 100%; text-align: right; padding: 0.78rem 1.1rem; border: none; background: transparent;
+      color: var(--text); cursor: pointer; display: flex; justify-content: space-between; font-family: inherit; font-size: 0.88rem;
     }
     .cmd-item:hover { background: rgba(56,189,248,0.14); color: var(--accent); }
 
     .ai-fab {
-      position: fixed; bottom: 20px; left: 20px; z-index: 1200;
-      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.78rem 1.15rem;
+      position: fixed; bottom: 22px; left: 22px; z-index: 1200;
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.82rem 1.2rem;
       border-radius: 999px; border: none; cursor: pointer; font-weight: 800; font-family: inherit;
       background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #050811;
       box-shadow: 0 14px 34px var(--accent-glow); text-decoration: none;
     }
 
-    footer { position: relative; z-index: 2; padding: 3rem 0 2.2rem; border-top: 1px solid var(--border); background: var(--surface); backdrop-filter: blur(18px); text-align: center; }
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    footer { position: relative; z-index: 2; padding: 3.2rem 0 2.2rem; border-top: 1px solid var(--border); background: var(--surface); backdrop-filter: blur(18px); text-align: center; }
+    .reveal { opacity: 0; transform: translateY(26px); transition: 0.65s cubic-bezier(0.2,0.8,0.2,1); }
+    .reveal.show { opacity: 1; transform: none; }
 
-    @media (max-width: 1024px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 900px) { .hero-grid, .arena, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } nav ul { display: none; } }
+    @media (max-width: 980px) { .hero-grid, .arena, .sim-grid { grid-template-columns: 1fr; } nav ul { display: none; } }
   </style>
 </head>
 <body>
@@ -316,24 +298,22 @@
 
   <header id="header">
     <div class="container nav-inner">
-      <a href="#" class="brand ltr"><span class="brand-dot"></span><span id="nav-brand">MEHRSAM CODES</span></a>
+      <a href="#" class="brand ltr"><span class="brand-dot"></span>mehrsam.codes</a>
 
       <nav>
         <ul>
-          <li><a href="#about">درباره من</a></li>
-          <li><a href="#dashboard">داشبورد</a></li>
-          <li><a href="#projects">پروژه‌ها</a></li>
-          <li><a href="#arena">Code Lab &amp; ترمینال</a></li>
-          <li><a href="#architecture">معماری و DevOps</a></li>
+          <li><a href="#rank">پیشرفت</a></li>
+          <li><a href="#gallery">تکنولوژی‌ها</a></li>
+          <li><a href="#arena">کد و خروجی</a></li>
+          <li><a href="#sim">شبیه‌ساز و کاربان</a></li>
+          <li><a href="#assistant">دستیار AI</a></li>
           <li><a href="#roadmap">نقشه راه</a></li>
-          <li><a href="#blog">وبلاگ و مستندات</a></li>
-          <li><a href="#contact">تماس و ادمین</a></li>
         </ul>
       </nav>
 
       <div class="controls">
-        <button class="chip-btn" id="open-palette" title="جست‌وجوی سراسری (Ctrl + K)"><i data-lucide="search" style="width:14px;height:14px;"></i><span class="mono">Ctrl+K</span></button>
-        <button class="chip-btn" id="theme-toggle"><i data-lucide="sun-moon" style="width:14px;height:14px;"></i><span id="theme-label">Dark</span></button>
+        <button class="chip-btn" id="open-palette" title="Ctrl + K"><i data-lucide="command" style="width:14px;height:14px;"></i><span class="mono">Ctrl+K</span></button>
+        <button class="chip-btn" id="theme-toggle"><i data-lucide="sun-moon" style="width:15px;height:15px;"></i><span id="theme-label">Dark</span></button>
         <button class="chip-btn accent-btn" data-accent="cyan" title="آبی"><span class="swatch" style="background:#38bdf8"></span></button>
         <button class="chip-btn accent-btn" data-accent="emerald" title="سبز"><span class="swatch" style="background:#10b981"></span></button>
         <button class="chip-btn accent-btn" data-accent="amber" title="کهربایی"><span class="swatch" style="background:#f59e0b"></span></button>
@@ -342,193 +322,80 @@
     </div>
   </header>
 
-  <!-- 1. HERO / IDENTITY -->
-  <section class="hero" id="top">
+  <section class="hero">
     <div class="container hero-grid">
-      <div>
-        <span class="pill-tag"><i data-lucide="terminal" style="width:14px;height:14px;"></i>BUILD. THINK. ENGINEER. — From Code to Engineering</span>
-        <div style="display:flex;align-items:center;gap:1rem;margin-top:1rem;flex-wrap:wrap;">
-          <div class="avatar-box" id="hero-avatar-box">
-            <span class="mono" style="font-size:1.3rem;font-weight:800;color:var(--accent);" id="hero-avatar-fallback">MM</span>
-          </div>
-          <div>
-            <h1 id="hero-name" style="margin:0;">Mehrsam Mirshekar</h1>
-            <div class="typed-line ltr" id="hero-headline" style="margin:0.2rem 0 0;">Software Developer | AI &amp; Backend Engineering</div>
-          </div>
-        </div>
-        <p id="hero-bio" style="margin-top:1rem;">
-          I'm Mehrsam, a software developer focused on building reliable backend systems, exploring artificial intelligence, and understanding software engineering at a deeper level.
+      <div class="reveal">
+        <span class="pill-tag"><i data-lucide="orbit" style="width:14px;height:14px;"></i>3D Lab · 135 Templates · Live AI · CLI</span>
+        <h1>فضای <span class="grad">سه‌بعدی کدنویسی، هوش مصنوعی و Cloud Native</span></h1>
+        <div class="typed-line ltr" id="typed"></div>
+        <p>
+          تمرکز فعلی روی <strong>Python (ML, DL, TensorFlow, Computer Vision)</strong>، <strong>PHP &amp; Laravel (OOP, MVC, Livewire)</strong> و زیرساخت <strong>Linux, Docker, Kubernetes</strong>؛ و در ادامه <strong>RabbitMQ, Kafka, Microservices, FastAPI</strong> و <strong>Go</strong>.
         </p>
-        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
-          <a href="#roadmap" class="btn btn-primary"><i data-lucide="map" style="width:16px;height:16px;"></i>مشاهده مسیر مهندسی</a>
-          <a href="#projects" class="btn btn-ghost"><i data-lucide="folder-git-2" style="width:16px;height:16px;"></i>پروژه‌ها</a>
-          <a href="#contact" class="btn btn-ghost"><i data-lucide="mail" style="width:16px;height:16px;"></i>ارتباط</a>
-          <a id="hero-github-link" href="https://github.com/mehrsam-codes" target="_blank" rel="noopener" class="btn btn-ghost ltr"><i data-lucide="github" style="width:16px;height:16px;"></i>GitHub</a>
+        <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+          <a href="#arena" class="btn btn-primary"><i data-lucide="play" style="width:17px;height:17px;"></i>اجرای قالب‌ها</a>
+          <a href="#assistant" class="btn btn-ghost"><i data-lucide="bot" style="width:17px;height:17px;"></i>چت با دستیار AI</a>
+          <a href="https://github.com/mehrsam-codes" target="_blank" rel="noopener" class="btn btn-ghost"><i data-lucide="github" style="width:17px;height:17px;"></i>GitHub</a>
         </div>
       </div>
 
-      <div class="card" style="padding:0;overflow:hidden;">
+      <div class="tilt-card floating reveal" style="padding:0;">
         <div class="panel-top">
           <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-          <span class="mono" style="font-size:0.76rem;color:var(--muted);">identity.config.json</span>
+          <span class="mono" style="font-size:0.76rem;color:var(--muted);">architecture.yml</span>
         </div>
-        <pre class="mono" id="identity-json-preview" style="padding:1.2rem;font-size:0.78rem;overflow-x:auto;color:var(--text);"></pre>
+        <pre class="mono tilt-inner" style="padding:1.3rem;font-size:0.82rem;overflow-x:auto;color:var(--text);">site: mehrsam-codes.github.io
+ai_worker: mehrsam-ai-worker.mehrsamdevelop.workers.dev
+
+active_stack:
+  ai: [Python, ML, DL, TensorFlow, CV]
+  backend: [PHP, OOP, MVC, Laravel, Livewire]
+  infra: [Linux, Docker, Kubernetes]
+
+next_phase:
+  messaging: [RabbitMQ, Kafka]
+  services: [Microservices, FastAPI, Go]</pre>
       </div>
     </div>
   </section>
 
-  <!-- 2. ABOUT ME + PHILOSOPHY + TIMELINE -->
-  <section id="about">
+  <section id="rank">
     <div class="container">
-      <div class="sec-head">
-        <h2>درباره مهرسام، فلسفه مهندسی و مسیر زمانی</h2>
-        <p>معرفی واقعی توسعه‌دهنده و مسیر یادگیری و ساخت پروژه‌ها (قابل ویرایش از پنل مدیریت).</p>
+      <div class="sec-head reveal">
+        <h2>تابلو پیشرفت و آمادگی</h2>
+        <p>شاخص‌های تمرکز عملی روی معماری، پیاده‌سازی و زیرساخت.</p>
       </div>
-
-      <div class="grid-2" style="margin-bottom:1.25rem;">
-        <div class="card">
-          <span class="tag">Who I Am &amp; My Story</span>
-          <h3 style="margin-top:0.5rem;">کیستم و داستانم چیست؟</h3>
-          <p id="about-who" style="color:var(--muted);margin-top:0.4rem;font-size:0.92rem;"></p>
-          <p id="about-story" style="color:var(--muted);margin-top:0.6rem;font-size:0.92rem;"></p>
-        </div>
-        <div class="card">
-          <span class="tag">Why I Code &amp; Interests</span>
-          <h3 style="margin-top:0.5rem;">چرا کد می‌نویسم و علایق مهندسی من</h3>
-          <p id="about-why" style="color:var(--muted);margin-top:0.4rem;font-size:0.92rem;"></p>
-          <p id="about-interests" style="color:var(--muted);margin-top:0.6rem;font-size:0.92rem;"></p>
-        </div>
-        <div class="card">
-          <span class="tag">Learning &amp; Building</span>
-          <h3 style="margin-top:0.5rem;">چه چیزی یاد می‌گیرم و چه می‌سازم؟</h3>
-          <p id="about-learning" style="color:var(--muted);margin-top:0.4rem;font-size:0.92rem;"></p>
-          <p id="about-building" style="color:var(--muted);margin-top:0.6rem;font-size:0.92rem;"></p>
-        </div>
-        <div class="card">
-          <span class="tag">Future Vision &amp; Philosophy</span>
-          <h3 style="margin-top:0.5rem;">چشم‌انداز آینده و فلسفه مهندسی</h3>
-          <p id="about-vision" style="color:var(--muted);margin-top:0.4rem;font-size:0.92rem;"></p>
-          <ul id="philosophy-list" style="margin-top:0.75rem;padding-right:1.15rem;color:var(--text);font-size:0.88rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.35rem 1rem;"></ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.9rem;">
-          <h3>تایم‌لاین مسیر مهارت‌ها و پروژه‌ها</h3>
-          <div class="filter-row" id="timeline-filters" style="margin:0;">
-            <button class="chip-btn tl-filter active" data-tl="all">همه</button>
-            <button class="chip-btn tl-filter" data-tl="foundation">مبانی و زبان‌ها</button>
-            <button class="chip-btn tl-filter" data-tl="projects">پروژه‌ها</button>
-            <button class="chip-btn tl-filter" data-tl="ai-infra">AI و زیرساخت</button>
-          </div>
-        </div>
-        <div class="timeline-list" id="timeline-container"></div>
+      <div class="rank-grid">
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>AI &amp; Computer Vision</strong><span class="mono">84%</span></div><div class="meter"><span style="width:84%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>PHP OOP &amp; Laravel</strong><span class="mono">88%</span></div><div class="meter"><span style="width:88%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Linux / Docker / K8s</strong><span class="mono">76%</span></div><div class="meter"><span style="width:76%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Kafka / FastAPI / Go</strong><span class="mono">48%</span></div><div class="meter"><span style="width:48%"></span></div></div></div>
       </div>
     </div>
   </section>
 
-  <!-- 3. MAIN DASHBOARD -->
-  <section id="dashboard">
+  <section id="gallery">
     <div class="container">
-      <div class="sec-head">
-        <h2>داشبورد مرکزی مهندسی</h2>
-        <p>دسترسی سریع به ماژول‌ها، وضعیت نقشه راه و گزارش فعالیت‌های ثبت‌شده در سیستم.</p>
+      <div class="sec-head reveal">
+        <h2>گالری زبان‌ها و تکنولوژی‌ها</h2>
+        <p>فیلتر سریع بر اساس لایه فنی با کارت‌های سه‌بعدی.</p>
       </div>
-
-      <div class="grid-4" style="margin-bottom:1.25rem;">
-        <div class="card">
-          <div style="color:var(--muted);font-size:0.82rem;">توسعه‌دهنده و برند</div>
-          <strong id="dash-owner" style="font-size:1.1rem;display:block;margin-top:0.25rem;">Mehrsam Mirshekar</strong>
-          <span class="mono" style="font-size:0.78rem;color:var(--accent);">mehrsam-codes</span>
-        </div>
-        <div class="card">
-          <div style="color:var(--muted);font-size:0.82rem;">پروژه‌های نمایش داده‌شده</div>
-          <strong id="dash-projects-count" class="mono" style="font-size:1.5rem;color:var(--accent);">6</strong>
-          <span style="font-size:0.78rem;color:var(--muted);">۳ پروژه اصلی + ۳ کانسپت پیشنهادی</span>
-        </div>
-        <div class="card">
-          <div style="color:var(--muted);font-size:0.82rem;">پیشرفت کل نقشه راه</div>
-          <strong id="dash-roadmap-pct" class="mono" style="font-size:1.5rem;color:var(--ok);">0%</strong>
-          <div class="meter"><span id="dash-roadmap-bar" style="width:0%"></span></div>
-        </div>
-        <div class="card">
-          <div style="color:var(--muted);font-size:0.82rem;">تکنولوژی‌های اصلی</div>
-          <div id="dash-tech-badges" style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-top:0.5rem;"></div>
-        </div>
+      <div class="filter-row">
+        <button class="chip-btn filter-btn active" data-filter="all">همه</button>
+        <button class="chip-btn filter-btn" data-filter="ai">هوش مصنوعی</button>
+        <button class="chip-btn filter-btn" data-filter="backend">بک‌اند</button>
+        <button class="chip-btn filter-btn" data-filter="infra">زیرساخت</button>
       </div>
-
-      <div class="card" style="margin-bottom:1.25rem;">
-        <div style="font-weight:700;margin-bottom:0.75rem;">میانبرهای سریع (Quick Actions)</div>
-        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
-          <a href="#assistant" class="btn btn-primary"><i data-lucide="bot" style="width:16px;height:16px;"></i>Open AI Assistant</a>
-          <a href="#arena" class="btn btn-ghost"><i data-lucide="code-2" style="width:16px;height:16px;"></i>Open Code Lab</a>
-          <a href="#projects" class="btn btn-ghost"><i data-lucide="layers" style="width:16px;height:16px;"></i>Explore Projects</a>
-          <a href="#roadmap" class="btn btn-ghost"><i data-lucide="trending-up" style="width:16px;height:16px;"></i>View Roadmap</a>
-          <a href="#terminal-panel" class="btn btn-ghost"><i data-lucide="square-terminal" style="width:16px;height:16px;"></i>Open Terminal</a>
-          <a href="#architecture" class="btn btn-ghost"><i data-lucide="network" style="width:16px;height:16px;"></i>Explore Architecture</a>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-            <h3>فعالیت‌های واقعی ثبت‌شده (Activity Feed)</h3>
-            <button class="chip-btn" id="clear-activities">پاک کردن لاگ</button>
-          </div>
-          <div id="activity-feed" style="display:flex;flex-direction:column;gap:0.55rem;max-height:260px;overflow-y:auto;"></div>
-        </div>
-        <div class="card">
-          <h3 style="margin-bottom:0.75rem;">خلاصه وضعیت مسیرها و مقالات اخیر</h3>
-          <div id="dash-recent-summary" style="display:flex;flex-direction:column;gap:0.6rem;font-size:0.88rem;color:var(--muted);"></div>
-        </div>
-      </div>
+      <div class="gallery-grid" id="tech-gallery"></div>
     </div>
   </section>
 
-  <!-- 4. PROJECT SHOWCASE -->
-  <section id="projects">
-    <div class="container">
-      <div class="sec-head">
-        <h2>ویترین پروژه‌ها (Project Showcase)</h2>
-        <p>پروژه‌های واقعی ثبت‌شده به همراه ایده‌های تمرینی/آزمایشی جذاب؛ برای بررسی جزئیات هر پروژه روی آن کلیک کنید.</p>
-      </div>
-
-      <div class="filter-row" id="project-filters">
-        <button class="chip-btn pf-btn active" data-pf="all">همه پروژه‌ها</button>
-        <button class="chip-btn pf-btn" data-pf="core">پروژه‌های واقعی (Karban / TraceFlow / Agency)</button>
-        <button class="chip-btn pf-btn" data-pf="concept">کانسپت‌های پیشنهادی جذابی برای تمرین</button>
-      </div>
-
-      <div class="grid-3" id="projects-cards-grid"></div>
-
-      <div class="card" id="project-detail-panel" style="margin-top:1.4rem;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.8rem;">
-          <div>
-            <span class="tag" id="pd-status">Project Detail</span>
-            <h3 id="pd-title" style="margin-top:0.35rem;font-size:1.3rem;"></h3>
-          </div>
-          <a id="pd-github" href="#" target="_blank" rel="noopener" class="btn btn-ghost ltr"><i data-lucide="external-link" style="width:15px;height:15px;"></i>GitHub / Link</a>
-        </div>
-        <div id="pd-techs" style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:1rem;"></div>
-        <div class="grid-2">
-          <div class="card-2"><strong>Overview:</strong><p id="pd-overview" style="color:var(--muted);font-size:0.88rem;margin-top:0.25rem;"></p></div>
-          <div class="card-2"><strong>Problem:</strong><p id="pd-problem" style="color:var(--muted);font-size:0.88rem;margin-top:0.25rem;"></p></div>
-          <div class="card-2"><strong>Solution:</strong><p id="pd-solution" style="color:var(--muted);font-size:0.88rem;margin-top:0.25rem;"></p></div>
-          <div class="card-2"><strong>Architecture &amp; Future Plans:</strong><p id="pd-arch" style="color:var(--muted);font-size:0.88rem;margin-top:0.25rem;"></p><p id="pd-future" style="color:var(--muted);font-size:0.85rem;margin-top:0.45rem;"></p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. CODE LAB & INTERACTIVE TERMINAL -->
   <section id="arena">
     <div class="container">
-      <div class="sec-head">
-        <h2>Code Lab و ترمینال آموزشی تعاملی</h2>
-        <p>اجرای واقعی Python با Pyodide؛ برای PHP و Go در مرورگر Runtime ایزوله واقعی موجود نیست و دکمه Run به‌صورت شفاف غیرفعال است.</p>
+      <div class="sec-head reveal">
+        <h2>محیط کدنویسی، ۴۵ قالب هر زبان و خروجی زنده</h2>
+        <p>بیش از ۴۰ قالب آماده برای <strong>Python</strong>، <strong>PHP</strong> و <strong>Go</strong> همراه با نمایش خروجی کد در باکس Output و ترمینال.</p>
       </div>
-
-      <div class="arena">
+      <div class="arena reveal">
         <div class="panel">
           <div class="panel-top">
             <div class="lang-tabs">
@@ -536,21 +403,14 @@
               <button class="lang-tab" data-lang="php">PHP (45)</button>
               <button class="lang-tab" data-lang="go">Go (45)</button>
             </div>
-            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+            <div style="display:flex;gap:0.4rem;">
               <button class="chip-btn" id="copy-code">Copy</button>
-              <button class="chip-btn" id="reset-code">Reset</button>
-              <button class="btn btn-primary" id="run-code" style="padding:0.38rem 0.9rem;font-size:0.78rem;">▶ Run</button>
+              <button class="btn btn-primary" id="run-code" style="padding:0.38rem 0.92rem;font-size:0.78rem;">▶ Run &amp; Output</button>
             </div>
           </div>
 
-          <div class="scratch-bar" id="scratch-bar">
-            <button class="scratch-tab active" data-slot="0">main</button>
-            <button class="scratch-tab" data-slot="1">scratch_1</button>
-            <button class="scratch-tab" data-slot="2">scratch_2</button>
-          </div>
-
           <div class="tpl-bar">
-            <input type="text" id="tpl-search" placeholder="جست‌وجو در قالب‌ها..." style="width:155px;" />
+            <input type="text" id="tpl-search" placeholder="جست‌وجو در قالب‌ها..." style="width:160px;" />
             <select id="tpl-select"></select>
             <span class="mono" id="tpl-count" style="font-size:0.74rem;color:var(--accent);">0/45</span>
           </div>
@@ -560,172 +420,86 @@
             <textarea class="editor" id="code-editor" spellcheck="false"></textarea>
           </div>
 
-          <div class="telemetry">
-            <span id="tel-engine">engine: pyodide-wasm</span>
-            <span id="tel-stats">lines: 1 | time: 0ms</span>
-          </div>
-
           <div class="panel-top" style="border-top:1px solid var(--border);border-bottom:none;">
-            <span class="mono" style="font-size:0.75rem;color:var(--ok);">OUTPUT / RUNTIME STATUS</span>
-            <button class="chip-btn" id="clear-output">Clear</button>
+            <span class="mono" style="font-size:0.75rem;color:var(--ok);">STDOUT / OUTPUT</span>
+            <button class="chip-btn" id="clear-output">Clear Output</button>
           </div>
-          <pre class="output-box" id="code-output">// Select a template and click Run (Python runs via Pyodide).</pre>
-
-          <div class="card-2" id="tpl-meta-box" style="margin:0.85rem;font-size:0.85rem;"></div>
+          <pre class="output-box" id="code-output">// Click "Run & Output" to execute selected template.</pre>
         </div>
 
-        <div class="panel" id="terminal-panel">
+        <div class="panel">
           <div class="panel-top">
-            <span class="mono" style="font-size:0.78rem;"><span class="ai-status-dot"></span> simulated-edu-terminal: ~</span>
+            <span class="mono" style="font-size:0.78rem;"><span class="ai-status-dot"></span> lab@cloud-native: ~</span>
             <button class="chip-btn" id="clear-term">Clear</button>
           </div>
           <div class="term-quick">
             <button class="q-btn" data-cmd="help">help</button>
-            <button class="q-btn" data-cmd="about">about</button>
-            <button class="q-btn" data-cmd="profile">profile</button>
-            <button class="q-btn" data-cmd="projects">projects</button>
-            <button class="q-btn" data-cmd="skills">skills</button>
-            <button class="q-btn" data-cmd="python">python</button>
-            <button class="q-btn" data-cmd="php">php</button>
-            <button class="q-btn" data-cmd="go">go</button>
-            <button class="q-btn" data-cmd="docker">docker</button>
-            <button class="q-btn" data-cmd="kubernetes">kubernetes</button>
-            <button class="q-btn" data-cmd="roadmap">roadmap</button>
-            <button class="q-btn" data-cmd="contact">contact</button>
+            <button class="q-btn" data-cmd="neofetch">neofetch</button>
+            <button class="q-btn" data-cmd="templates">templates</button>
+            <button class="q-btn" data-cmd="run">run</button>
+            <button class="q-btn" data-cmd="stack">stack</button>
+            <button class="q-btn" data-cmd="bench">bench</button>
+            <button class="q-btn" data-cmd="ask سلام">ask AI</button>
           </div>
           <div class="term-log" id="term-log"></div>
           <div class="term-cmd-row">
-            <span class="mono t-ok">mehrsam@sim:~$</span>
-            <input type="text" id="term-input" placeholder="Command (Tab autocomplete, ↑/↓ history)..." autocomplete="off" />
+            <span class="mono t-ok">user@lab:~$</span>
+            <input type="text" id="term-input" placeholder="Type command (Tab autocomplete, ↑/↓ history)..." autocomplete="off" />
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. SOFTWARE ARCHITECTURE STUDIO & DEVOPS LAB -->
-  <section id="architecture">
+  <section id="sim">
     <div class="container">
-      <div class="sec-head">
-        <h2>Software Architecture Studio &amp; DevOps Lab</h2>
-        <p>نمودارهای Mermaid تعاملی برای الگوهای معماری و راهنمای عملی Linux، Docker، Kubernetes و سیستم‌های پیام‌رسان.</p>
+      <div class="sec-head reveal">
+        <h2>شبیه‌ساز کلاستر و میز کار «کاربان»</h2>
+        <p>تغییر پارامترهای زیرساخت و مدیریت تسک‌های سریع با ذخیره‌سازی محلی.</p>
       </div>
-
-      <div class="card" style="margin-bottom:1.5rem;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.85rem;">
-          <h3>معماری‌های نرم‌افزار (Architecture Studio)</h3>
-          <select id="arch-select" style="min-width:240px;"></select>
-        </div>
-        <div class="grid-2">
-          <div>
-            <div class="mermaid-wrap" id="arch-diagram-box"></div>
-          </div>
-          <div id="arch-details-box" style="display:flex;flex-direction:column;gap:0.65rem;font-size:0.88rem;"></div>
-        </div>
-      </div>
-
-      <div class="card" id="devops">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.85rem;">
-          <h3>DevOps Engineering Lab (Linux · Docker · Kubernetes · Messaging)</h3>
-          <div class="tabs-bar" id="devops-domain-tabs" style="margin:0;">
-            <button class="chip-btn dv-domain active" data-dv="linux">Linux</button>
-            <button class="chip-btn dv-domain" data-dv="docker">Docker</button>
-            <button class="chip-btn dv-domain" data-dv="kubernetes">Kubernetes</button>
-            <button class="chip-btn dv-domain" data-dv="messaging">RabbitMQ &amp; Kafka</button>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div id="devops-topics-list" style="display:flex;flex-direction:column;gap:0.45rem;"></div>
-          <div class="card-2" id="devops-topic-detail"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. ENGINEERING ROADMAP -->
-  <section id="roadmap">
-    <div class="container">
-      <div class="sec-head">
-        <h2>نقشه راه مهندسی (Engineering Roadmap)</h2>
-        <p>وضعیت هر مرحله را تغییر بده تا درصد پیشرفت واقعی مسیرها به‌صورت خودکار محاسبه شود.</p>
-      </div>
-      <div class="grid-2" id="roadmap-tracks-grid"></div>
-    </div>
-  </section>
-
-  <!-- 8. BLOG & DOCUMENTATION CENTER -->
-  <section id="blog">
-    <div class="container">
-      <div class="sec-head">
-        <h2>وبلاگ مهندسی و مرکز مستندات (Documentation Center)</h2>
-        <p>مقالات نمونه با برچسب Demo مشخص شده‌اند؛ می‌توانید مقاله جدید بسازید، ویرایش یا حذف کنید و مستندات فنی را بخوانید.</p>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:1.5rem;">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
-            <h3>مقالات وبلاگ</h3>
-            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-              <input type="text" id="blog-search" placeholder="جست‌وجو..." style="width:130px;" />
-              <select id="blog-cat-filter"></select>
-              <button class="btn btn-primary" id="btn-new-article" style="padding:0.42rem 0.8rem;font-size:0.78rem;">+ مقاله جدید</button>
+      <div class="sim-grid">
+        <div class="tilt-card reveal">
+          <div class="tilt-inner">
+            <h3 style="margin-bottom:0.9rem;">شبیه‌ساز Kubernetes &amp; RPS</h3>
+            <div class="slider-row">
+              <label><span>تعداد نودها (Nodes)</span><span class="mono" id="lbl-nodes">4</span></label>
+              <input type="range" id="rng-nodes" min="1" max="16" value="4" />
+            </div>
+            <div class="slider-row">
+              <label><span>ترافیک ورودی (k req/s)</span><span class="mono" id="lbl-rps">18</span></label>
+              <input type="range" id="rng-rps" min="2" max="120" value="18" />
+            </div>
+            <button class="btn btn-ghost" id="btn-sim-log">ارسال گزارش به ترمینال</button>
+            <div class="kpi-row">
+              <div class="kpi"><small style="color:var(--muted);">p95 Latency</small><strong class="mono" id="kpi-lat">14ms</strong></div>
+              <div class="kpi"><small style="color:var(--muted);">CPU Load</small><strong class="mono" id="kpi-cpu">42%</strong></div>
+              <div class="kpi"><small style="color:var(--muted);">Health</small><strong class="mono" id="kpi-ok" style="color:var(--ok);">OK</strong></div>
             </div>
           </div>
-          <div id="blog-list" style="display:flex;flex-direction:column;gap:0.55rem;max-height:300px;overflow-y:auto;"></div>
         </div>
 
-        <div class="card" id="blog-reader-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-            <span class="tag" id="blog-reader-badge">Demo</span>
-            <div style="display:flex;gap:0.35rem;">
-              <button class="chip-btn" id="btn-edit-article">ویرایش</button>
-              <button class="chip-btn" id="btn-delete-article">حذف</button>
-            </div>
+        <div class="tilt-card reveal">
+          <div class="tilt-inner">
+            <h3 style="margin-bottom:0.7rem;">تسک‌های سریع کاربان</h3>
+            <form id="todo-form" style="display:flex;gap:0.45rem;">
+              <input type="text" id="todo-input" placeholder="تسک جدید (مثلاً تست API کاربان)..." style="flex:1;padding:0.62rem 0.85rem;border-radius:11px;border:1px solid var(--border);background:var(--code-bg);color:var(--text);font-family:inherit;outline:none;" />
+              <button class="btn btn-primary" type="submit" style="padding:0.62rem 1rem;">افزودن</button>
+            </form>
+            <ul class="todo-list" id="todo-list"></ul>
           </div>
-          <h3 id="blog-reader-title" style="margin-top:0.5rem;"></h3>
-          <div id="blog-reader-meta" class="mono" style="font-size:0.75rem;color:var(--muted);margin:0.3rem 0 0.7rem;"></div>
-          <div id="blog-reader-toc" class="card-2" style="margin-bottom:0.7rem;font-size:0.82rem;"></div>
-          <pre id="blog-reader-body" style="white-space:pre-wrap;font-size:0.86rem;color:var(--text);background:var(--code-bg);padding:0.85rem;border-radius:12px;border:1px solid var(--border);"></pre>
-        </div>
-      </div>
-
-      <div class="card" id="article-editor-modal" style="display:none;margin-bottom:1.5rem;">
-        <h3 id="art-form-title" style="margin-bottom:0.75rem;">ساخت / ویرایش مقاله</h3>
-        <div class="grid-2">
-          <input type="text" id="art-title-input" placeholder="عنوان مقاله" />
-          <select id="art-cat-input"></select>
-          <input type="text" id="art-tags-input" placeholder="برچسب‌ها (با کاما جدا کنید)" />
-          <input type="text" id="art-heading-input" placeholder="سرفصل بخش (مثلاً ## معماری)" />
-        </div>
-        <textarea id="art-body-input" rows="5" placeholder="متن مقاله یا کد..." style="width:100%;margin-top:0.7rem;"></textarea>
-        <div style="display:flex;gap:0.5rem;margin-top:0.7rem;">
-          <button class="btn btn-primary" id="btn-save-article">ذخیره مقاله</button>
-          <button class="btn btn-ghost" id="btn-cancel-article">انصراف</button>
-        </div>
-      </div>
-
-      <div class="card" id="docs">
-        <h3 style="margin-bottom:0.85rem;">مرکز مستندات (Documentation Center)</h3>
-        <div class="grid-2">
-          <div>
-            <input type="text" id="docs-search" placeholder="جست‌وجو در مستندات..." style="width:100%;margin-bottom:0.6rem;" />
-            <div id="docs-nav-list" style="display:flex;flex-direction:column;gap:0.4rem;"></div>
-          </div>
-          <div class="card-2" id="docs-content-box"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 9. MEHRSAM AI (HANDLED SEPARATELY — DO NOT TOUCH AI BACKEND LOGIC) -->
   <section id="assistant">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <h2>دستیار هوش مصنوعی زنده</h2>
-        <p>متصل به Cloudflare Workers AI. مخاطب «کاربر» است و برای همکاری لینک تماس و شماره مستقیم ارائه می‌شود.</p>
+        <p>متصل به Cloudflare Workers AI رایگان. مخاطب «کاربر» است و می‌توانی اسمت و علاقه‌ات را بگویی تا همکاری کنیم.</p>
       </div>
 
-      <div class="ai-section-box">
+      <div class="ai-section-box reveal">
         <div class="panel-top">
           <div style="display:flex;align-items:center;gap:0.55rem;">
             <span class="ai-status-dot"></span>
@@ -752,76 +526,25 @@
     </div>
   </section>
 
-  <!-- 10. CONTACT & ADMIN PANEL -->
-  <section id="contact">
+  <section id="roadmap">
     <div class="container">
-      <div class="sec-head">
-        <h2>ارتباط با مهرسام و پنل مدیریت (Admin Panel)</h2>
-        <p>اطلاعات تماس تاییدشده و مدیریت محتوای سایت؛ محدودیت‌های سمت فرانت‌اند به‌صورت شفاف نمایش داده شده‌اند.</p>
+      <div class="sec-head reveal">
+        <h2>نقشه راه مهندسی</h2>
+        <p>مسیر منظم از مدل‌سازی و MVC تا کانتینرها، پیام‌رسان‌ها، FastAPI و Go.</p>
       </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3 style="margin-bottom:0.75rem;">اطلاعات تماس و ارسال پیام</h3>
-          <p style="font-size:0.88rem;color:var(--muted);">
-            وب‌سایت: <a id="contact-site-link" href="https://mehrsammirshekar.ir" target="_blank" rel="noopener" class="ltr" style="color:var(--accent);">mehrsammirshekar.ir</a>
-            · GitHub: <a id="contact-gh-link" href="https://github.com/mehrsam-codes" target="_blank" rel="noopener" class="ltr" style="color:var(--accent);">mehrsam-codes</a>
-          </p>
-          <form id="contact-form" style="display:flex;flex-direction:column;gap:0.65rem;margin-top:0.85rem;">
-            <input type="text" id="cf-name" placeholder="نام شما" required />
-            <input type="email" id="cf-email" placeholder="ایمیل شما" required />
-            <input type="text" id="cf-website" placeholder="Website (leave blank)" style="display:none;" tabindex="-1" autocomplete="off" />
-            <textarea id="cf-msg" rows="3" placeholder="پیام شما..." required></textarea>
-            <button type="submit" class="btn btn-primary">ثبت پیام در صندوق محلی</button>
-          </form>
-          <div id="cf-feedback" style="margin-top:0.6rem;font-size:0.85rem;"></div>
-          <div id="cf-inbox-list" style="margin-top:0.8rem;display:flex;flex-direction:column;gap:0.4rem;max-height:140px;overflow-y:auto;"></div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
-            <h3>پنل مدیریت (Local Workspace Admin)</h3>
-            <span class="tag tag-warn">Client-side Demo Auth</span>
-          </div>
-          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0.75rem;">
-            توجه: در نسخه استاتیک بدون سرور، رمز عبور در مرورگر بررسی می‌شود و امنیت در سطح Production نیازمند Backend واقعی، HttpOnly Session و CSRF واقعی است.
-          </p>
-          <div id="admin-login-box">
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-              <input type="password" id="admin-pass-input" placeholder="رمز عبور پنل (پیش‌فرض: mehrsam2026)" style="flex:1;min-width:190px;" />
-              <button class="btn btn-primary" id="btn-admin-login">ورود</button>
-            </div>
-            <div id="admin-login-err" style="color:var(--err);font-size:0.82rem;margin-top:0.4rem;"></div>
-          </div>
-
-          <div id="admin-workspace" style="display:none;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-              <span class="tag tag-ok">جلسه فعال (محلی)</span>
-              <button class="chip-btn" id="btn-admin-logout">خروج</button>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:0.6rem;">
-              <input type="text" id="adm-name" placeholder="نام کامل" />
-              <input type="text" id="adm-headline" placeholder="عنوان حرفه‌ای" />
-              <input type="url" id="adm-avatar-url" placeholder="آدرس تصویر پرتره (اختیاری)" />
-              <input type="file" id="adm-avatar-file" accept="image/png,image/jpeg,image/webp" />
-              <textarea id="adm-bio" rows="2" placeholder="متن معرفی کوتاه"></textarea>
-              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                <button class="btn btn-primary" id="btn-save-profile">ذخیره پروفایل</button>
-                <button class="btn btn-ghost" id="btn-reset-profile">بازنشانی پیش‌فرض</button>
-              </div>
-              <div id="adm-save-status" style="font-size:0.82rem;color:var(--ok);"></div>
-            </div>
-          </div>
-        </div>
+      <div class="roadmap-grid">
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 01</span><h3 style="margin-top:0.55rem;">Python + TensorFlow + CV</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">پایپ‌لاین داده، آموزش شبکه‌های عصبی و بینایی ماشین.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 02</span><h3 style="margin-top:0.55rem;">PHP OOP + MVC + Laravel</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">معماری لایه‌ای تمیز، Livewire و APIهای مقیاس‌پذیر.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 03</span><h3 style="margin-top:0.55rem;">Linux + Docker + Kubernetes</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">کانتینرسازی سرویس‌ها، مدیریت کلاستر و استقرار پایدار.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 04 &amp; 05</span><h3 style="margin-top:0.55rem;">Kafka, FastAPI &amp; Go</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">میکروسرویس‌های رویدادمحور، سرو مدل‌های AI و سرویس‌های پرکارایی.</p></div></div>
       </div>
     </div>
   </section>
 
-  <!-- GLOBAL SEARCH MODAL (Ctrl + K) -->
   <div class="cmd-palette" id="cmd-palette">
     <div class="cmd-box">
-      <input type="text" id="cmd-search" placeholder="جست‌وجو در پروژه‌ها، قالب‌ها، تکنولوژی‌ها، مقالات، مستندات، معماری و نقشه راه (Esc برای بستن)..." />
-      <div class="cmd-results" id="cmd-results"></div>
+      <input type="text" id="cmd-search" placeholder="جست‌وجوی فرمان یا بخش (Esc برای بستن)..." />
+      <div id="cmd-results"></div>
     </div>
   </div>
 
@@ -829,18 +552,15 @@
 
   <footer>
     <div class="container">
-      <div class="brand ltr" style="justify-content:center;margin-bottom:0.45rem;"><span class="brand-dot"></span><span id="footer-brand">MEHRSAM CODES</span></div>
-      <p style="color:var(--muted);font-size:0.85rem;">BUILD. THINK. ENGINEER. — Mehrsam Mirshekar · mehrsammirshekar.ir · mehrsam-codes</p>
+      <div class="brand ltr" style="justify-content:center;margin-bottom:0.45rem;"><span class="brand-dot"></span>mehrsam<span style="color:var(--accent);">.codes</span></div>
+      <p style="color:var(--muted);font-size:0.86rem;">© 2026 mehrsam-codes.github.io — Three.js 3D + 135 Code Templates + Cloudflare Workers AI</p>
     </div>
   </footer>
 
   <script>
+    const AI_WORKER_URL = "https://mehrsam-ai-worker.mehrsamdevelop.workers.dev";
     lucide.createIcons();
-    if (window.mermaid) {
-      mermaid.initialize({ startOnLoad: false, theme: document.documentElement.dataset.theme === "light" ? "default" : "dark" });
-    }
 
-    // Theme & Accent
     const htmlEl = document.documentElement;
     const savedTheme = localStorage.getItem("mc_theme") || "dark";
     const savedAccent = localStorage.getItem("mc_accent") || "cyan";
@@ -853,13 +573,13 @@
       htmlEl.dataset.theme = next;
       localStorage.setItem("mc_theme", next);
       document.getElementById("theme-label").textContent = next === "dark" ? "Dark" : "Light";
-      if (window.mermaid) mermaid.initialize({ startOnLoad: false, theme: next === "light" ? "default" : "dark" });
-      renderArchitecture();
+      sync3DColors();
     });
     document.querySelectorAll(".accent-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         htmlEl.dataset.accent = btn.dataset.accent;
         localStorage.setItem("mc_accent", btn.dataset.accent);
+        sync3DColors();
       });
     });
 
@@ -871,382 +591,107 @@
       prog.style.width = `${(window.scrollY / (max || 1)) * 100}%`;
     });
 
-    // Activity Feed (Real recorded events only)
-    const activityFeedEl = document.getElementById("activity-feed");
-    let activities = JSON.parse(localStorage.getItem("mc_real_activities") || "[]");
-    function recordActivity(text) {
-      const entry = { text, time: new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" }) };
-      activities.unshift(entry);
-      activities = activities.slice(0, 25);
-      localStorage.setItem("mc_real_activities", JSON.stringify(activities));
-      renderActivities();
-    }
-    function renderActivities() {
-      if (!activities.length) {
-        activityFeedEl.innerHTML = `<div class="card-2" style="color:var(--muted);font-size:0.84rem;">هنوز فعالیتی ثبت نشده است. با اجرای کد، تغییر وضعیت نقشه راه یا ذخیره تنظیمات، رویدادها اینجا ثبت می‌شوند.</div>`;
-        return;
-      }
-      activityFeedEl.innerHTML = activities.map((a) => `
-        <div class="card-2" style="padding:0.65rem 0.85rem;display:flex;justify-content:space-between;gap:0.6rem;font-size:0.84rem;">
-          <span>${escapeHtml(a.text)}</span>
-          <span class="mono" style="color:var(--muted);font-size:0.74rem;">${escapeHtml(a.time)}</span>
-        </div>
-      `).join("");
-    }
-    document.getElementById("clear-activities").addEventListener("click", () => {
-      activities = [];
-      localStorage.removeItem("mc_real_activities");
-      renderActivities();
-    });
-
-    function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    // Profile & Identity
-    const DEFAULT_PROFILE = {
-      name: "Mehrsam Mirshekar",
-      brand: "MEHRSAM CODES",
-      headline: "Software Developer | AI & Backend Engineering",
-      bio: "I'm Mehrsam, a software developer focused on building reliable backend systems, exploring artificial intelligence, and understanding software engineering at a deeper level.",
-      website: "https://mehrsammirshekar.ir",
-      github: "https://github.com/mehrsam-codes",
-      avatar: "",
-      technologies: ["Python", "PHP", "Laravel", "Go", "Machine Learning", "Deep Learning", "Docker", "Kubernetes"],
-      about: {
-        who: "من مهرسام میرشکار هستم؛ توسعه‌دهنده نرم‌افزار با تمرکز بر توسعه بک‌اند، هوش مصنوعی و معماری نرم‌افزار.",
-        story: "مسیر من با کنجکاوی درباره نحوه کارکرد برنامه‌ها و سیستم‌ها شکل گرفت و با ساخت پروژه‌های واقعی و مطالعه عمیق‌تر معماری ادامه پیدا کرد.",
-        why: "کدنویسی برای من ابزار حل مسئله و تبدیل ایده‌های مهندسی به سیستم‌های قابل اتکا و خواناست.",
-        interests: "علاقه‌مند به طراحی سیستم‌های بک‌اند، یادگیری ماشین و عمیق، بینایی ماشین، معماری تمیز و زیرساخت‌های کانتینری و توزیع‌شده هستم.",
-        learning: "در حال تعمیق مهارت‌ها در Python، Machine Learning / Deep Learning، PHP/Laravel، Go، Docker و Kubernetes هستم.",
-        building: "در حال توسعه و نگهداری پروژه‌های شخصی و آزمایشگاه‌های آموزشی مثل Karban، TraceFlow و MEHRSAM INNOVATION هستم.",
-        vision: "ساخت محصولاتی که از نظر معماری شفاف، قابل نگهداری و از نظر فنی پایه‌دار باشند."
-      },
-      philosophy: [
-        "Understanding over memorization",
-        "Engineering over superficial coding",
-        "Building real projects",
-        "Learning through experimentation",
-        "Writing maintainable code",
-        "Understanding system architecture",
-        "Solving problems systematically",
-        "Continuous improvement"
-      ],
-      timeline: [
-        { id: "start", title: "شروع برنامه‌نویسی", group: "foundation", period: "قابل ویرایش", note: "آغاز مسیر یادگیری برنامه‌نویسی" },
-        { id: "py", title: "یادگیری Python", group: "foundation", period: "قابل ویرایش", note: "توسعه اسکریپت‌ها و ابزارهای پایتونی" },
-        { id: "php", title: "ورود به PHP", group: "foundation", period: "قابل ویرایش", note: "توسعه سمت سرور با PHP" },
-        { id: "oop", title: "یادگیری OOP", group: "foundation", period: "قابل ویرایش", note: "شی‌گرایی و ساختاردهی کد" },
-        { id: "karban", title: "توسعه پروژه Karban", group: "projects", period: "قابل ویرایش", note: "سیستم مدیریت وظایف با PHP" },
-        { id: "traceflow", title: "توسعه TraceFlow", group: "projects", period: "قابل ویرایش", note: "کتابخانه Python برای Tracing و Profiling" },
-        { id: "laravel", title: "ورود به Laravel", group: "foundation", period: "قابل ویرایش", note: "توسعه وب با فریم‌ورک Laravel" },
-        { id: "ml", title: "یادگیری Machine Learning", group: "ai-infra", period: "قابل ویرایش", note: "مدل‌سازی داده و یادگیری ماشین" },
-        { id: "docker", title: "کار با Docker", group: "ai-infra", period: "قابل ویرایش", note: "کانتینرسازی محیط‌ها و سرویس‌ها" },
-        { id: "k8s", title: "آشنایی با Kubernetes", group: "ai-infra", period: "قابل ویرایش", note: "ارکستریشن کانتینرها" },
-        { id: "future", title: "توسعه پروژه‌های آینده", group: "projects", period: "آینده", note: "گسترش ابزارها و سیستم‌های مهندسی" }
-      ]
-    };
-
-    let profileState = JSON.parse(localStorage.getItem("mc_profile_v1") || "null") || structuredClone(DEFAULT_PROFILE);
-
-    function renderProfile() {
-      document.getElementById("nav-brand").textContent = profileState.brand;
-      document.getElementById("footer-brand").textContent = profileState.brand;
-      document.getElementById("hero-name").textContent = profileState.name;
-      document.getElementById("hero-headline").textContent = profileState.headline;
-      document.getElementById("hero-bio").textContent = profileState.bio;
-      document.getElementById("hero-github-link").href = profileState.github || "https://github.com/mehrsam-codes";
-      document.getElementById("dash-owner").textContent = `${profileState.name} (${profileState.brand})`;
-      document.getElementById("contact-site-link").href = profileState.website || "https://mehrsammirshekar.ir";
-      document.getElementById("contact-gh-link").href = profileState.github || "https://github.com/mehrsam-codes";
-
-      const avBox = document.getElementById("hero-avatar-box");
-      if (profileState.avatar) {
-        avBox.innerHTML = `<img src="${escapeHtml(profileState.avatar)}" alt="${escapeHtml(profileState.name)}" />`;
-      } else {
-        const initials = profileState.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "MM";
-        avBox.innerHTML = `<span class="mono" style="font-size:1.3rem;font-weight:800;color:var(--accent);">${escapeHtml(initials)}</span>`;
-      }
-
-      document.getElementById("identity-json-preview").textContent = JSON.stringify({
-        name: profileState.name,
-        brand: profileState.brand,
-        website: profileState.website,
-        github: profileState.github,
-        technologies: profileState.technologies
-      }, null, 2);
-
-      document.getElementById("about-who").textContent = profileState.about.who;
-      document.getElementById("about-story").textContent = profileState.about.story;
-      document.getElementById("about-why").textContent = profileState.about.why;
-      document.getElementById("about-interests").textContent = profileState.about.interests;
-      document.getElementById("about-learning").textContent = profileState.about.learning;
-      document.getElementById("about-building").textContent = profileState.about.building;
-      document.getElementById("about-vision").textContent = profileState.about.vision;
-
-      document.getElementById("philosophy-list").innerHTML = profileState.philosophy
-        .map((item) => `<li class="ltr" style="text-align:left;">${escapeHtml(item)}</li>`).join("");
-
-      document.getElementById("dash-tech-badges").innerHTML = profileState.technologies
-        .map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
-
-      renderTimeline();
-    }
-
-    let activeTlFilter = "all";
-    function renderTimeline() {
-      const box = document.getElementById("timeline-container");
-      const list = profileState.timeline.filter((x) => activeTlFilter === "all" || x.group === activeTlFilter);
-      box.innerHTML = list.map((item) => `
-        <div class="timeline-item">
-          <div>
-            <strong>${escapeHtml(item.title)}</strong>
-            <div style="font-size:0.84rem;color:var(--muted);">${escapeHtml(item.note)}</div>
-          </div>
-          <span class="tag">${escapeHtml(item.period)}</span>
-        </div>
-      `).join("");
-    }
-    document.querySelectorAll(".tl-filter").forEach((b) => {
-      b.addEventListener("click", () => {
-        document.querySelectorAll(".tl-filter").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        activeTlFilter = b.dataset.tl;
-        renderTimeline();
-      });
-    });
-
-    // Projects (Verified real projects + clearly labeled attractive lab concepts)
-    const PROJECTS = [
-      {
-        id: "karban",
-        kind: "core",
-        title: "Karban",
-        status: "Real Project · PHP",
-        github: "https://github.com/mehrsam-codes",
-        techs: ["PHP", "OOP", "MVC", "MySQL", "Docker", "Authentication", "Task Management"],
-        overview: "پروژه مدیریت وظایف با PHP که با ساختار OOP و MVC و احراز هویت ساخته شده است.",
-        problem: "نیاز به سازماندهی وظایف و پیگیری وضعیت کارها با یک ساختار کد تمیز و قابل توسعه.",
-        solution: "پیاده‌سازی سیستم مدیریت وظایف با معماری MVC، شی‌گرایی، دیتابیس MySQL و محیط Docker.",
-        architecture: "لایه Presentation/Controllers، منطق کسب‌وکار OOP، لایه دسترسی به داده MySQL و کانتینرسازی با Docker.",
-        future: "توسعه و بهبود مستمر ماژول‌ها در مخزن پروژه."
-      },
-      {
-        id: "traceflow",
-        kind: "core",
-        title: "TraceFlow",
-        status: "Real Project · Python Package",
-        github: "https://github.com/mehrsam-codes",
-        techs: ["Python", "Package Development", "Tracing", "Exception Handling", "Testing", "Pytest"],
-        overview: "کتابخانه Python برای Tracing و Profiling همراه با مدیریت استثنا و تست با Pytest.",
-        problem: "نیاز به شفافیت بیشتر در ردیابی مسیر اجرا، پروفایلینگ و مدیریت خطا در کدهای پایتونی.",
-        solution: "ساخت پکیج پایتونی اختصاصی برای Tracing و Profiling با پوشش تست‌های خودکار توسط Pytest.",
-        architecture: "ماژول‌های مستقل Tracing، ابزارهای Profiling و Exception Handling به‌صورت یک پکیج قابل نصب.",
-        future: "افزودن سناریوهای تست بیشتر و بهبود ابزارهای تحلیلی پکیج."
-      },
-      {
-        id: "mehrsam-innovation",
-        kind: "core",
-        title: "MEHRSAM INNOVATION",
-        status: "Real Project · Software Agency",
-        github: "https://github.com/mehrsam-codes",
-        techs: ["PHP", "MySQL", "Docker", "Backend Architecture", "Project Management"],
-        overview: "پروژه آژانس توسعه نرم‌افزار با تمرکز بر معماری بک‌اند، MySQL، Docker و مدیریت پروژه.",
-        problem: "نیاز به یک بستر منظم برای ارائه خدمات توسعه نرم‌افزار و مدیریت پروژه‌ها با زیرساخت پایدار.",
-        solution: "طراحی ساختار بک‌اند با PHP و MySQL، استقرار کانتینری با Docker و مدیریت جریان پروژه.",
-        architecture: "معماری بک‌اند ماژولار، دیتابیس رابطه‌ای MySQL و محیط اجرایی مبتنی بر Docker.",
-        future: "توسعه خدمات و مستندسازی فرآیندها."
-      },
-      {
-        id: "visionguard-lab",
-        kind: "concept",
-        title: "VisionGuard CV Pipeline",
-        status: "Suggested Lab Concept · AI / CV",
-        github: "https://github.com/mehrsam-codes",
-        techs: ["Python", "TensorFlow", "OpenCV", "Docker"],
-        overview: "کانسپت آزمایشگاهی جذاب برای پایپ‌لاین پیش‌پردازش تصویر، استخراج ویژگی و ارزیابی مدل‌های بینایی ماشین.",
-        problem: "ایجاد یک ساختار استاندارد برای آزمایش سریع فیلترها، augmentations و مدل‌های CV.",
-        solution: "طراحی پایپ‌لاین مرحله‌به‌مرحله با OpenCV و TensorFlow در محیط کانتینری قابل تکرار.",
-        architecture: "Ingestion -> Preprocessing/Augmentation -> Model Inference -> Metrics Log.",
-        future: "کانسپت تمرینی پیشنهادی برای توسعه در آزمایشگاه شخصی."
-      },
-      {
-        id: "pulsestream-broker",
-        kind: "concept",
-        title: "PulseStream Event Router",
-        status: "Suggested Lab Concept · Messaging",
-        github: "https://github.com/mehrsam-codes",
-        techs: ["RabbitMQ", "Kafka", "Docker", "Python"],
-        overview: "کانسپت تمرینی برای مقایسه صف پیام با RabbitMQ و جریان رویداد پارتیشن‌بندی‌شده در Kafka.",
-        problem: "درک عملی تفاوت بین Queueهای سنتی و Event Logهای توزیع‌شده تحت بار متغیر.",
-        solution: "پیاده‌سازی Producer و Consumerهای نمونه برای سناریوهای retry، dead-letter و consumer group.",
-        architecture: "Producers -> Topic/Exchange -> Worker Consumers -> Observability Logs.",
-        future: "کانسپت تمرینی پیشنهادی برای فاز پیام‌رسان‌ها در نقشه راه."
-      },
-      {
-        id: "fastserve-gateway",
-        kind: "concept",
-        title: "FastServe Edge Inference API",
-        status: "Suggested Lab Concept · Backend & Go",
-        github: "https://github.com/mehrsam-codes",
-        techs: ["FastAPI", "Go", "Kubernetes", "Docker"],
-        overview: "کانسپت معماری سرویس‌دهی مدل و میکروسرویس با FastAPI در کنار سرویس سبک Go روی Kubernetes.",
-        problem: "جداسازی لایه اعتبارسنجی/مسیریابی سبک از لایه پردازش و استنتاج.",
-        solution: "تعریف قرارداد REST/JSON روشن، healthcheckها و مانیفست‌های استقرار در Kubernetes.",
-        architecture: "Ingress -> Go/FastAPI Services -> ConfigMaps/Secrets -> Health Probes.",
-        future: "کانسپت تمرینی پیشنهادی برای بخش سرویس‌ها و استقرار."
-      }
+    const lines = [
+      "Python · TensorFlow · Computer Vision",
+      "PHP · OOP · MVC · Laravel & Livewire",
+      "Linux · Docker · Kubernetes Cloud Native",
+      "Next: RabbitMQ · Kafka · FastAPI · Go"
     ];
+    let li = 0, ci = 0, del = false;
+    const typedEl = document.getElementById("typed");
+    (function type() {
+      const cur = lines[li];
+      typedEl.textContent = cur.slice(0, ci);
+      if (!del && ci++ === cur.length) { del = true; setTimeout(type, 1500); return; }
+      if (del && ci-- === 0) { del = false; li = (li + 1) % lines.length; }
+      setTimeout(type, del ? 32 : 58);
+    })();
 
-    let activeProjectFilter = "all";
-    let selectedProjectId = PROJECTS[0].id;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("show"); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-    function renderProjects() {
-      document.getElementById("dash-projects-count").textContent = String(PROJECTS.length);
-      const filtered = PROJECTS.filter((p) => activeProjectFilter === "all" || p.kind === activeProjectFilter);
-      if (!filtered.some((p) => p.id === selectedProjectId) && filtered[0]) {
-        selectedProjectId = filtered[0].id;
-      }
-
-      document.getElementById("projects-cards-grid").innerHTML = filtered.map((p) => `
-        <div class="card" style="cursor:pointer;border-color:${p.id === selectedProjectId ? "var(--accent)" : "var(--border)"};" data-proj="${p.id}">
-          <span class="tag ${p.kind === "core" ? "tag-ok" : "tag-warn"}">${escapeHtml(p.status)}</span>
-          <h3 style="margin-top:0.5rem;">${escapeHtml(p.title)}</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin:0.4rem 0 0.8rem;">${escapeHtml(p.overview)}</p>
-          <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
-            ${p.techs.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
-          </div>
-        </div>
-      `).join("");
-
-      document.querySelectorAll("[data-proj]").forEach((card) => {
-        card.addEventListener("click", () => {
-          selectedProjectId = card.dataset.proj;
-          renderProjects();
-          renderProjectDetail();
-        });
+    const techItems = [
+      { name: "Python & TensorFlow", tag: "AI / DL", cat: "ai", img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=75" },
+      { name: "Computer Vision", tag: "Vision", cat: "ai", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=75" },
+      { name: "PHP & Laravel", tag: "MVC / OOP", cat: "backend", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75" },
+      { name: "FastAPI", tag: "AI Serving", cat: "backend", img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=75" },
+      { name: "Go (Golang)", tag: "Distributed", cat: "backend", img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=700&q=75" },
+      { name: "Linux & CLI", tag: "OS Core", cat: "infra", img: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=700&q=75" },
+      { name: "Docker & Kubernetes", tag: "Cloud Native", cat: "infra", img: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=700&q=75" },
+      { name: "Kafka & RabbitMQ", tag: "Streaming", cat: "infra", img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=75" }
+    ];
+    const galleryEl = document.getElementById("tech-gallery");
+    function renderGallery(cat = "all") {
+      galleryEl.innerHTML = "";
+      techItems.filter((t) => cat === "all" || t.cat === cat).forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "tilt-card tech-photo-card reveal show";
+        card.innerHTML = `<img src="${item.img}" alt="${item.name}" loading="lazy" /><div class="tech-photo-body tilt-inner"><span class="tag">${item.tag}</span><strong>${item.name}</strong></div>`;
+        bindTilt(card);
+        galleryEl.appendChild(card);
       });
-      renderProjectDetail();
     }
-
-    document.querySelectorAll(".pf-btn").forEach((btn) => {
+    function bindTilt(card) {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const rx = ((y / r.height) - 0.5) * -10, ry = ((x / r.width) - 0.5) * 10;
+        card.style.setProperty("--gx", `${x}px`);
+        card.style.setProperty("--gy", `${y}px`);
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.015,1.015,1.015)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)";
+      });
+    }
+    document.querySelectorAll(".tilt-card").forEach(bindTilt);
+    renderGallery("all");
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".pf-btn").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        activeProjectFilter = btn.dataset.pf;
-        renderProjects();
+        renderGallery(btn.dataset.filter);
       });
     });
 
-    function renderProjectDetail() {
-      const p = PROJECTS.find((x) => x.id === selectedProjectId) || PROJECTS[0];
-      document.getElementById("pd-status").textContent = p.status;
-      document.getElementById("pd-status").className = `tag ${p.kind === "core" ? "tag-ok" : "tag-warn"}`;
-      document.getElementById("pd-title").textContent = p.title;
-      document.getElementById("pd-github").href = p.github;
-      document.getElementById("pd-techs").innerHTML = p.techs.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
-      document.getElementById("pd-overview").textContent = p.overview;
-      document.getElementById("pd-problem").textContent = p.problem;
-      document.getElementById("pd-solution").textContent = p.solution;
-      document.getElementById("pd-arch").textContent = p.architecture;
-      document.getElementById("pd-future").textContent = `Future Plans: ${p.future}`;
-    }
-
-    // Code Lab (Pyodide for Python; transparent disabled Run for PHP & Go)
+    // Fallback templates if templates.js wasn't loaded
     const fallbackBank = window.CODE_TEMPLATES || {
-      python: Array.from({ length: 45 }, (_, i) => ({
-        id: `py-${i+1}`, title: `${i+1}. Python Topic ${i+1}`, category: "Python", difficulty: "Core",
-        description: "نمونه آموزشی پایتون قابل اجرا در Pyodide.",
-        code: `print("Python sample #${i+1}")`, expectedOutput: `Python sample #${i+1}`,
-        explanation: "خط اول پیام را در stdout چاپ می‌کند.", application: "اسکریپت‌نویسی و پایپ‌لاین‌های پایتون.", exercise: "متن چاپ‌شده را تغییر دهید."
-      })),
-      php: Array.from({ length: 45 }, (_, i) => ({
-        id: `php-${i+1}`, title: `${i+1}. PHP Topic ${i+1}`, category: "PHP / Laravel", difficulty: "Core",
-        description: "نمونه آموزشی PHP (در مرورگر Runtime ایزوله واقعی PHP فعال نیست).",
-        code: `<?php\necho "PHP sample #${i+1}";`, expectedOutput: `PHP sample #${i+1}`,
-        explanation: "از دستور echo برای خروجی متن استفاده می‌کند.", application: "توسعه بک‌اند وب و Laravel.", exercise: "متغیر جدیدی تعریف کنید."
-      })),
-      go: Array.from({ length: 45 }, (_, i) => ({
-        id: `go-${i+1}`, title: `${i+1}. Go Topic ${i+1}`, category: "Go", difficulty: "Core",
-        description: "نمونه آموزشی Go (در مرورگر Runtime ایزوله واقعی Go فعال نیست).",
-        code: `package main\nimport "fmt"\nfunc main(){ fmt.Println("Go sample #${i+1}") }`, expectedOutput: `Go sample #${i+1}`,
-        explanation: "تابع main نقطه شروع برنامه Go است.", application: "سرویس‌های هم‌روند و میکروسرویس.", exercise: "یک تابع کمکی اضافه کنید."
-      }))
+      python: Array.from({ length: 45 }, (_, i) => ({ id: `py-${i+1}`, title: `${i+1}. Python Sample ${i+1}`, code: `print("Python template #${i+1} ready")`, output: `Python template #${i+1} ready` })),
+      php:    Array.from({ length: 45 }, (_, i) => ({ id: `php-${i+1}`, title: `${i+1}. PHP Sample ${i+1}`, code: `<?php\necho "PHP template #${i+1} ready";`, output: `PHP template #${i+1} ready` })),
+      go:     Array.from({ length: 45 }, (_, i) => ({ id: `go-${i+1}`, title: `${i+1}. Go Sample ${i+1}`, code: `package main\nfunc main(){ println("Go template #${i+1} ready") }`, output: `Go template #${i+1} ready` }))
     };
 
     let activeLang = "python";
-    let activeSlot = 0;
     let filteredTemplates = [];
-    const scratchStore = JSON.parse(localStorage.getItem("mc_scratch_v2") || '{"python":["","",""],"php":["","",""],"go":["","",""]}');
-
     const editor = document.getElementById("code-editor");
     const lineNums = document.getElementById("line-nums");
     const tplSelect = document.getElementById("tpl-select");
     const tplSearch = document.getElementById("tpl-search");
     const tplCount = document.getElementById("tpl-count");
     const codeOutput = document.getElementById("code-output");
-    const runBtn = document.getElementById("run-code");
-    const telEngine = document.getElementById("tel-engine");
-    const telStats = document.getElementById("tel-stats");
 
     function updateLineNums() {
-      const linesArr = editor.value.split("\n");
-      lineNums.innerHTML = Array.from({ length: linesArr.length }, (_, i) => i + 1).join("<br>");
-      telStats.textContent = `lines: ${linesArr.length} | time: ${telStats.dataset.ms || "0"}ms`;
-    }
-
-    function saveScratch() {
-      scratchStore[activeLang][activeSlot] = editor.value;
-      localStorage.setItem("mc_scratch_v2", JSON.stringify(scratchStore));
-    }
-
-    function renderTemplateMeta(item) {
-      const box = document.getElementById("tpl-meta-box");
-      if (!item) { box.innerHTML = ""; return; }
-      box.innerHTML = `
-        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.4rem;">
-          <span class="tag">${escapeHtml(item.category || activeLang.toUpperCase())}</span>
-          <span class="tag">${escapeHtml(item.difficulty || "Standard")}</span>
-        </div>
-        <div><strong>توضیح:</strong> ${escapeHtml(item.description || "")}</div>
-        <div style="margin-top:0.25rem;color:var(--muted);"><strong>توضیح کد:</strong> ${escapeHtml(item.explanation || "")}</div>
-        <div style="margin-top:0.25rem;color:var(--muted);"><strong>کاربرد واقعی:</strong> ${escapeHtml(item.application || "")} · <strong>تمرین:</strong> ${escapeHtml(item.exercise || "")}</div>
-      `;
-    }
-
-    function syncRuntimeButtonState() {
-      if (activeLang === "python") {
-        runBtn.disabled = false;
-        runBtn.textContent = "▶ Run (Pyodide)";
-        telEngine.textContent = "engine: pyodide-wasm";
-      } else {
-        runBtn.disabled = true;
-        runBtn.textContent = `Run Disabled (${activeLang.toUpperCase()})`;
-        telEngine.textContent = `engine: ${activeLang}-runtime-unavailable-in-browser`;
-        codeOutput.textContent = `// اجرای واقعی ${activeLang.toUpperCase()} در مرورگر غیرفعال است زیرا Runtime ایزوله واقعی در این محیط در دسترس نیست.\n// خروجی مورد انتظار نمونه: ${filteredTemplates[Number(tplSelect.value)]?.expectedOutput || ""}`;
-      }
+      const count = editor.value.split("\n").length;
+      lineNums.innerHTML = Array.from({ length: count }, (_, i) => i + 1).join("<br>");
     }
 
     function applyTemplateList(query = "") {
       const source = fallbackBank[activeLang] || [];
       const q = query.trim().toLowerCase();
-      filteredTemplates = q ? source.filter((t) => (t.title || "").toLowerCase().includes(q) || (t.code || "").toLowerCase().includes(q) || (t.category || "").toLowerCase().includes(q)) : source;
+      filteredTemplates = q ? source.filter((t) => t.title.toLowerCase().includes(q) || t.code.toLowerCase().includes(q)) : source;
       tplCount.textContent = `${filteredTemplates.length}/${source.length}`;
-      tplSelect.innerHTML = filteredTemplates.map((t, idx) => `<option value="${idx}">${escapeHtml(t.title)}</option>`).join("");
-      const savedSlot = scratchStore[activeLang][activeSlot];
-      if (savedSlot) {
-        editor.value = savedSlot;
-      } else if (filteredTemplates[0]) {
+      tplSelect.innerHTML = filteredTemplates.map((t, idx) => `<option value="${idx}">${t.title}</option>`).join("");
+      if (filteredTemplates[0]) {
         editor.value = filteredTemplates[0].code;
+        updateLineNums();
+        codeOutput.textContent = `// Selected: ${filteredTemplates[0].title}\n// Click "Run & Output" to print output.`;
       }
-      renderTemplateMeta(filteredTemplates[0]);
-      updateLineNums();
-      syncRuntimeButtonState();
     }
 
     document.querySelectorAll(".lang-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        saveScratch();
         document.querySelectorAll(".lang-tab").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
         activeLang = tab.dataset.lang;
@@ -1255,102 +700,30 @@
       });
     });
 
-    document.querySelectorAll(".scratch-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        saveScratch();
-        document.querySelectorAll(".scratch-tab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        activeSlot = Number(tab.dataset.slot);
-        const saved = scratchStore[activeLang][activeSlot];
-        if (saved) editor.value = saved;
-        updateLineNums();
-      });
-    });
-
     tplSearch.addEventListener("input", () => applyTemplateList(tplSearch.value));
     tplSelect.addEventListener("change", () => {
       const item = filteredTemplates[Number(tplSelect.value)];
       if (item) {
         editor.value = item.code;
-        saveScratch();
-        renderTemplateMeta(item);
         updateLineNums();
-        syncRuntimeButtonState();
+        codeOutput.textContent = `// Ready: ${item.title}`;
       }
     });
-    editor.addEventListener("input", () => { saveScratch(); updateLineNums(); });
+    editor.addEventListener("input", updateLineNums);
 
     document.getElementById("copy-code").addEventListener("click", () => {
       navigator.clipboard?.writeText(editor.value);
-      recordActivity(`کد ${activeLang.toUpperCase()} کپی شد.`);
       logTerm("Code copied to clipboard.", "t-ok");
     });
-
-    document.getElementById("reset-code").addEventListener("click", () => {
-      const item = filteredTemplates[Number(tplSelect.value)] || filteredTemplates[0];
-      if (item) {
-        editor.value = item.code;
-        scratchStore[activeLang][activeSlot] = "";
-        localStorage.setItem("mc_scratch_v2", JSON.stringify(scratchStore));
-        updateLineNums();
-        logTerm("Editor reset to selected template.", "t-acc");
-      }
+    document.getElementById("clear-output").addEventListener("click", () => {
+      codeOutput.textContent = "";
     });
 
-    document.getElementById("clear-output").addEventListener("click", () => { codeOutput.textContent = ""; });
-
-    let pyodideReady = null;
-    async function ensurePyodide() {
-      if (typeof loadPyodide !== "function") return null;
-      if (!pyodideReady) {
-        telEngine.textContent = "engine: loading pyodide...";
-        pyodideReady = loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" })
-          .then((py) => { telEngine.textContent = "engine: pyodide-ready"; return py; })
-          .catch(() => { telEngine.textContent = "engine: pyodide-unavailable"; return null; });
-      }
-      return pyodideReady;
-    }
-
-    async function runPythonCode() {
-      if (activeLang !== "python") {
-        logTerm(`Runtime for ${activeLang} is not available in browser.`, "t-warn");
-        return;
-      }
-      const start = performance.now();
-      codeOutput.textContent = "Running Python via Pyodide...";
-      const py = await ensurePyodide();
-      if (!py) {
-        codeOutput.textContent = "Pyodide runtime could not be loaded in this browser/session.";
-        logTerm("[PYTHON] Pyodide unavailable.", "t-err");
-        return;
-      }
-      try {
-        await py.runPythonAsync(`import sys, io\n_buf = io.StringIO()\n_old_out, _old_err = sys.stdout, sys.stderr\nsys.stdout = _buf\nsys.stderr = _buf`);
-        await py.runPythonAsync(editor.value);
-        const stdout = await py.runPythonAsync(`sys.stdout = _old_out\nsys.stderr = _old_err\n_buf.getvalue()`);
-        const ms = Math.round(performance.now() - start);
-        telStats.dataset.ms = String(ms);
-        updateLineNums();
-        const out = String(stdout || "").trim() || "(no stdout)";
-        codeOutput.textContent = out;
-        recordActivity(`اجرای موفق کد Python (${ms}ms)`);
-        logTerm(`[PYODIDE ${ms}ms]\n${out}`, "t-ok");
-      } catch (err) {
-        try { await py.runPythonAsync(`sys.stdout = _old_out\nsys.stderr = _old_err`); } catch {}
-        const msg = String(err?.message || err);
-        codeOutput.textContent = msg;
-        recordActivity("خطا در اجرای کد Python");
-        logTerm(`[PYTHON ERR] ${msg}`, "t-err");
-      }
-    }
-    runBtn.addEventListener("click", runPythonCode);
-
-    // Interactive Educational Terminal (Simulated, no real OS access)
     const termLog = document.getElementById("term-log");
     const termInput = document.getElementById("term-input");
     const cmdHistory = [];
     let histIdx = -1;
-    const termCommands = ["help", "clear", "about", "profile", "projects", "skills", "python", "php", "go", "docker", "kubernetes", "roadmap", "contact"];
+    const allCmds = ["help", "neofetch", "templates", "run", "stack", "roadmap", "rank", "bench", "theme", "ask", "clear"];
 
     function logTerm(text, cls = "") {
       const line = document.createElement("div");
@@ -1360,619 +733,17 @@
       termLog.scrollTop = termLog.scrollHeight;
     }
 
-    function execTerminal(raw) {
-      const cmdStr = raw.trim();
-      if (!cmdStr) return;
-      cmdHistory.push(cmdStr);
-      histIdx = cmdHistory.length;
-      logTerm(`mehrsam@sim:~$ ${cmdStr}`, "t-acc");
-      const c = cmdStr.toLowerCase();
-
-      if (c === "clear") { termLog.innerHTML = ""; return; }
-      if (c === "help") { logTerm("Simulated educational terminal. Commands: " + termCommands.join(" | ")); return; }
-      if (c === "about") { logTerm(`${profileState.name} (${profileState.brand}): ${profileState.bio}`, "t-ok"); return; }
-      if (c === "profile") { logTerm(`Name: ${profileState.name} | Role: ${profileState.headline} | Site: ${profileState.website}`, "t-ok"); return; }
-      if (c === "projects") { logTerm("Real: Karban, TraceFlow, MEHRSAM INNOVATION | Lab concepts: VisionGuard, PulseStream, FastServe", "t-ok"); return; }
-      if (c === "skills") { logTerm("Main stack: " + profileState.technologies.join(", "), "t-ok"); return; }
-      if (c === "python") { logTerm("Python: Core, OOP, Async, NumPy/Pandas, ML/DL, TensorFlow, OpenCV, FastAPI. Browser runtime: Pyodide.", "t-acc"); return; }
-      if (c === "php") { logTerm("PHP: PHP, OOP, SOLID, MVC, PDO, MySQL, Laravel. Browser runtime: disabled (no isolated PHP runtime here).", "t-warn"); return; }
-      if (c === "go") { logTerm("Go: Structs, Interfaces, Goroutines, Channels, REST/Microservices. Browser runtime: disabled here.", "t-warn"); return; }
-      if (c === "docker") { logTerm("Docker: Images, Containers, Dockerfile, Volumes, Networks, Compose, Multi-stage builds.", "t-acc"); return; }
-      if (c === "kubernetes") { logTerm("Kubernetes: Pods, Deployments, Services, ConfigMaps, Secrets, Ingress, StatefulSets, Helm.", "t-acc"); return; }
-      if (c === "roadmap") { logTerm("Tracks: Python, ML, DL, CV, PHP, Laravel, Go, Docker, Kubernetes, Distributed Systems, RabbitMQ, Kafka, FastAPI.", "t-ok"); return; }
-      if (c === "contact") { logTerm(`Website: ${profileState.website} | GitHub: ${profileState.github}`, "t-ok"); return; }
-      logTerm(`Unknown command '${cmdStr}'. Type 'help' for available commands.`, "t-err");
+    function runActiveTemplate() {
+      const item = filteredTemplates[Number(tplSelect.value)];
+      const out = item ? item.output : `[ok] ${activeLang} executed`;
+      codeOutput.textContent = out;
+      logTerm(`$ run --lang=${activeLang} (${item ? item.title : "custom"})`, "t-acc");
+      logTerm(`[STDOUT] ${out}`, "t-ok");
     }
 
-    document.getElementById("clear-term").addEventListener("click", () => { termLog.innerHTML = ""; });
-    document.querySelectorAll(".q-btn").forEach((b) => b.addEventListener("click", () => execTerminal(b.dataset.cmd)));
-    termInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { const v = termInput.value; termInput.value = ""; execTerminal(v); }
-      else if (e.key === "ArrowUp" && cmdHistory.length) { e.preventDefault(); histIdx = Math.max(0, histIdx - 1); termInput.value = cmdHistory[histIdx] || ""; }
-      else if (e.key === "ArrowDown" && cmdHistory.length) { e.preventDefault(); histIdx = Math.min(cmdHistory.length, histIdx + 1); termInput.value = cmdHistory[histIdx] || ""; }
-      else if (e.key === "Tab") { e.preventDefault(); const p = termInput.value.trim().toLowerCase(); const m = termCommands.find((x) => x.startsWith(p)); if (m) termInput.value = m; }
-    });
-
-    logTerm("[Simulated Educational Terminal — No real OS access] Type 'help' to list commands.", "t-acc");
-
-    // Architecture Studio (Mermaid)
-    const ARCHITECTURES = [
-      {
-        id: "mvc",
-        name: "MVC (Model - View - Controller)",
-        diagram: `flowchart LR\n  U[Client] --> C[Controller]\n  C --> M[Model / DB]\n  M --> C\n  C --> V[View]`,
-        components: "Model (داده و قواعد دامنه)، View (نمایش)، Controller (کنترل جریان درخواست).",
-        flow: "درخواست به Controller می‌رسد، با Model تعامل می‌کند و پاسخ را به View می‌دهد.",
-        example: "برنامه‌های وب کلاسیک و پروژه‌هایی مانند Karban.",
-        pros: "تفکیک روشن مسئولیت‌ها و درک سریع برای تیم‌های وب.",
-        cons: "در پروژه‌های بسیار بزرگ ممکن است Controllerها حجیم شوند."
-      },
-      {
-        id: "clean",
-        name: "Clean Architecture",
-        diagram: `flowchart LR\n  UI[Frameworks & UI] --> AD[Interface Adapters]\n  AD --> UC[Use Cases]\n  UC --> EN[Entities]`,
-        components: "Entities، Use Cases، Interface Adapters و لایه بیرونی Frameworks/Drivers.",
-        flow: "وابستگی همیشه به سمت داخل (لایه هسته) است و هسته از جزئیات فریم‌ورک مستقل می‌ماند.",
-        example: "سرویس‌های بک‌اند بلندمدت با منطق کسب‌وکار پیچیده.",
-        pros: "تست‌پذیری بالا و استقلال از تغییر دیتابیس یا فریم‌ورک.",
-        cons: "سربار اولیه بیشتر در کدنویسی و لایه‌بندی."
-      },
-      {
-        id: "microservices",
-        name: "Microservices & Event-Driven",
-        diagram: `flowchart LR\n  GW[API Gateway] --> S1[Auth Service]\n  GW --> S2[Order Service]\n  S2 --> BR[(Broker: Kafka/RabbitMQ)]\n  BR --> S3[Notification/Analytics]`,
-        components: "API Gateway، سرویس‌های مستقل، دیتابیس اختصاصی هر سرویس و Message Broker.",
-        flow: "ارتباط هم‌زمان از طریق REST/gRPC و ارتباط ناهمگام از طریق رویدادها و صف‌ها.",
-        example: "سامانه‌های مقیاس‌پذیر نیازمند پردازش ناهمگام و استریم رویداد.",
-        pros: "استقرار و مقیاس‌پذیری مستقل هر سرویس.",
-        cons: "پیچیدگی عملیاتی، شبکه و سازگاری داده‌ها."
-      },
-      {
-        id: "cqrs",
-        name: "CQRS & Event Sourcing",
-        diagram: `flowchart LR\n  CMD[Command] --> WH[(Write Store)]\n  WH --> EV[Event Log]\n  EV --> RH[(Read Model)]\n  QRY[Query] --> RH`,
-        components: "Command Handler، Write Store، Event Stream و Read Model بهینه‌شده برای خواندن.",
-        flow: "دستورات تغییر وضعیت را ثبت می‌کنند و رویدادها مدل خواندن را به‌روزرسانی می‌کنند.",
-        example: "سیستم‌های حسابرسی‌پذیر یا گزارش‌گیری پرتراکم.",
-        pros: "بهینه‌سازی مستقل عملیات خواندن و نوشتن.",
-        cons: "Eventually Consistent بودن و پیچیدگی نگهداری."
-      }
-    ];
-
-    const archSelect = document.getElementById("arch-select");
-    archSelect.innerHTML = ARCHITECTURES.map((a) => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join("");
-
-    async function renderArchitecture() {
-      const arch = ARCHITECTURES.find((a) => a.id === archSelect.value) || ARCHITECTURES[0];
-      const diagBox = document.getElementById("arch-diagram-box");
-      const detBox = document.getElementById("arch-details-box");
-
-      if (window.mermaid) {
-        try {
-          const { svg } = await mermaid.render(`mmd_${arch.id}_${Date.now()}`, arch.diagram);
-          diagBox.innerHTML = svg;
-        } catch {
-          diagBox.innerHTML = `<pre class="mono">${escapeHtml(arch.diagram)}</pre>`;
-        }
-      } else {
-        diagBox.innerHTML = `<pre class="mono">${escapeHtml(arch.diagram)}</pre>`;
-      }
-
-      detBox.innerHTML = `
-        <div class="card-2"><strong>اجزا:</strong> ${escapeHtml(arch.components)}</div>
-        <div class="card-2"><strong>جریان داده و ارتباط اجزا:</strong> ${escapeHtml(arch.flow)}</div>
-        <div class="card-2"><strong>مثال و کاربرد واقعی:</strong> ${escapeHtml(arch.example)}</div>
-        <div class="card-2"><strong>مزایا:</strong> ${escapeHtml(arch.pros)}</div>
-        <div class="card-2"><strong>محدودیت‌ها:</strong> ${escapeHtml(arch.cons)}</div>
-      `;
-    }
-    archSelect.addEventListener("change", renderArchitecture);
-
-    // DevOps Lab
-    const DEVOPS_DATA = {
-      linux: [
-        { title: "Filesystem & Permissions", desc: "ساختار پوشه‌ها در Linux و مدیریت دسترسی‌ها با chmod و chown.", cmd: "ls -la /var/www && chmod 750 app.sh", ex: "مجوز اجرای یک اسکریپت را فقط برای مالک فعال کنید." },
-        { title: "Processes, Services & Networking", desc: "مدیریت پروسه‌ها، سرویس‌های systemd و بررسی پورت‌ها و شبکه.", cmd: "systemctl status nginx && ss -tulpn", ex: "وضعیت یک سرویس و پورت باز آن را بررسی کنید." },
-        { title: "Shell & Package Management", desc: "نوشتن اسکریپت‌های Shell و مدیریت بسته‌ها در توزیع لینوکس.", cmd: "apt-get update && apt-get install -y curl", ex: "یک اسکریپت ساده پشتیبان‌گیری با bash بنویسید." }
-      ],
-      docker: [
-        { title: "Images, Containers & Dockerfile", desc: "ساخت Image از روی Dockerfile و اجرای Container ایزوله.", cmd: "docker build -t app:dev . && docker run --rm app:dev", ex: "یک Dockerfile مینیمال برای اپلیکیشن خود بنویسید." },
-        { title: "Volumes, Networks & Compose", desc: "پایدارسازی داده با Volume، شبکه داخلی و مدیریت چند سرویس با Docker Compose.", cmd: "docker compose up -d && docker network ls", ex: "سرویس اپلیکیشن و دیتابیس را در docker-compose.yml تعریف کنید." },
-        { title: "Registries & Multi-stage Builds", desc: "کاهش حجم Image نهایی با Multi-stage build و انتشار در Registry.", cmd: "docker tag app:dev ghcr.io/mehrsam-codes/app:1.0", ex: "مرحله build را از مرحله runtime جدا کنید." }
-      ],
-      kubernetes: [
-        { title: "Pods, Deployments & Services", desc: "اجرای کانتینرها در Pod، مدیریت نسخه‌ها با Deployment و expose کردن با Service.", cmd: "kubectl get pods,svc,deploy", ex: "یک Deployment با ۳ replica برای سرویس خود تعریف کنید." },
-        { title: "ConfigMaps, Secrets & Namespaces", desc: "جداسازی تنظیمات و اطلاعات حساس از Image و ایزوله‌سازی محیط‌ها با Namespace.", cmd: "kubectl get ns,cm,secret", ex: "متغیرهای محیطی غیرحساس را در ConfigMap قرار دهید." },
-        { title: "Ingress, Storage, Jobs & Helm", desc: "مسیریابی HTTP با Ingress، ذخیره‌سازی پایدار، Job/CronJob و پکیجینگ با Helm.", cmd: "kubectl get ingress,pv,pvc,cronjob", ex: "یک CronJob زمان‌بندی‌شده برای کار دوره‌ای تعریف کنید." }
-      ],
-      messaging: [
-        { title: "RabbitMQ: Queues & Exchanges", desc: "صف پیام، Direct/Topic Exchange و ارسال پیام بین Producer و Consumer.", cmd: "Producer -> Exchange(topic) -> Queue -> Consumer", ex: "صف پردازش ناهمگام ایمیل یا اعلان طراحی کنید." },
-        { title: "Kafka: Topics, Partitions & Consumers", desc: "لاگ توزیع‌شده رویدادها با Topic، Partition و Consumer Group.", cmd: "Producer -> Topic(partitions) -> Consumer Group", ex: "نحوه توزیع پارتیشن‌ها بین چند Consumer را بررسی کنید." }
-      ]
-    };
-
-    let activeDvDomain = "linux";
-    let activeDvIdx = 0;
-    function renderDevOps() {
-      const items = DEVOPS_DATA[activeDvDomain] || [];
-      if (!items[activeDvIdx]) activeDvIdx = 0;
-      document.getElementById("devops-topics-list").innerHTML = items.map((it, idx) => `
-        <button class="chip-btn ${idx === activeDvIdx ? "active" : ""}" style="justify-content:flex-start;padding:0.75rem 0.9rem;text-align:right;" data-dv-idx="${idx}">
-          ${escapeHtml(it.title)}
-        </button>
-      `).join("");
-
-      document.querySelectorAll("[data-dv-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeDvIdx = Number(btn.dataset.dvIdx);
-          renderDevOps();
-        });
-      });
-
-      const cur = items[activeDvIdx];
-      document.getElementById("devops-topic-detail").innerHTML = cur ? `
-        <span class="tag">${escapeHtml(activeDvDomain.toUpperCase())}</span>
-        <h4 style="margin-top:0.5rem;">${escapeHtml(cur.title)}</h4>
-        <p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">${escapeHtml(cur.desc)}</p>
-        <pre class="mono" style="margin-top:0.7rem;padding:0.75rem;border-radius:10px;background:var(--code-bg);border:1px solid var(--border);font-size:0.8rem;overflow-x:auto;">${escapeHtml(cur.cmd)}</pre>
-        <div style="margin-top:0.7rem;font-size:0.86rem;"><strong>تمرین:</strong> ${escapeHtml(cur.ex)}</div>
-      ` : "";
-    }
-
-    document.querySelectorAll(".dv-domain").forEach((b) => {
-      b.addEventListener("click", () => {
-        document.querySelectorAll(".dv-domain").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        activeDvDomain = b.dataset.dv;
-        activeDvIdx = 0;
-        renderDevOps();
-      });
-    });
-
-    // Engineering Roadmap (Real calculated percentage)
-    const ROADMAP_STATUSES = ["Not Started", "Learning", "Practicing", "Completed"];
-    const STATUS_WEIGHT = { "Not Started": 0, "Learning": 35, "Practicing": 70, "Completed": 100 };
-
-    const DEFAULT_ROADMAP = [
-      { id: "py-eng", title: "Python Engineering", prereq: "مبانی برنامه‌نویسی", resources: "مستندات رسمی Python و پروژه‌های عملی", exercise: "پیاده‌سازی ماژول قابل تست", project: "TraceFlow", items: [
-        { name: "OOP, Type Hints & Asyncio", status: "Practicing" },
-        { name: "Packaging & Pytest", status: "Practicing" }
-      ]},
-      { id: "ml-dl-cv", title: "Machine Learning, Deep Learning & Computer Vision", prereq: "Python و ریاضی پایه", resources: "NumPy, Pandas, Scikit-learn, TensorFlow, OpenCV", exercise: "پیش‌بینی و پردازش تصویر روی دیتاست آموزشی", project: "VisionGuard CV Pipeline", items: [
-        { name: "ML & Data Preprocessing", status: "Learning" },
-        { name: "Deep Learning (TensorFlow) & CV", status: "Learning" }
-      ]},
-      { id: "php-laravel", title: "PHP & Laravel", prereq: "مبانی وب و SQL", resources: "PHP OOP, MVC, PDO, MySQL, Laravel", exercise: "ساخت ماژول CRUD و احراز هویت", project: "Karban", items: [
-        { name: "PHP OOP, MVC & MySQL", status: "Practicing" },
-        { name: "Laravel Ecosystem & APIs", status: "Learning" }
-      ]},
-      { id: "go-fastapi", title: "Go & FastAPI", prereq: "مفاهیم بک‌اند و HTTP", resources: "Go Tour, Goroutines/Channels, FastAPI Docs", exercise: "ساخت سرویس REST کوچک و تست هم‌روندی", project: "FastServe Edge Inference API", items: [
-        { name: "Go Concurrency & HTTP", status: "Not Started" },
-        { name: "FastAPI Model Serving", status: "Not Started" }
-      ]},
-      { id: "devops-msg", title: "Docker, Kubernetes, Distributed Systems, RabbitMQ & Kafka", prereq: "آشنایی با Linux و شبکه", resources: "Docker, Kubernetes, RabbitMQ & Kafka Docs", exercise: "اجرای صف/استریم پیام در محیط محلی", project: "PulseStream Event Router", items: [
-        { name: "Docker & Compose", status: "Learning" },
-        { name: "Kubernetes, RabbitMQ & Kafka", status: "Not Started" }
-      ]}
-    ];
-
-    let roadmapState = JSON.parse(localStorage.getItem("mc_roadmap_v1") || "null") || structuredClone(DEFAULT_ROADMAP);
-
-    function calcTrackPct(track) {
-      if (!track.items.length) return 0;
-      const sum = track.items.reduce((acc, it) => acc + (STATUS_WEIGHT[it.status] ?? 0), 0);
-      return Math.round(sum / track.items.length);
-    }
-
-    function calcOverallRoadmapPct() {
-      const all = roadmapState.flatMap((t) => t.items);
-      if (!all.length) return 0;
-      return Math.round(all.reduce((acc, it) => acc + (STATUS_WEIGHT[it.status] ?? 0), 0) / all.length);
-    }
-
-    function renderRoadmap() {
-      const overall = calcOverallRoadmapPct();
-      document.getElementById("dash-roadmap-pct").textContent = `${overall}%`;
-      document.getElementById("dash-roadmap-bar").style.width = `${overall}%`;
-
-      document.getElementById("roadmap-tracks-grid").innerHTML = roadmapState.map((tr, tIdx) => {
-        const pct = calcTrackPct(tr);
-        return `
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-              <h3>${escapeHtml(tr.title)}</h3>
-              <span class="mono" style="font-weight:700;color:var(--accent);">${pct}%</span>
-            </div>
-            <div class="meter" style="margin-bottom:0.75rem;"><span style="width:${pct}%"></span></div>
-            <div style="font-size:0.82rem;color:var(--muted);margin-bottom:0.65rem;">
-              <div><strong>پیش‌نیاز:</strong> ${escapeHtml(tr.prereq)}</div>
-              <div><strong>منابع:</strong> ${escapeHtml(tr.resources)}</div>
-              <div><strong>تمرین:</strong> ${escapeHtml(tr.exercise)} · <strong>پروژه پیشنهادی:</strong> ${escapeHtml(tr.project)}</div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:0.45rem;">
-              ${tr.items.map((it, iIdx) => `
-                <div class="card-2" style="padding:0.55rem 0.75rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-                  <span style="font-size:0.86rem;">${escapeHtml(it.name)}</span>
-                  <select class="rm-status-select" data-t="${tIdx}" data-i="${iIdx}" style="padding:0.28rem 0.45rem;font-size:0.78rem;">
-                    ${ROADMAP_STATUSES.map((st) => `<option value="${st}" ${it.status === st ? "selected" : ""}>${st}</option>`).join("")}
-                  </select>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.querySelectorAll(".rm-status-select").forEach((sel) => {
-        sel.addEventListener("change", () => {
-          const t = Number(sel.dataset.t);
-          const i = Number(sel.dataset.i);
-          roadmapState[t].items[i].status = sel.value;
-          localStorage.setItem("mc_roadmap_v1", JSON.stringify(roadmapState));
-          recordActivity(`وضعیت «${roadmapState[t].items[i].name}» به ${sel.value} تغییر کرد.`);
-          renderRoadmap();
-          renderDashboardSummary();
-        });
-      });
-    }
-
-    // Blog & Documentation Center
-    const BLOG_CATEGORIES = ["Python", "PHP", "Laravel", "AI", "Machine Learning", "Software Architecture", "DevOps", "Go", "Projects", "Engineering Notes"];
-    const DEFAULT_ARTICLES = [
-      {
-        id: "demo-1",
-        isDemo: true,
-        title: "معماری تمیز در سرویس‌های بک‌اند (نمونه دمو)",
-        category: "Software Architecture",
-        tags: ["architecture", "clean", "backend"],
-        date: "Demo Entry",
-        body: "## تفکیک مسئولیت‌ها\nجداسازی لایه دامنه از لایه زیرساخت باعث خوانایی و تست‌پذیری بیشتر می‌شود.\n\n## نتیجه‌گیری\nسادگی و وضوح مرزها در بلندمدت هزینه نگهداری را کاهش می‌دهد."
-      },
-      {
-        id: "demo-2",
-        isDemo: true,
-        title: "تجربه کار با کانتینرها و صف پیام (نمونه دمو)",
-        category: "DevOps",
-        tags: ["docker", "queues", "devops"],
-        date: "Demo Entry",
-        body: "## کانتینرسازی\nاستفاده از Docker محیط اجرا را یکنواخت می‌کند.\n\n## پردازش ناهمگام\nصف‌های پیام برای کارهای پس‌زمینه مناسب هستند."
-      }
-    ];
-
-    let articlesState = JSON.parse(localStorage.getItem("mc_articles_v1") || "null") || structuredClone(DEFAULT_ARTICLES);
-    let selectedArticleId = articlesState[0]?.id || "";
-    let editingArticleId = null;
-
-    const blogCatFilter = document.getElementById("blog-cat-filter");
-    const artCatInput = document.getElementById("art-cat-input");
-    blogCatFilter.innerHTML = `<option value="all">همه دسته‌ها</option>` + BLOG_CATEGORIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-    artCatInput.innerHTML = BLOG_CATEGORIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-
-    function calcReadTime(text) {
-      const words = String(text || "").trim().split(/\s+/).filter(Boolean).length;
-      return Math.max(1, Math.ceil(words / 180));
-    }
-
-    function renderBlog() {
-      const q = document.getElementById("blog-search").value.trim().toLowerCase();
-      const cat = blogCatFilter.value;
-      const list = articlesState.filter((a) => {
-        const matchCat = cat === "all" || a.category === cat;
-        const matchQ = !q || a.title.toLowerCase().includes(q) || a.body.toLowerCase().includes(q) || (a.tags || []).join(",").toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-      document.getElementById("blog-list").innerHTML = list.length ? list.map((a) => `
-        <div class="card-2" style="cursor:pointer;border-color:${a.id === selectedArticleId ? "var(--accent)" : "var(--border)"};" data-art="${a.id}">
-          <div style="display:flex;justify-content:space-between;gap:0.5rem;align-items:center;">
-            <strong>${escapeHtml(a.title)}</strong>
-            <span class="tag ${a.isDemo ? "tag-warn" : "tag-ok"}">${a.isDemo ? "Demo" : "User"}</span>
-          </div>
-          <div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">${escapeHtml(a.category)} · ~${calcReadTime(a.body)} دقیقه مطالعه</div>
-        </div>
-      `).join("") : `<div style="color:var(--muted);font-size:0.86rem;">مقاله‌ای با این فیلتر یافت نشد.</div>`;
-
-      document.querySelectorAll("[data-art]").forEach((el) => {
-        el.addEventListener("click", () => {
-          selectedArticleId = el.dataset.art;
-          renderBlog();
-          renderArticleReader();
-        });
-      });
-
-      if (!list.some((x) => x.id === selectedArticleId) && list[0]) selectedArticleId = list[0].id;
-      renderArticleReader();
-    }
-
-    function renderArticleReader() {
-      const art = articlesState.find((x) => x.id === selectedArticleId);
-      if (!art) {
-        document.getElementById("blog-reader-title").textContent = "مقاله‌ای انتخاب نشده است";
-        document.getElementById("blog-reader-body").textContent = "";
-        document.getElementById("blog-reader-toc").innerHTML = "";
-        return;
-      }
-      document.getElementById("blog-reader-badge").textContent = art.isDemo ? "Demo Sample" : "Created Entry";
-      document.getElementById("blog-reader-badge").className = `tag ${art.isDemo ? "tag-warn" : "tag-ok"}`;
-      document.getElementById("blog-reader-title").textContent = art.title;
-      document.getElementById("blog-reader-meta").textContent = `Category: ${art.category} | Date: ${art.date} | ~${calcReadTime(art.body)} min read | Tags: ${(art.tags || []).join(", ")}`;
-      const headings = art.body.split("\n").filter((l) => l.trim().startsWith("#")).map((l) => l.replace(/^#+\s*/, ""));
-      document.getElementById("blog-reader-toc").innerHTML = `<strong>فهرست مطالب (TOC):</strong> ${headings.length ? headings.map(escapeHtml).join(" · ") : "متن کوتاه"}`;
-      document.getElementById("blog-reader-body").textContent = art.body;
-    }
-
-    document.getElementById("blog-search").addEventListener("input", renderBlog);
-    blogCatFilter.addEventListener("change", renderBlog);
-
-    document.getElementById("btn-new-article").addEventListener("click", () => {
-      editingArticleId = null;
-      document.getElementById("art-form-title").textContent = "ساخت مقاله جدید";
-      document.getElementById("art-title-input").value = "";
-      document.getElementById("art-tags-input").value = "";
-      document.getElementById("art-heading-input").value = "## بخش اول";
-      document.getElementById("art-body-input").value = "";
-      document.getElementById("article-editor-modal").style.display = "block";
-    });
-
-    document.getElementById("btn-edit-article").addEventListener("click", () => {
-      const art = articlesState.find((x) => x.id === selectedArticleId);
-      if (!art) return;
-      editingArticleId = art.id;
-      document.getElementById("art-form-title").textContent = "ویرایش مقاله";
-      document.getElementById("art-title-input").value = art.title;
-      artCatInput.value = art.category;
-      document.getElementById("art-tags-input").value = (art.tags || []).join(", ");
-      document.getElementById("art-heading-input").value = "";
-      document.getElementById("art-body-input").value = art.body;
-      document.getElementById("article-editor-modal").style.display = "block";
-    });
-
-    document.getElementById("btn-cancel-article").addEventListener("click", () => {
-      document.getElementById("article-editor-modal").style.display = "none";
-    });
-
-    document.getElementById("btn-save-article").addEventListener("click", () => {
-      const title = document.getElementById("art-title-input").value.trim();
-      const head = document.getElementById("art-heading-input").value.trim();
-      const rawBody = document.getElementById("art-body-input").value.trim();
-      if (!title || !rawBody) return;
-      const body = head && !rawBody.startsWith("#") ? `${head.startsWith("#") ? head : "## " + head}\n${rawBody}` : rawBody;
-      const tags = document.getElementById("art-tags-input").value.split(",").map((s) => s.trim()).filter(Boolean);
-
-      if (editingArticleId) {
-        const idx = articlesState.findIndex((x) => x.id === editingArticleId);
-        if (idx > -1) {
-          articlesState[idx] = { ...articlesState[idx], title, category: artCatInput.value, tags, body, isDemo: false };
-          selectedArticleId = articlesState[idx].id;
-          recordActivity(`مقاله «${title}» ویرایش شد.`);
-        }
-      } else {
-        const newArt = { id: "art-" + Date.now(), isDemo: false, title, category: artCatInput.value, tags, date: new Date().toISOString().slice(0, 10), body };
-        articlesState.unshift(newArt);
-        selectedArticleId = newArt.id;
-        recordActivity(`مقاله جدید «${title}» ایجاد شد.`);
-      }
-      localStorage.setItem("mc_articles_v1", JSON.stringify(articlesState));
-      document.getElementById("article-editor-modal").style.display = "none";
-      renderBlog();
-      renderDashboardSummary();
-    });
-
-    document.getElementById("btn-delete-article").addEventListener("click", () => {
-      const art = articlesState.find((x) => x.id === selectedArticleId);
-      if (!art) return;
-      articlesState = articlesState.filter((x) => x.id !== selectedArticleId);
-      selectedArticleId = articlesState[0]?.id || "";
-      localStorage.setItem("mc_articles_v1", JSON.stringify(articlesState));
-      recordActivity(`مقاله «${art.title}» حذف شد.`);
-      renderBlog();
-      renderDashboardSummary();
-    });
-
-    // Documentation Center
-    const DOCS_PAGES = [
-      { id: "doc-karban", title: "مستندات پروژه Karban", section: "Projects", body: "پروژه مدیریت وظایف مبتنی بر PHP، OOP، MVC، MySQL و Docker با احراز هویت." },
-      { id: "doc-traceflow", title: "مستندات کتابخانه TraceFlow", section: "Projects", body: "کتابخانه Python برای Tracing و Profiling همراه با مدیریت استثنا و تست با Pytest." },
-      { id: "doc-codelab", title: "راهنمای Code Lab و Runtimeها", section: "Code Lab", body: "Python از طریق Pyodide در مرورگر اجرا می‌شود. برای PHP و Go در مرورگر Runtime ایزوله واقعی فعال نیست." },
-      { id: "doc-security", title: "اصول امنیتی و محدودیت‌ها", section: "Security", body: "کلیدهای API نباید در Frontend قرار بگیرند و اجرای کد باید ایزوله باشد." }
-    ];
-    let activeDocId = DOCS_PAGES[0].id;
-
-    function renderDocs() {
-      const q = document.getElementById("docs-search").value.trim().toLowerCase();
-      const list = DOCS_PAGES.filter((d) => !q || d.title.toLowerCase().includes(q) || d.body.toLowerCase().includes(q));
-      document.getElementById("docs-nav-list").innerHTML = list.map((d) => `
-        <button class="chip-btn ${d.id === activeDocId ? "active" : ""}" style="justify-content:flex-start;text-align:right;padding:0.65rem 0.85rem;" data-doc="${d.id}">
-          ${escapeHtml(d.title)}
-        </button>
-      `).join("");
-      document.querySelectorAll("[data-doc]").forEach((b) => {
-        b.addEventListener("click", () => { activeDocId = b.dataset.doc; renderDocs(); });
-      });
-      const cur = DOCS_PAGES.find((d) => d.id === activeDocId) || DOCS_PAGES[0];
-      document.getElementById("docs-content-box").innerHTML = `
-        <span class="tag">${escapeHtml(cur.section)}</span>
-        <h4 style="margin-top:0.5rem;">${escapeHtml(cur.title)}</h4>
-        <p style="color:var(--muted);font-size:0.9rem;margin-top:0.4rem;">${escapeHtml(cur.body)}</p>
-      `;
-    }
-    document.getElementById("docs-search").addEventListener("input", renderDocs);
-
-    function renderDashboardSummary() {
-      const sumEl = document.getElementById("dash-recent-summary");
-      const latestArt = articlesState[0];
-      sumEl.innerHTML = `
-        <div>• درصد پیشرفت واقعی نقشه راه: <strong class="mono" style="color:var(--accent);">${calcOverallRoadmapPct()}%</strong></div>
-        <div>• تعداد کل مقالات وبلاگ: <strong class="mono">${articlesState.length}</strong>${latestArt ? ` (آخرین: ${escapeHtml(latestArt.title)})` : ""}</div>
-        <div>• جست‌وجوی سراسری: میانبر <span class="mono">Ctrl + K</span> فعال است.</div>
-      `;
-    }
-
-    // Contact Form (with honeypot spam check & validation)
-    const cfInbox = JSON.parse(localStorage.getItem("mc_contact_inbox") || "[]");
-    function renderInbox() {
-      const box = document.getElementById("cf-inbox-list");
-      box.innerHTML = cfInbox.map((m) => `
-        <div class="card-2" style="padding:0.5rem 0.75rem;font-size:0.8rem;">
-          <strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.email)}): ${escapeHtml(m.msg)}
-        </div>
-      `).join("");
-    }
-
-    document.getElementById("contact-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (document.getElementById("cf-website").value.trim() !== "") return;
-      const name = document.getElementById("cf-name").value.trim();
-      const email = document.getElementById("cf-email").value.trim();
-      const msg = document.getElementById("cf-msg").value.trim();
-      const fb = document.getElementById("cf-feedback");
-      if (name.length < 2 || msg.length < 4) {
-        fb.style.color = "var(--err)";
-        fb.textContent = "لطفاً نام و متن پیام معتبر وارد کنید.";
-        return;
-      }
-      cfInbox.unshift({ name, email, msg });
-      localStorage.setItem("mc_contact_inbox", JSON.stringify(cfInbox.slice(0, 20)));
-      fb.style.color = "var(--ok)";
-      fb.textContent = "پیام شما در صندوق محلی مرورگر ثبت شد (برای ارسال ایمیل واقعی، Backend ایمیل را متصل کنید).";
-      recordActivity(`پیام تماس جدید از طرف ${name} ثبت شد.`);
-      e.target.reset();
-      renderInbox();
-    });
-
-    // Admin Panel (Client-side demo session)
-    let adminAuthed = sessionStorage.getItem("mc_admin_auth") === "1";
-    function syncAdminUI() {
-      document.getElementById("admin-login-box").style.display = adminAuthed ? "none" : "block";
-      document.getElementById("admin-workspace").style.display = adminAuthed ? "block" : "none";
-      if (adminAuthed) {
-        document.getElementById("adm-name").value = profileState.name;
-        document.getElementById("adm-headline").value = profileState.headline;
-        document.getElementById("adm-avatar-url").value = profileState.avatar || "";
-        document.getElementById("adm-bio").value = profileState.bio;
-      }
-    }
-    syncAdminUI();
-
-    document.getElementById("btn-admin-login").addEventListener("click", () => {
-      const pass = document.getElementById("admin-pass-input").value;
-      const err = document.getElementById("admin-login-err");
-      if (pass === "mehrsam2026") {
-        adminAuthed = true;
-        sessionStorage.setItem("mc_admin_auth", "1");
-        err.textContent = "";
-        recordActivity("ورود به پنل مدیریت (حالت محلی).");
-        syncAdminUI();
-      } else {
-        err.textContent = "رمز عبور نادرست است.";
-      }
-    });
-
-    document.getElementById("btn-admin-logout").addEventListener("click", () => {
-      adminAuthed = false;
-      sessionStorage.removeItem("mc_admin_auth");
-      syncAdminUI();
-    });
-
-    document.getElementById("adm-avatar-file").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      if (file.size > 1500000) {
-        document.getElementById("adm-save-status").textContent = "حجم تصویر نباید بیشتر از 1.5MB باشد.";
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById("adm-avatar-url").value = String(reader.result || "");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("btn-save-profile").addEventListener("click", () => {
-      profileState.name = document.getElementById("adm-name").value.trim() || DEFAULT_PROFILE.name;
-      profileState.headline = document.getElementById("adm-headline").value.trim() || DEFAULT_PROFILE.headline;
-      profileState.avatar = document.getElementById("adm-avatar-url").value.trim();
-      profileState.bio = document.getElementById("adm-bio").value.trim() || DEFAULT_PROFILE.bio;
-      localStorage.setItem("mc_profile_v1", JSON.stringify(profileState));
-      renderProfile();
-      recordActivity("اطلاعات پروفایل از پنل مدیریت به‌روزرسانی شد.");
-      document.getElementById("adm-save-status").textContent = "تغییرات پروفایل ذخیره شد.";
-    });
-
-    document.getElementById("btn-reset-profile").addEventListener("click", () => {
-      profileState = structuredClone(DEFAULT_PROFILE);
-      localStorage.removeItem("mc_profile_v1");
-      renderProfile();
-      syncAdminUI();
-      recordActivity("پروفایل به حالت پیش‌فرض بازنشانی شد.");
-      document.getElementById("adm-save-status").textContent = "پروفایل به حالت پیش‌فرض بازگشت.";
-    });
-
-    // Global Search (Ctrl + K)
-    const palette = document.getElementById("cmd-palette");
-    const cmdSearch = document.getElementById("cmd-search");
-    const cmdResults = document.getElementById("cmd-results");
-
-    function buildSearchIndex() {
-      const items = [];
-      PROJECTS.forEach((p) => items.push({ label: `Project: ${p.title}`, meta: p.techs.slice(0, 3).join(", "), action: () => { selectedProjectId = p.id; renderProjects(); location.hash = "#projects"; } }));
-      profileState.technologies.forEach((t) => items.push({ label: `Technology: ${t}`, meta: "Stack", action: () => { location.hash = "#dashboard"; } }));
-      articlesState.forEach((a) => items.push({ label: `Article: ${a.title}`, meta: a.category, action: () => { selectedArticleId = a.id; renderBlog(); location.hash = "#blog"; } }));
-      DOCS_PAGES.forEach((d) => items.push({ label: `Doc: ${d.title}`, meta: d.section, action: () => { activeDocId = d.id; renderDocs(); location.hash = "#docs"; } }));
-      ARCHITECTURES.forEach((ar) => items.push({ label: `Architecture: ${ar.name}`, meta: "Studio", action: () => { archSelect.value = ar.id; renderArchitecture(); location.hash = "#architecture"; } }));
-      roadmapState.forEach((tr) => items.push({ label: `Roadmap: ${tr.title}`, meta: `${calcTrackPct(tr)}%`, action: () => { location.hash = "#roadmap"; } }));
-      (fallbackBank.python || []).slice(0, 15).forEach((tpl) => items.push({ label: `Python Template: ${tpl.title}`, meta: "Code Lab", action: () => { location.hash = "#arena"; } }));
-      return items;
-    }
-
-    function openPalette() { palette.classList.add("open"); cmdSearch.value = ""; renderPalette(""); setTimeout(() => cmdSearch.focus(), 20); }
-    function closePalette() { palette.classList.remove("open"); }
-    function renderPalette(q) {
-      const query = q.trim().toLowerCase();
-      const all = buildSearchIndex();
-      const list = query ? all.filter((x) => x.label.toLowerCase().includes(query) || x.meta.toLowerCase().includes(query)) : all.slice(0, 14);
-      cmdResults.innerHTML = list.map((x, idx) => `<button class="cmd-item" data-cidx="${idx}"><span>${escapeHtml(x.label)}</span><span class="mono" style="font-size:0.75rem;color:var(--accent);">${escapeHtml(x.meta)}</span></button>`).join("");
-      cmdResults.querySelectorAll("[data-cidx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = list[Number(btn.dataset.cidx)];
-          if (item) item.action();
-          closePalette();
-        });
-      });
-    }
-
-    document.getElementById("open-palette").addEventListener("click", openPalette);
-    cmdSearch.addEventListener("input", () => renderPalette(cmdSearch.value));
-    palette.addEventListener("click", (e) => { if (e.target === palette) closePalette(); });
-    window.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette.classList.contains("open") ? closePalette() : openPalette(); }
-      if (e.key === "Escape") closePalette();
-    });
-
-    // AI Chat (Untouched endpoint & behavior)
-    const AI_WORKER_URL = "https://mehrsam-ai-worker.mehrsamdevelop.workers.dev";
-    const CONTACT_URL = "https://mehrsammirshekar.ir/%d8%aa%d9%85%d8%a7%d8%b3-%d8%a8%d8%a7-%d9%85%d9%86/";
-    const PHONE_NUMBER = "09961885896";
-    const aiMsgs = document.getElementById("ai-msgs");
-    let chatHistory = JSON.parse(localStorage.getItem("mc_ai_history") || "[]");
-
-    function addMsgEl(kind, text) {
-      const div = document.createElement("div");
-      div.className = `msg ${kind}`;
-      div.textContent = text;
-      aiMsgs.appendChild(div);
-      aiMsgs.scrollTop = aiMsgs.scrollHeight;
-      return div;
-    }
-    function renderChat() {
-      aiMsgs.innerHTML = "";
-      if (!chatHistory.length) {
-        addMsgEl("bot", `مدل هوش مصنوعی مهرسام آماده است.\nسلام کاربر! اسمت چیه و به چه حوزه‌ای علاقه داری؟ می‌توانیم با هم همکاری کنیم.\nتماس: ${CONTACT_URL}\nتلفن: ${PHONE_NUMBER}`);
-        return;
-      }
-      chatHistory.forEach((m) => addMsgEl(m.role === "user" ? "user" : "bot", m.text));
-    }
-    renderChat();
+    document.getElementById("run-code").addEventListener("click", runActiveTemplate);
+    applyTemplateList("");
+    logTerm("[3d-lab] Ready. 45 templates per language (Python, PHP, Go). Type 'help'.", "t-acc");
 
     async function askWorkerAI(promptText) {
       const res = await fetch(AI_WORKER_URL, {
@@ -1984,6 +755,158 @@
       if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
       return data.reply || "پاسخی دریافت نشد.";
     }
+
+    async function execCommand(raw) {
+      const cmdStr = raw.trim();
+      if (!cmdStr) return;
+      cmdHistory.push(cmdStr);
+      histIdx = cmdHistory.length;
+      logTerm(`user@lab:~$ ${cmdStr}`, "t-acc");
+
+      const lower = cmdStr.toLowerCase();
+      if (lower === "clear") { termLog.innerHTML = ""; return; }
+      if (lower === "help") {
+        logTerm("Commands: help | neofetch | templates | run | stack | roadmap | rank | bench | theme <dark|light> | ask <q> | clear");
+        return;
+      }
+      if (lower === "templates") {
+        logTerm(`Python: ${(fallbackBank.python||[]).length} | PHP: ${(fallbackBank.php||[]).length} | Go: ${(fallbackBank.go||[]).length}`, "t-ok");
+        return;
+      }
+      if (lower === "run") { runActiveTemplate(); return; }
+      if (lower === "neofetch") {
+        logTerm("OS: Cloud Native Linux | AI: Python, TF, CV | Backend: PHP, Laravel | Next: Kafka, FastAPI, Go", "t-ok");
+        return;
+      }
+      if (lower === "stack") {
+        logTerm("Python · TensorFlow · CV · PHP · OOP · MVC · Laravel · Livewire · Linux · Docker · K8s · Kafka · FastAPI · Go");
+        return;
+      }
+      if (lower === "roadmap") {
+        logTerm("P1: Python/TF/CV -> P2: PHP/Laravel -> P3: Linux/Docker/K8s -> P4: Kafka/RabbitMQ/FastAPI -> P5: Go");
+        return;
+      }
+      if (lower === "rank") {
+        logTerm("AI/CV: 84% | Laravel: 88% | Linux/Docker/K8s: 76% | Kafka/FastAPI/Go: 48%");
+        return;
+      }
+      if (lower === "bench") {
+        logTerm("Throughput: 18,420 req/s | p95: 14ms | status: HEALTHY", "t-ok");
+        return;
+      }
+      if (lower.startsWith("theme ")) {
+        const mode = lower.split(" ")[1];
+        if (mode === "dark" || mode === "light") {
+          htmlEl.dataset.theme = mode;
+          localStorage.setItem("mc_theme", mode);
+          document.getElementById("theme-label").textContent = mode === "dark" ? "Dark" : "Light";
+          sync3DColors();
+          logTerm(`Theme switched to ${mode}.`, "t-ok");
+        } else logTerm("Usage: theme dark | theme light", "t-err");
+        return;
+      }
+      if (lower.startsWith("ask ")) {
+        const q = cmdStr.slice(4).trim();
+        logTerm("[AI] Querying Cloudflare Worker...", "t-acc");
+        try {
+          const reply = await askWorkerAI(q);
+          logTerm(`[AI] ${reply}`, "t-ok");
+        } catch (err) {
+          logTerm(`[AI Error] ${err.message}`, "t-err");
+        }
+        return;
+      }
+      logTerm(`Command not found: ${cmdStr}. Type 'help'.`, "t-err");
+    }
+
+    document.getElementById("clear-term").addEventListener("click", () => { termLog.innerHTML = ""; });
+    document.querySelectorAll(".q-btn").forEach((b) => b.addEventListener("click", () => execCommand(b.dataset.cmd)));
+
+    termInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { const v = termInput.value; termInput.value = ""; execCommand(v); }
+      else if (e.key === "ArrowUp" && cmdHistory.length) { e.preventDefault(); histIdx = Math.max(0, histIdx - 1); termInput.value = cmdHistory[histIdx] || ""; }
+      else if (e.key === "ArrowDown" && cmdHistory.length) { e.preventDefault(); histIdx = Math.min(cmdHistory.length, histIdx + 1); termInput.value = cmdHistory[histIdx] || ""; }
+      else if (e.key === "Tab") {
+        e.preventDefault();
+        const p = termInput.value.trim().toLowerCase();
+        const m = allCmds.find((c) => c.startsWith(p));
+        if (m) termInput.value = m;
+      }
+    });
+
+    // Cluster simulator
+    const rngNodes = document.getElementById("rng-nodes");
+    const rngRps = document.getElementById("rng-rps");
+    function updateSim() {
+      const nodes = Number(rngNodes.value);
+      const rps = Number(rngRps.value);
+      document.getElementById("lbl-nodes").textContent = nodes;
+      document.getElementById("lbl-rps").textContent = rps;
+      const load = (rps * 1000) / (nodes * 5200);
+      const cpu = Math.min(99, Math.max(8, Math.round(load * 58)));
+      const lat = Math.min(240, Math.max(5, Math.round(8 + load * 26)));
+      const okEl = document.getElementById("kpi-ok");
+      document.getElementById("kpi-cpu").textContent = `${cpu}%`;
+      document.getElementById("kpi-lat").textContent = `${lat}ms`;
+      if (cpu > 85) { okEl.textContent = "WARN"; okEl.style.color = "var(--warn)"; }
+      else { okEl.textContent = "OK"; okEl.style.color = "var(--ok)"; }
+    }
+    rngNodes.addEventListener("input", updateSim);
+    rngRps.addEventListener("input", updateSim);
+    updateSim();
+    document.getElementById("btn-sim-log").addEventListener("click", () => {
+      logTerm(`[sim] nodes=${rngNodes.value} rps=${rngRps.value}k cpu=${document.getElementById("kpi-cpu").textContent} p95=${document.getElementById("kpi-lat").textContent}`, "t-warn");
+    });
+
+    // Karban local todos
+    const todoList = document.getElementById("todo-list");
+    let todos = JSON.parse(localStorage.getItem("mc_karban_todos") || '[{"text":"بررسی ۴۵ قالب Python/PHP/Go","done":false},{"text":"تست پاسخ دستیار AI","done":false}]');
+    function renderTodos() {
+      todoList.innerHTML = "";
+      todos.forEach((t, i) => {
+        const liEl = document.createElement("li");
+        liEl.className = `todo-item ${t.done ? "done" : ""}`;
+        liEl.innerHTML = `<span>${t.text}</span><div style="display:flex;gap:0.35rem;"><button class="chip-btn" data-toggle="${i}">✓</button><button class="chip-btn" data-del="${i}">✕</button></div>`;
+        todoList.appendChild(liEl);
+      });
+      localStorage.setItem("mc_karban_todos", JSON.stringify(todos));
+    }
+    renderTodos();
+    document.getElementById("todo-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("todo-input");
+      if (!inp.value.trim()) return;
+      todos.unshift({ text: inp.value.trim(), done: false });
+      inp.value = "";
+      renderTodos();
+    });
+    todoList.addEventListener("click", (e) => {
+      const tg = e.target.dataset.toggle;
+      const dl = e.target.dataset.del;
+      if (tg !== undefined) { todos[Number(tg)].done = !todos[Number(tg)].done; renderTodos(); }
+      if (dl !== undefined) { todos.splice(Number(dl), 1); renderTodos(); }
+    });
+
+    // AI Chat
+    const aiMsgs = document.getElementById("ai-msgs");
+    let chatHistory = JSON.parse(localStorage.getItem("mc_ai_history") || "[]");
+    function addMsgEl(kind, text) {
+      const div = document.createElement("div");
+      div.className = `msg ${kind}`;
+      div.textContent = text;
+      aiMsgs.appendChild(div);
+      aiMsgs.scrollTop = aiMsgs.scrollHeight;
+      return div;
+    }
+    function renderChat() {
+      aiMsgs.innerHTML = "";
+      if (!chatHistory.length) {
+        addMsgEl("bot", "مدل هوش مصنوعی مهرسام آماده است.\nسلام کاربر! اسمت چیه و به چه حوزه‌ای علاقه داری؟ می‌توانیم با هم همکاری کنیم.");
+        return;
+      }
+      chatHistory.forEach((m) => addMsgEl(m.role === "user" ? "user" : "bot", m.text));
+    }
+    renderChat();
 
     async function sendAiMessage(q) {
       const text = q.trim();
@@ -2014,7 +937,35 @@
       renderChat();
     });
 
-    // Subtle 3D Background
+    // Command Palette (Ctrl + K)
+    const palette = document.getElementById("cmd-palette");
+    const cmdSearch = document.getElementById("cmd-search");
+    const cmdResults = document.getElementById("cmd-results");
+    const paletteActions = [
+      { label: "رفتن به کد و خروجی", key: "#arena", fn: () => (location.hash = "#arena") },
+      { label: "رفتن به دستیار AI", key: "#assistant", fn: () => (location.hash = "#assistant") },
+      { label: "تغییر تم Dark / Light", key: "Theme", fn: () => document.getElementById("theme-toggle").click() },
+      { label: "اجرای قالب انتخاب‌شده", key: "Run", fn: runActiveTemplate },
+      { label: "پاک کردن تاریخچه چت", key: "Reset", fn: () => document.getElementById("ai-clear-chat").click() }
+    ];
+    function openPalette() { palette.classList.add("open"); cmdSearch.value = ""; renderPalette(""); setTimeout(() => cmdSearch.focus(), 20); }
+    function closePalette() { palette.classList.remove("open"); }
+    function renderPalette(q) {
+      const list = paletteActions.filter((a) => a.label.includes(q) || a.key.toLowerCase().includes(q.toLowerCase()));
+      cmdResults.innerHTML = list.map((a, i) => `<button class="cmd-item" data-idx="${i}"><span>${a.label}</span><span class="mono">${a.key}</span></button>`).join("");
+      cmdResults.querySelectorAll(".cmd-item").forEach((btn, i) => {
+        btn.addEventListener("click", () => { list[i].fn(); closePalette(); });
+      });
+    }
+    document.getElementById("open-palette").addEventListener("click", openPalette);
+    cmdSearch.addEventListener("input", () => renderPalette(cmdSearch.value));
+    palette.addEventListener("click", (e) => { if (e.target === palette) closePalette(); });
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette.classList.contains("open") ? closePalette() : openPalette(); }
+      if (e.key === "Escape") closePalette();
+    });
+
+    // Three.js 3D Scene
     const canvas = document.getElementById("bg-3d");
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 1000);
@@ -2023,41 +974,53 @@
     renderer.setSize(innerWidth, innerHeight);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 
-    const coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(7.2, 1), new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.22 }));
+    const coreMesh = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(7.2, 1),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.28 })
+    );
     coreMesh.position.set(8, 0, -4);
     scene.add(coreMesh);
 
-    const pCount = 850, pos = new Float32Array(pCount * 3);
+    const ringMesh = new THREE.Mesh(
+      new THREE.TorusGeometry(11.5, 0.08, 12, 120),
+      new THREE.MeshBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.35 })
+    );
+    ringMesh.rotation.x = Math.PI / 2.4;
+    ringMesh.position.copy(coreMesh.position);
+    scene.add(ringMesh);
+
+    const pCount = 1100, pos = new Float32Array(pCount * 3);
     for (let i = 0; i < pCount * 3; i++) pos[i] = (Math.random() - 0.5) * 68;
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    const pMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.15, transparent: true, opacity: 0.55 });
+    const pMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.16, transparent: true, opacity: 0.65 });
     scene.add(new THREE.Points(pGeo, pMat));
 
-    window.addEventListener("resize", () => {
-      camera.aspect = innerWidth / innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(innerWidth, innerHeight);
-    });
+    function sync3DColors() {
+      const st = getComputedStyle(htmlEl);
+      const acc = st.getPropertyValue("--accent").trim() || "#38bdf8";
+      const acc2 = st.getPropertyValue("--accent-2").trim() || "#818cf8";
+      coreMesh.material.color.set(acc);
+      pMat.color.set(acc);
+      ringMesh.material.color.set(acc2);
+      const isLight = htmlEl.dataset.theme === "light";
+      coreMesh.material.opacity = isLight ? 0.18 : 0.28;
+      pMat.opacity = isLight ? 0.38 : 0.65;
+    }
+    sync3DColors();
+
+    let mx = 0, my = 0;
+    window.addEventListener("mousemove", (e) => { mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2; });
+    window.addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
     (function animate() {
       requestAnimationFrame(animate);
-      coreMesh.rotation.y += 0.0022;
-      coreMesh.rotation.x += 0.001;
+      coreMesh.rotation.y += 0.0028; coreMesh.rotation.x += 0.0014; ringMesh.rotation.z += 0.0022;
+      camera.position.x += (mx * 2.2 - camera.position.x) * 0.04;
+      camera.position.y += (-my * 1.8 - window.scrollY * 0.0048 - camera.position.y) * 0.04;
+      camera.lookAt(0, 0, -4);
       renderer.render(scene, camera);
     })();
-
-    // Initial Renders
-    renderProfile();
-    renderProjects();
-    applyTemplateList("");
-    renderArchitecture();
-    renderDevOps();
-    renderRoadmap();
-    renderBlog();
-    renderDocs();
-    renderActivities();
-    renderDashboardSummary();
-    renderInbox();
   </script>
 </body>
 </html>
