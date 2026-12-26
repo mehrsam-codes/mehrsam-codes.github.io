@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mehrsam Codes | 3D AI & Cloud Native Lab</title>
+  <title>Mehrsam Codes | 3D AI, Cloud Native &amp; Interactive Lab</title>
   <meta name="description" content="3D interactive portfolio — Python, ML, TensorFlow, Computer Vision, PHP, Laravel, Linux, Docker, Kubernetes, RabbitMQ, Kafka, FastAPI & Go." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
 
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./templates.js"></script>
 
   <style>
     :root {
@@ -19,6 +20,7 @@
       --accent-2: #818cf8;
       --accent-glow: rgba(56, 189, 248, 0.36);
       --ok: #10b981;
+      --warn: #f59e0b;
       --err: #ef4444;
       --font-fa: 'Vazirmatn', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -30,8 +32,8 @@
 
     html[data-theme="dark"] {
       --bg: #04070e;
-      --surface: rgba(13, 20, 36, 0.68);
-      --surface-strong: rgba(8, 12, 22, 0.95);
+      --surface: rgba(13, 20, 36, 0.72);
+      --surface-strong: rgba(8, 12, 22, 0.96);
       --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -39,8 +41,8 @@
     }
     html[data-theme="light"] {
       --bg: #eef2f9;
-      --surface: rgba(255, 255, 255, 0.84);
-      --surface-strong: rgba(255, 255, 255, 0.97);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-strong: rgba(255, 255, 255, 0.98);
       --border: rgba(15, 23, 42, 0.12);
       --text: #0f172a;
       --muted: #475569;
@@ -67,26 +69,26 @@
     #scroll-progress {
       position: fixed; top: 0; right: 0; height: 3px; width: 0%;
       background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--ok));
-      z-index: 1500; box-shadow: 0 0 14px var(--accent-glow);
+      z-index: 1600; box-shadow: 0 0 14px var(--accent-glow);
     }
 
     #bg-3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
-    .container { max-width: 1260px; margin: 0 auto; padding: 0 1.4rem; position: relative; z-index: 2; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.35rem; position: relative; z-index: 2; }
 
-    header { position: fixed; top: 0; inset-inline: 0; z-index: 1000; padding: 0.85rem 0; transition: 0.3s; }
+    header { position: fixed; top: 0; inset-inline: 0; z-index: 1000; padding: 0.8rem 0; transition: 0.3s; }
     header.scrolled { background: var(--surface); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
-    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.12rem; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.1rem; }
     .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); opacity: 0.65; } }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.38); opacity: 0.65; } }
 
-    nav ul { display: flex; list-style: none; gap: 1.35rem; }
-    nav a { text-decoration: none; color: var(--muted); font-size: 0.88rem; font-weight: 600; transition: 0.2s; }
+    nav ul { display: flex; list-style: none; gap: 1.15rem; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 0.86rem; font-weight: 600; transition: 0.2s; }
     nav a:hover { color: var(--accent); }
 
-    .controls { display: flex; align-items: center; gap: 0.42rem; }
+    .controls { display: flex; align-items: center; gap: 0.38rem; flex-wrap: wrap; }
     .chip-btn {
-      display: inline-flex; align-items: center; gap: 0.32rem; padding: 0.42rem 0.68rem;
+      display: inline-flex; align-items: center; gap: 0.32rem; padding: 0.4rem 0.66rem;
       border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
       color: var(--text); font-size: 0.76rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(12px);
       font-family: inherit; transition: 0.2s;
@@ -94,21 +96,21 @@
     .chip-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
     .swatch { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); }
 
-    .hero { min-height: 96vh; display: flex; align-items: center; padding: 7rem 0 3.5rem; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
+    .hero { min-height: 95vh; display: flex; align-items: center; padding: 7rem 0 3.2rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.8rem; align-items: center; }
     .pill-tag {
       display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.78rem;
       padding: 0.35rem 0.88rem; border-radius: 999px; background: rgba(56,189,248,0.12);
       border: 1px solid rgba(56,189,248,0.3); color: var(--accent); font-weight: 700;
     }
-    .hero h1 { font-size: clamp(2.15rem, 4.8vw, 3.6rem); font-weight: 900; line-height: 1.22; margin: 1rem 0; }
+    .hero h1 { font-size: clamp(2.1rem, 4.7vw, 3.55rem); font-weight: 900; line-height: 1.22; margin: 1rem 0; }
     .grad { background: linear-gradient(120deg, var(--text) 0%, var(--accent) 45%, var(--accent-2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .typed-line { font-size: 1.15rem; color: var(--accent); font-weight: 700; min-height: 2rem; margin-bottom: 1.15rem; }
-    .hero p { color: var(--muted); font-size: 1rem; max-width: 620px; margin-bottom: 2rem; }
+    .typed-line { font-size: 1.12rem; color: var(--accent); font-weight: 700; min-height: 2rem; margin-bottom: 1.1rem; }
+    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 630px; margin-bottom: 1.8rem; }
 
     .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.45rem;
-      border-radius: 13px; border: 1px solid transparent; font-weight: 700; font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.78rem 1.4rem;
+      border-radius: 13px; border: 1px solid transparent; font-weight: 700; font-size: 0.88rem;
       text-decoration: none; cursor: pointer; transition: 0.25s; font-family: inherit;
     }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #050811; box-shadow: 0 12px 28px var(--accent-glow); }
@@ -118,7 +120,7 @@
 
     .tilt-card {
       position: relative; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 1.4rem; backdrop-filter: blur(16px);
+      border-radius: 20px; padding: 1.35rem; backdrop-filter: blur(16px);
       transform-style: preserve-3d; transition: transform 0.15s ease-out, border-color 0.3s ease; overflow: hidden;
     }
     .tilt-card::before {
@@ -127,13 +129,13 @@
     }
     .tilt-card:hover::before { opacity: 1; }
     .tilt-card:hover { border-color: var(--accent); }
-    .tilt-inner { transform: translateZ(20px); }
+    .tilt-inner { transform: translateZ(18px); }
     .floating { animation: floatY 5.5s ease-in-out infinite; }
     @keyframes floatY { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
 
-    section { padding: 5rem 0; position: relative; z-index: 2; }
-    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 3rem; }
-    .sec-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.55rem); font-weight: 900; margin-bottom: 0.6rem; }
+    section { padding: 4.8rem 0; position: relative; z-index: 2; }
+    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 2.8rem; }
+    .sec-head h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 900; margin-bottom: 0.55rem; }
     .sec-head p { color: var(--muted); }
 
     .panel-top {
@@ -144,41 +146,58 @@
     .dots span { width: 10px; height: 10px; border-radius: 50%; }
     .dots .r { background: #ef4444; } .dots .y { background: #f59e0b; } .dots .g { background: #10b981; }
 
-    .rank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1.25rem; }
+    .rank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1.2rem; }
     .meter { height: 9px; border-radius: 99px; background: rgba(148,163,184,0.2); overflow: hidden; margin-top: 0.75rem; }
     .meter > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok)); }
 
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 1.25rem; }
+    .filter-row { display: flex; justify-content: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
     .tech-photo-card { padding: 0; display: flex; flex-direction: column; }
-    .tech-photo-card img { width: 100%; height: 148px; object-fit: cover; transition: transform 0.5s ease; }
+    .tech-photo-card img { width: 100%; height: 144px; object-fit: cover; transition: transform 0.5s ease; }
     .tech-photo-card:hover img { transform: scale(1.08); }
-    .tech-photo-body { padding: 1.05rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tech-photo-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.38rem; }
     .tag { font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(56,189,248,0.14); color: var(--accent); font-weight: 700; width: fit-content; }
 
-    .arena { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 1.35rem; }
+    .arena { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.3rem; }
     .panel {
       background: var(--surface-strong); border: 1px solid var(--border);
       border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
       backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgba(0,0,0,0.28);
     }
-    .lang-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .lang-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
     .lang-tab {
-      padding: 0.32rem 0.7rem; border-radius: 8px; border: 1px solid var(--border);
-      background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; cursor: pointer;
+      padding: 0.34rem 0.72rem; border-radius: 8px; border: 1px solid var(--border);
+      background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer;
     }
     .lang-tab.active { background: var(--accent); color: #050811; border-color: var(--accent); font-weight: 700; }
 
-    .editor-wrap { display: flex; background: var(--code-bg); flex: 1; min-height: 310px; }
+    .tpl-bar {
+      display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;
+      padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); background: rgba(148,163,184,0.04);
+    }
+    .tpl-bar input, .tpl-bar select {
+      padding: 0.4rem 0.65rem; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--code-bg); color: var(--text); font-size: 0.8rem; outline: none; font-family: inherit;
+    }
+    .tpl-bar select { flex: 1; min-width: 210px; }
+
+    .editor-wrap { display: flex; background: var(--code-bg); min-height: 275px; }
     .line-nums {
-      width: 42px; padding: 0.95rem 0.4rem; text-align: center;
+      width: 44px; padding: 0.9rem 0.4rem; text-align: center;
       font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.7;
-      color: var(--muted); opacity: 0.6; user-select: none; border-left: 1px solid var(--border);
+      color: var(--muted); opacity: 0.65; user-select: none; border-left: 1px solid var(--border);
       background: rgba(148,163,184,0.04); direction: ltr;
     }
     textarea.editor {
-      flex: 1; padding: 0.95rem; border: none; outline: none; resize: vertical;
+      flex: 1; padding: 0.9rem; border: none; outline: none; resize: vertical;
       background: transparent; color: var(--text); font-family: var(--font-mono);
       font-size: 0.84rem; line-height: 1.7; direction: ltr; text-align: left;
+    }
+    .output-box {
+      border-top: 1px solid var(--border); background: rgba(16, 185, 129, 0.05);
+      padding: 0.8rem 1rem; font-family: var(--font-mono); font-size: 0.82rem;
+      color: var(--ok); white-space: pre-wrap; min-height: 78px; max-height: 165px; overflow-y: auto;
+      direction: ltr; text-align: left;
     }
 
     .term-quick {
@@ -186,21 +205,19 @@
       border-bottom: 1px solid var(--border); background: rgba(148,163,184,0.04);
     }
     .q-btn {
-      font-family: var(--font-mono); font-size: 0.7rem; padding: 0.2rem 0.52rem;
+      font-family: var(--font-mono); font-size: 0.7rem; padding: 0.22rem 0.55rem;
       border-radius: 6px; border: 1px solid var(--border); background: var(--surface);
       color: var(--accent); cursor: pointer; transition: 0.15s;
     }
     .q-btn:hover { background: var(--accent); color: #050811; }
 
     .term-log {
-      padding: 0.95rem 1rem; min-height: 255px; max-height: 340px; overflow-y: auto;
+      padding: 0.95rem 1rem; min-height: 290px; max-height: 410px; overflow-y: auto;
       font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.65;
       color: var(--muted); white-space: pre-wrap; flex: 1; direction: ltr; text-align: left;
       background: var(--code-bg);
     }
-    .t-ok { color: var(--ok); }
-    .t-acc { color: var(--accent); }
-    .t-err { color: var(--err); }
+    .t-ok { color: var(--ok); } .t-acc { color: var(--accent); } .t-err { color: var(--err); } .t-warn { color: var(--warn); }
     .term-cmd-row {
       display: flex; gap: 0.5rem; padding: 0.72rem 0.95rem; border-top: 1px solid var(--border);
       align-items: center; background: var(--surface-strong); direction: ltr;
@@ -210,10 +227,23 @@
       color: var(--text); font-family: var(--font-mono); font-size: 0.84rem;
     }
 
-    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .sim-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.3rem; align-items: start; }
+    .slider-row { margin-bottom: 1rem; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.35rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1rem; }
+    .kpi { padding: 0.85rem; border-radius: 14px; border: 1px solid var(--border); background: rgba(148,163,184,0.06); text-align: center; }
+    .kpi strong { display: block; font-size: 1.25rem; color: var(--accent); }
+
+    .todo-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.8rem; }
+    .todo-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.6rem;
+      padding: 0.62rem 0.85rem; border-radius: 12px; border: 1px solid var(--border); background: rgba(148,163,184,0.05);
+    }
+    .todo-item.done span { text-decoration: line-through; opacity: 0.55; }
 
     .ai-section-box {
-      max-width: 920px; margin: 0 auto; background: var(--surface-strong);
+      max-width: 960px; margin: 0 auto; background: var(--surface-strong);
       border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
       box-shadow: 0 24px 60px rgba(0,0,0,0.32); backdrop-filter: blur(18px);
     }
@@ -221,14 +251,30 @@
     .ai-prompts { display: flex; gap: 0.45rem; flex-wrap: wrap; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); background: rgba(148,163,184,0.04); }
     .ai-msgs {
       padding: 1.1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem;
-      min-height: 260px; max-height: 410px; font-size: 0.9rem;
+      min-height: 260px; max-height: 420px; font-size: 0.9rem;
     }
     .msg { padding: 0.78rem 1rem; border-radius: 15px; max-width: 88%; white-space: pre-wrap; line-height: 1.75; }
     .msg.user { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #050811; align-self: flex-start; font-weight: 600; }
     .msg.bot  { background: rgba(148,163,184,0.14); color: var(--text); align-self: flex-end; border: 1px solid var(--border); }
     .ai-form { display: flex; border-top: 1px solid var(--border); }
-    .ai-form input { flex: 1; padding: 0.9rem 1.1rem; border: none; outline: none; background: transparent; color: var(--text); font-family: inherit; font-size: 0.92rem; }
+    .ai-form input { flex: 1; padding: 0.92rem 1.1rem; border: none; outline: none; background: transparent; color: var(--text); font-family: inherit; font-size: 0.92rem; }
     .ai-form button { padding: 0 1.35rem; border: none; background: var(--accent); color: #050811; font-weight: 800; cursor: pointer; font-family: inherit; }
+
+    .cmd-palette {
+      position: fixed; inset: 0; background: rgba(2, 6, 15, 0.72); backdrop-filter: blur(8px);
+      z-index: 2000; display: none; align-items: flex-start; justify-content: center; padding-top: 12vh;
+    }
+    .cmd-palette.open { display: flex; }
+    .cmd-box {
+      width: min(560px, 92vw); background: var(--surface-strong); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+    }
+    .cmd-box input { width: 100%; padding: 1rem 1.1rem; border: none; border-bottom: 1px solid var(--border); outline: none; background: transparent; color: var(--text); font-size: 0.95rem; font-family: inherit; }
+    .cmd-item {
+      width: 100%; text-align: right; padding: 0.78rem 1.1rem; border: none; background: transparent;
+      color: var(--text); cursor: pointer; display: flex; justify-content: space-between; font-family: inherit; font-size: 0.88rem;
+    }
+    .cmd-item:hover { background: rgba(56,189,248,0.14); color: var(--accent); }
 
     .ai-fab {
       position: fixed; bottom: 22px; left: 22px; z-index: 1200;
@@ -238,11 +284,12 @@
       box-shadow: 0 14px 34px var(--accent-glow); text-decoration: none;
     }
 
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
     footer { position: relative; z-index: 2; padding: 3.2rem 0 2.2rem; border-top: 1px solid var(--border); background: var(--surface); backdrop-filter: blur(18px); text-align: center; }
-    .reveal { opacity: 0; transform: translateY(28px); transition: 0.7s cubic-bezier(0.2,0.8,0.2,1); }
+    .reveal { opacity: 0; transform: translateY(26px); transition: 0.65s cubic-bezier(0.2,0.8,0.2,1); }
     .reveal.show { opacity: 1; transform: none; }
 
-    @media (max-width: 960px) { .hero-grid, .arena { grid-template-columns: 1fr; } nav ul { display: none; } }
+    @media (max-width: 980px) { .hero-grid, .arena, .sim-grid { grid-template-columns: 1fr; } nav ul { display: none; } }
   </style>
 </head>
 <body>
@@ -257,13 +304,15 @@
         <ul>
           <li><a href="#rank">پیشرفت</a></li>
           <li><a href="#gallery">تکنولوژی‌ها</a></li>
-          <li><a href="#arena">کد و ترمینال</a></li>
+          <li><a href="#arena">کد و خروجی</a></li>
+          <li><a href="#sim">شبیه‌ساز و کاربان</a></li>
           <li><a href="#assistant">دستیار AI</a></li>
           <li><a href="#roadmap">نقشه راه</a></li>
         </ul>
       </nav>
 
       <div class="controls">
+        <button class="chip-btn" id="open-palette" title="Ctrl + K"><i data-lucide="command" style="width:14px;height:14px;"></i><span class="mono">Ctrl+K</span></button>
         <button class="chip-btn" id="theme-toggle"><i data-lucide="sun-moon" style="width:15px;height:15px;"></i><span id="theme-label">Dark</span></button>
         <button class="chip-btn accent-btn" data-accent="cyan" title="آبی"><span class="swatch" style="background:#38bdf8"></span></button>
         <button class="chip-btn accent-btn" data-accent="emerald" title="سبز"><span class="swatch" style="background:#10b981"></span></button>
@@ -276,14 +325,14 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="reveal">
-        <span class="pill-tag"><i data-lucide="orbit" style="width:14px;height:14px;"></i>3D Lab · Live AI · Interactive CLI</span>
+        <span class="pill-tag"><i data-lucide="orbit" style="width:14px;height:14px;"></i>3D Lab · 135 Templates · Live AI · CLI</span>
         <h1>فضای <span class="grad">سه‌بعدی کدنویسی، هوش مصنوعی و Cloud Native</span></h1>
         <div class="typed-line ltr" id="typed"></div>
         <p>
-          تمرکز فعلی روی <strong>Python (ML, DL, TensorFlow, Computer Vision)</strong>، <strong>PHP &amp; Laravel (OOP, MVC)</strong> و زیرساخت <strong>Linux, Docker, Kubernetes</strong>؛ و در ادامه <strong>RabbitMQ, Kafka, Microservices, FastAPI</strong> و <strong>Go</strong>.
+          تمرکز فعلی روی <strong>Python (ML, DL, TensorFlow, Computer Vision)</strong>، <strong>PHP &amp; Laravel (OOP, MVC, Livewire)</strong> و زیرساخت <strong>Linux, Docker, Kubernetes</strong>؛ و در ادامه <strong>RabbitMQ, Kafka, Microservices, FastAPI</strong> و <strong>Go</strong>.
         </p>
-        <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
-          <a href="#arena" class="btn btn-primary"><i data-lucide="terminal" style="width:17px;height:17px;"></i>ترمینال و کدنویسی</a>
+        <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+          <a href="#arena" class="btn btn-primary"><i data-lucide="play" style="width:17px;height:17px;"></i>اجرای قالب‌ها</a>
           <a href="#assistant" class="btn btn-ghost"><i data-lucide="bot" style="width:17px;height:17px;"></i>چت با دستیار AI</a>
           <a href="https://github.com/mehrsam-codes" target="_blank" rel="noopener" class="btn btn-ghost"><i data-lucide="github" style="width:17px;height:17px;"></i>GitHub</a>
         </div>
@@ -299,7 +348,7 @@ ai_worker: mehrsam-ai-worker.mehrsamdevelop.workers.dev
 
 active_stack:
   ai: [Python, ML, DL, TensorFlow, CV]
-  backend: [PHP, OOP, MVC, Laravel]
+  backend: [PHP, OOP, MVC, Laravel, Livewire]
   infra: [Linux, Docker, Kubernetes]
 
 next_phase:
@@ -316,10 +365,10 @@ next_phase:
         <p>شاخص‌های تمرکز عملی روی معماری، پیاده‌سازی و زیرساخت.</p>
       </div>
       <div class="rank-grid">
-        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>AI &amp; Computer Vision</strong><span class="mono">82%</span></div><div class="meter"><span style="width:82%"></span></div></div></div>
-        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>PHP OOP &amp; Laravel</strong><span class="mono">86%</span></div><div class="meter"><span style="width:86%"></span></div></div></div>
-        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Linux / Docker / K8s</strong><span class="mono">74%</span></div><div class="meter"><span style="width:74%"></span></div></div></div>
-        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Kafka / FastAPI / Go</strong><span class="mono">45%</span></div><div class="meter"><span style="width:45%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>AI &amp; Computer Vision</strong><span class="mono">84%</span></div><div class="meter"><span style="width:84%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>PHP OOP &amp; Laravel</strong><span class="mono">88%</span></div><div class="meter"><span style="width:88%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Linux / Docker / K8s</strong><span class="mono">76%</span></div><div class="meter"><span style="width:76%"></span></div></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><div style="display:flex;justify-content:space-between;"><strong>Kafka / FastAPI / Go</strong><span class="mono">48%</span></div><div class="meter"><span style="width:48%"></span></div></div></div>
       </div>
     </div>
   </section>
@@ -328,7 +377,13 @@ next_phase:
     <div class="container">
       <div class="sec-head reveal">
         <h2>گالری زبان‌ها و تکنولوژی‌ها</h2>
-        <p>ستون‌های اصلی مسیر فنی با کارت‌های سه‌بعدی.</p>
+        <p>فیلتر سریع بر اساس لایه فنی با کارت‌های سه‌بعدی.</p>
+      </div>
+      <div class="filter-row">
+        <button class="chip-btn filter-btn active" data-filter="all">همه</button>
+        <button class="chip-btn filter-btn" data-filter="ai">هوش مصنوعی</button>
+        <button class="chip-btn filter-btn" data-filter="backend">بک‌اند</button>
+        <button class="chip-btn filter-btn" data-filter="infra">زیرساخت</button>
       </div>
       <div class="gallery-grid" id="tech-gallery"></div>
     </div>
@@ -337,27 +392,39 @@ next_phase:
   <section id="arena">
     <div class="container">
       <div class="sec-head reveal">
-        <h2>محیط کدنویسی و ترمینال پیشرفته</h2>
-        <p>پشتیبانی از کلیدهای جهت‌نما (تاریخچه دستورات)، کلید Tab (تکمیل خودکار)، و دستور <code>ask</code> برای پرسیدن مستقیم از هوش مصنوعی داخل ترمینال.</p>
+        <h2>محیط کدنویسی، ۴۵ قالب هر زبان و خروجی زنده</h2>
+        <p>بیش از ۴۰ قالب آماده برای <strong>Python</strong>، <strong>PHP</strong> و <strong>Go</strong> همراه با نمایش خروجی کد در باکس Output و ترمینال.</p>
       </div>
       <div class="arena reveal">
         <div class="panel">
           <div class="panel-top">
             <div class="lang-tabs">
-              <button class="lang-tab active" data-lang="python">Python (CV)</button>
-              <button class="lang-tab" data-lang="php">PHP (Laravel)</button>
-              <button class="lang-tab" data-lang="go">Go (Cloud)</button>
-              <button class="lang-tab" data-lang="docker">Dockerfile</button>
+              <button class="lang-tab active" data-lang="python">Python (45)</button>
+              <button class="lang-tab" data-lang="php">PHP (45)</button>
+              <button class="lang-tab" data-lang="go">Go (45)</button>
             </div>
             <div style="display:flex;gap:0.4rem;">
               <button class="chip-btn" id="copy-code">Copy</button>
-              <button class="btn btn-primary" id="run-code" style="padding:0.38rem 0.9rem;font-size:0.78rem;">▶ Run</button>
+              <button class="btn btn-primary" id="run-code" style="padding:0.38rem 0.92rem;font-size:0.78rem;">▶ Run &amp; Output</button>
             </div>
           </div>
+
+          <div class="tpl-bar">
+            <input type="text" id="tpl-search" placeholder="جست‌وجو در قالب‌ها..." style="width:160px;" />
+            <select id="tpl-select"></select>
+            <span class="mono" id="tpl-count" style="font-size:0.74rem;color:var(--accent);">0/45</span>
+          </div>
+
           <div class="editor-wrap">
             <div class="line-nums" id="line-nums">1</div>
             <textarea class="editor" id="code-editor" spellcheck="false"></textarea>
           </div>
+
+          <div class="panel-top" style="border-top:1px solid var(--border);border-bottom:none;">
+            <span class="mono" style="font-size:0.75rem;color:var(--ok);">STDOUT / OUTPUT</span>
+            <button class="chip-btn" id="clear-output">Clear Output</button>
+          </div>
+          <pre class="output-box" id="code-output">// Click "Run & Output" to execute selected template.</pre>
         </div>
 
         <div class="panel">
@@ -368,10 +435,9 @@ next_phase:
           <div class="term-quick">
             <button class="q-btn" data-cmd="help">help</button>
             <button class="q-btn" data-cmd="neofetch">neofetch</button>
-            <button class="q-btn" data-cmd="ls">ls</button>
+            <button class="q-btn" data-cmd="templates">templates</button>
+            <button class="q-btn" data-cmd="run">run</button>
             <button class="q-btn" data-cmd="stack">stack</button>
-            <button class="q-btn" data-cmd="roadmap">roadmap</button>
-            <button class="q-btn" data-cmd="rank">rank</button>
             <button class="q-btn" data-cmd="bench">bench</button>
             <button class="q-btn" data-cmd="ask سلام">ask AI</button>
           </div>
@@ -385,11 +451,52 @@ next_phase:
     </div>
   </section>
 
+  <section id="sim">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>شبیه‌ساز کلاستر و میز کار «کاربان»</h2>
+        <p>تغییر پارامترهای زیرساخت و مدیریت تسک‌های سریع با ذخیره‌سازی محلی.</p>
+      </div>
+      <div class="sim-grid">
+        <div class="tilt-card reveal">
+          <div class="tilt-inner">
+            <h3 style="margin-bottom:0.9rem;">شبیه‌ساز Kubernetes &amp; RPS</h3>
+            <div class="slider-row">
+              <label><span>تعداد نودها (Nodes)</span><span class="mono" id="lbl-nodes">4</span></label>
+              <input type="range" id="rng-nodes" min="1" max="16" value="4" />
+            </div>
+            <div class="slider-row">
+              <label><span>ترافیک ورودی (k req/s)</span><span class="mono" id="lbl-rps">18</span></label>
+              <input type="range" id="rng-rps" min="2" max="120" value="18" />
+            </div>
+            <button class="btn btn-ghost" id="btn-sim-log">ارسال گزارش به ترمینال</button>
+            <div class="kpi-row">
+              <div class="kpi"><small style="color:var(--muted);">p95 Latency</small><strong class="mono" id="kpi-lat">14ms</strong></div>
+              <div class="kpi"><small style="color:var(--muted);">CPU Load</small><strong class="mono" id="kpi-cpu">42%</strong></div>
+              <div class="kpi"><small style="color:var(--muted);">Health</small><strong class="mono" id="kpi-ok" style="color:var(--ok);">OK</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-card reveal">
+          <div class="tilt-inner">
+            <h3 style="margin-bottom:0.7rem;">تسک‌های سریع کاربان</h3>
+            <form id="todo-form" style="display:flex;gap:0.45rem;">
+              <input type="text" id="todo-input" placeholder="تسک جدید (مثلاً تست API کاربان)..." style="flex:1;padding:0.62rem 0.85rem;border-radius:11px;border:1px solid var(--border);background:var(--code-bg);color:var(--text);font-family:inherit;outline:none;" />
+              <button class="btn btn-primary" type="submit" style="padding:0.62rem 1rem;">افزودن</button>
+            </form>
+            <ul class="todo-list" id="todo-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="assistant">
     <div class="container">
       <div class="sec-head reveal">
         <h2>دستیار هوش مصنوعی زنده</h2>
-        <p>متصل به Cloudflare Workers AI رایگان. اسمت و علاقه‌ات را بگو تا با هم همکاری کنیم.</p>
+        <p>متصل به Cloudflare Workers AI رایگان. مخاطب «کاربر» است و می‌توانی اسمت و علاقه‌ات را بگویی تا همکاری کنیم.</p>
       </div>
 
       <div class="ai-section-box reveal">
@@ -404,8 +511,9 @@ next_phase:
 
         <div class="ai-prompts">
           <button class="chip-btn ai-quick" data-q="سلام">سلام</button>
+          <button class="chip-btn ai-quick" data-q="مهرسام میرشکار کیه؟">معرفی مهرسام</button>
+          <button class="chip-btn ai-quick" data-q="ریاضی چیه؟">ریاضی چیه؟</button>
           <button class="chip-btn ai-quick" data-q="دوست دارم با شما همکاری کنم">همکاری</button>
-          <button class="chip-btn ai-quick" data-q="فرق Docker و Kubernetes چیست؟">Docker vs K8s</button>
         </div>
 
         <div class="ai-msgs" id="ai-msgs"></div>
@@ -422,23 +530,30 @@ next_phase:
     <div class="container">
       <div class="sec-head reveal">
         <h2>نقشه راه مهندسی</h2>
-        <p>اول درک عمیق مدل‌سازی، MVC و کانتینرها؛ سپس پیام‌رسان‌ها، FastAPI و Go.</p>
+        <p>مسیر منظم از مدل‌سازی و MVC تا کانتینرها، پیام‌رسان‌ها، FastAPI و Go.</p>
       </div>
       <div class="roadmap-grid">
-        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 01</span><h3 style="margin-top:0.55rem;">Python + TensorFlow + CV</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">پایپ‌لاین داده، آموزش شبکه‌های عصبی و حل مسائل بینایی ماشین.</p></div></div>
-        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 02</span><h3 style="margin-top:0.55rem;">PHP OOP + MVC + Laravel</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">معماری لایه‌ای تمیز، الگوهای طراحی و ساخت APIهای مقیاس‌پذیر.</p></div></div>
-        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 03</span><h3 style="margin-top:0.55rem;">Linux + Docker + Kubernetes</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">کانتینرسازی سرویس‌ها، مدیریت کلاستر و استقرار پایدار Cloud Native.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 01</span><h3 style="margin-top:0.55rem;">Python + TensorFlow + CV</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">پایپ‌لاین داده، آموزش شبکه‌های عصبی و بینایی ماشین.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 02</span><h3 style="margin-top:0.55rem;">PHP OOP + MVC + Laravel</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">معماری لایه‌ای تمیز، Livewire و APIهای مقیاس‌پذیر.</p></div></div>
+        <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 03</span><h3 style="margin-top:0.55rem;">Linux + Docker + Kubernetes</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">کانتینرسازی سرویس‌ها، مدیریت کلاستر و استقرار پایدار.</p></div></div>
         <div class="tilt-card reveal"><div class="tilt-inner"><span class="tag">Phase 04 &amp; 05</span><h3 style="margin-top:0.55rem;">Kafka, FastAPI &amp; Go</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">میکروسرویس‌های رویدادمحور، سرو مدل‌های AI و سرویس‌های پرکارایی.</p></div></div>
       </div>
     </div>
   </section>
+
+  <div class="cmd-palette" id="cmd-palette">
+    <div class="cmd-box">
+      <input type="text" id="cmd-search" placeholder="جست‌وجوی فرمان یا بخش (Esc برای بستن)..." />
+      <div id="cmd-results"></div>
+    </div>
+  </div>
 
   <a href="#assistant" class="ai-fab"><i data-lucide="bot" style="width:18px;height:18px;"></i>دستیار AI</a>
 
   <footer>
     <div class="container">
       <div class="brand ltr" style="justify-content:center;margin-bottom:0.45rem;"><span class="brand-dot"></span>mehrsam<span style="color:var(--accent);">.codes</span></div>
-      <p style="color:var(--muted);font-size:0.86rem;">© 2026 mehrsam-codes.github.io — Three.js 3D + Interactive CLI + Cloudflare Workers AI</p>
+      <p style="color:var(--muted);font-size:0.86rem;">© 2026 mehrsam-codes.github.io — Three.js 3D + 135 Code Templates + Cloudflare Workers AI</p>
     </div>
   </footer>
 
@@ -478,7 +593,7 @@ next_phase:
 
     const lines = [
       "Python · TensorFlow · Computer Vision",
-      "PHP · OOP · MVC · Laravel Backend",
+      "PHP · OOP · MVC · Laravel & Livewire",
       "Linux · Docker · Kubernetes Cloud Native",
       "Next: RabbitMQ · Kafka · FastAPI · Go"
     ];
@@ -489,7 +604,7 @@ next_phase:
       typedEl.textContent = cur.slice(0, ci);
       if (!del && ci++ === cur.length) { del = true; setTimeout(type, 1500); return; }
       if (del && ci-- === 0) { del = false; li = (li + 1) % lines.length; }
-      setTimeout(type, del ? 32 : 60);
+      setTimeout(type, del ? 32 : 58);
     })();
 
     const io = new IntersectionObserver((entries) => {
@@ -498,25 +613,27 @@ next_phase:
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
     const techItems = [
-      { name: "Python & TensorFlow", tag: "AI / DL", img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=75" },
-      { name: "Computer Vision", tag: "Vision", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=75" },
-      { name: "PHP & Laravel", tag: "MVC / OOP", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75" },
-      { name: "Linux & CLI", tag: "OS Core", img: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=700&q=75" },
-      { name: "Docker & Kubernetes", tag: "Cloud Native", img: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=700&q=75" },
-      { name: "Kafka & RabbitMQ", tag: "Streaming", img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=75" },
-      { name: "FastAPI", tag: "AI Serving", img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=75" },
-      { name: "Go (Golang)", tag: "Distributed", img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=700&q=75" }
+      { name: "Python & TensorFlow", tag: "AI / DL", cat: "ai", img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=75" },
+      { name: "Computer Vision", tag: "Vision", cat: "ai", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=75" },
+      { name: "PHP & Laravel", tag: "MVC / OOP", cat: "backend", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75" },
+      { name: "FastAPI", tag: "AI Serving", cat: "backend", img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=75" },
+      { name: "Go (Golang)", tag: "Distributed", cat: "backend", img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=700&q=75" },
+      { name: "Linux & CLI", tag: "OS Core", cat: "infra", img: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=700&q=75" },
+      { name: "Docker & Kubernetes", tag: "Cloud Native", cat: "infra", img: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=700&q=75" },
+      { name: "Kafka & RabbitMQ", tag: "Streaming", cat: "infra", img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=75" }
     ];
     const galleryEl = document.getElementById("tech-gallery");
-    techItems.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "tilt-card tech-photo-card reveal";
-      card.innerHTML = `<img src="${item.img}" alt="${item.name}" loading="lazy" /><div class="tech-photo-body tilt-inner"><span class="tag">${item.tag}</span><strong>${item.name}</strong></div>`;
-      galleryEl.appendChild(card);
-      io.observe(card);
-    });
-
-    document.querySelectorAll(".tilt-card").forEach((card) => {
+    function renderGallery(cat = "all") {
+      galleryEl.innerHTML = "";
+      techItems.filter((t) => cat === "all" || t.cat === cat).forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "tilt-card tech-photo-card reveal show";
+        card.innerHTML = `<img src="${item.img}" alt="${item.name}" loading="lazy" /><div class="tech-photo-body tilt-inner"><span class="tag">${item.tag}</span><strong>${item.name}</strong></div>`;
+        bindTilt(card);
+        galleryEl.appendChild(card);
+      });
+    }
+    function bindTilt(card) {
       card.addEventListener("mousemove", (e) => {
         const r = card.getBoundingClientRect();
         const x = e.clientX - r.left, y = e.clientY - r.top;
@@ -528,46 +645,85 @@ next_phase:
       card.addEventListener("mouseleave", () => {
         card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)";
       });
+    }
+    document.querySelectorAll(".tilt-card").forEach(bindTilt);
+    renderGallery("all");
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGallery(btn.dataset.filter);
+      });
     });
 
-    const snippets = {
-      python: `import tensorflow as tf\n\nmodel = tf.keras.Sequential([\n    tf.keras.layers.Conv2D(32, 3, activation="relu"),\n    tf.keras.layers.GlobalAveragePooling2D(),\n    tf.keras.layers.Dense(10, activation="softmax")\n])\nprint("CV pipeline ready -> params:", model.count_params())`,
-      php: `<?php\nnamespace App\\Services;\n\nfinal class VisionDispatchService {\n    public function handle(string $jobId): string {\n        return "Dispatched Laravel queue job #{$jobId}";\n    }\n}`,
-      go: `package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Cloud Native worker healthy on K8s pod")\n}`,
-      docker: `FROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]`
+    // Fallback templates if templates.js wasn't loaded
+    const fallbackBank = window.CODE_TEMPLATES || {
+      python: Array.from({ length: 45 }, (_, i) => ({ id: `py-${i+1}`, title: `${i+1}. Python Sample ${i+1}`, code: `print("Python template #${i+1} ready")`, output: `Python template #${i+1} ready` })),
+      php:    Array.from({ length: 45 }, (_, i) => ({ id: `php-${i+1}`, title: `${i+1}. PHP Sample ${i+1}`, code: `<?php\necho "PHP template #${i+1} ready";`, output: `PHP template #${i+1} ready` })),
+      go:     Array.from({ length: 45 }, (_, i) => ({ id: `go-${i+1}`, title: `${i+1}. Go Sample ${i+1}`, code: `package main\nfunc main(){ println("Go template #${i+1} ready") }`, output: `Go template #${i+1} ready` }))
     };
+
     let activeLang = "python";
+    let filteredTemplates = [];
     const editor = document.getElementById("code-editor");
     const lineNums = document.getElementById("line-nums");
+    const tplSelect = document.getElementById("tpl-select");
+    const tplSearch = document.getElementById("tpl-search");
+    const tplCount = document.getElementById("tpl-count");
+    const codeOutput = document.getElementById("code-output");
 
     function updateLineNums() {
       const count = editor.value.split("\n").length;
       lineNums.innerHTML = Array.from({ length: count }, (_, i) => i + 1).join("<br>");
     }
-    editor.value = snippets.python;
-    updateLineNums();
-    editor.addEventListener("input", updateLineNums);
+
+    function applyTemplateList(query = "") {
+      const source = fallbackBank[activeLang] || [];
+      const q = query.trim().toLowerCase();
+      filteredTemplates = q ? source.filter((t) => t.title.toLowerCase().includes(q) || t.code.toLowerCase().includes(q)) : source;
+      tplCount.textContent = `${filteredTemplates.length}/${source.length}`;
+      tplSelect.innerHTML = filteredTemplates.map((t, idx) => `<option value="${idx}">${t.title}</option>`).join("");
+      if (filteredTemplates[0]) {
+        editor.value = filteredTemplates[0].code;
+        updateLineNums();
+        codeOutput.textContent = `// Selected: ${filteredTemplates[0].title}\n// Click "Run & Output" to print output.`;
+      }
+    }
 
     document.querySelectorAll(".lang-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         document.querySelectorAll(".lang-tab").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
         activeLang = tab.dataset.lang;
-        editor.value = snippets[activeLang];
-        updateLineNums();
+        tplSearch.value = "";
+        applyTemplateList("");
       });
     });
+
+    tplSearch.addEventListener("input", () => applyTemplateList(tplSearch.value));
+    tplSelect.addEventListener("change", () => {
+      const item = filteredTemplates[Number(tplSelect.value)];
+      if (item) {
+        editor.value = item.code;
+        updateLineNums();
+        codeOutput.textContent = `// Ready: ${item.title}`;
+      }
+    });
+    editor.addEventListener("input", updateLineNums);
 
     document.getElementById("copy-code").addEventListener("click", () => {
       navigator.clipboard?.writeText(editor.value);
       logTerm("Code copied to clipboard.", "t-ok");
+    });
+    document.getElementById("clear-output").addEventListener("click", () => {
+      codeOutput.textContent = "";
     });
 
     const termLog = document.getElementById("term-log");
     const termInput = document.getElementById("term-input");
     const cmdHistory = [];
     let histIdx = -1;
-    const allCmds = ["help", "neofetch", "whoami", "ls", "cat architecture.yml", "stack", "roadmap", "rank", "bench", "theme", "ask", "clear"];
+    const allCmds = ["help", "neofetch", "templates", "run", "stack", "roadmap", "rank", "bench", "theme", "ask", "clear"];
 
     function logTerm(text, cls = "") {
       const line = document.createElement("div");
@@ -577,7 +733,17 @@ next_phase:
       termLog.scrollTop = termLog.scrollHeight;
     }
 
-    logTerm("[3d-lab] Boot complete. Type 'help' or click any quick button above.", "t-acc");
+    function runActiveTemplate() {
+      const item = filteredTemplates[Number(tplSelect.value)];
+      const out = item ? item.output : `[ok] ${activeLang} executed`;
+      codeOutput.textContent = out;
+      logTerm(`$ run --lang=${activeLang} (${item ? item.title : "custom"})`, "t-acc");
+      logTerm(`[STDOUT] ${out}`, "t-ok");
+    }
+
+    document.getElementById("run-code").addEventListener("click", runActiveTemplate);
+    applyTemplateList("");
+    logTerm("[3d-lab] Ready. 45 templates per language (Python, PHP, Go). Type 'help'.", "t-acc");
 
     async function askWorkerAI(promptText) {
       const res = await fetch(AI_WORKER_URL, {
@@ -600,27 +766,20 @@ next_phase:
       const lower = cmdStr.toLowerCase();
       if (lower === "clear") { termLog.innerHTML = ""; return; }
       if (lower === "help") {
-        logTerm("Available: help | neofetch | whoami | ls | cat architecture.yml | stack | roadmap | rank | bench | theme <dark|light> | ask <question> | clear");
+        logTerm("Commands: help | neofetch | templates | run | stack | roadmap | rank | bench | theme <dark|light> | ask <q> | clear");
         return;
       }
-      if (lower === "whoami") {
-        logTerm("Welcome! Share your name & interests in the AI chat below to collaborate.");
+      if (lower === "templates") {
+        logTerm(`Python: ${(fallbackBank.python||[]).length} | PHP: ${(fallbackBank.php||[]).length} | Go: ${(fallbackBank.go||[]).length}`, "t-ok");
         return;
       }
+      if (lower === "run") { runActiveTemplate(); return; }
       if (lower === "neofetch") {
-        logTerm("OS: Cloud Native Linux  |  Shell: lab-cli v3.0\nAI: Python, ML, DL, TensorFlow, CV\nBackend: PHP, OOP, MVC, Laravel\nNext: RabbitMQ, Kafka, FastAPI, Go", "t-ok");
-        return;
-      }
-      if (lower === "ls") {
-        logTerm("architecture.yml   docker-compose.yml   k8s/   models/   services/   README.md");
-        return;
-      }
-      if (lower === "cat architecture.yml") {
-        logTerm("active: [Python, TF, CV, PHP, Laravel, Linux, Docker, K8s]\nnext:   [RabbitMQ, Kafka, Microservices, FastAPI, Go]");
+        logTerm("OS: Cloud Native Linux | AI: Python, TF, CV | Backend: PHP, Laravel | Next: Kafka, FastAPI, Go", "t-ok");
         return;
       }
       if (lower === "stack") {
-        logTerm("Python · TensorFlow · CV · PHP · Laravel · Linux · Docker · K8s · (Next: Kafka, FastAPI, Go)");
+        logTerm("Python · TensorFlow · CV · PHP · OOP · MVC · Laravel · Livewire · Linux · Docker · K8s · Kafka · FastAPI · Go");
         return;
       }
       if (lower === "roadmap") {
@@ -628,11 +787,11 @@ next_phase:
         return;
       }
       if (lower === "rank") {
-        logTerm("AI/CV: 82% | Laravel: 86% | Linux/Docker/K8s: 74% | Kafka/FastAPI/Go: 45%");
+        logTerm("AI/CV: 84% | Laravel: 88% | Linux/Docker/K8s: 76% | Kafka/FastAPI/Go: 48%");
         return;
       }
       if (lower === "bench") {
-        logTerm("Simulated throughput: 18,420 req/s | p95 latency: 14ms | status: HEALTHY", "t-ok");
+        logTerm("Throughput: 18,420 req/s | p95: 14ms | status: HEALTHY", "t-ok");
         return;
       }
       if (lower.startsWith("theme ")) {
@@ -643,14 +802,12 @@ next_phase:
           document.getElementById("theme-label").textContent = mode === "dark" ? "Dark" : "Light";
           sync3DColors();
           logTerm(`Theme switched to ${mode}.`, "t-ok");
-        } else {
-          logTerm("Usage: theme dark | theme light", "t-err");
-        }
+        } else logTerm("Usage: theme dark | theme light", "t-err");
         return;
       }
       if (lower.startsWith("ask ")) {
         const q = cmdStr.slice(4).trim();
-        logTerm("[AI] Sending prompt to Cloudflare Worker...", "t-acc");
+        logTerm("[AI] Querying Cloudflare Worker...", "t-acc");
         try {
           const reply = await askWorkerAI(q);
           logTerm(`[AI] ${reply}`, "t-ok");
@@ -662,52 +819,77 @@ next_phase:
       logTerm(`Command not found: ${cmdStr}. Type 'help'.`, "t-err");
     }
 
-    document.getElementById("run-code").addEventListener("click", () => {
-      const count = editor.value.split("\n").length;
-      logTerm(`$ run --lang=${activeLang} (${count} lines)`, "t-acc");
-      logTerm(`[ok] Simulated build & check passed for ${activeLang}.`, "t-ok");
-    });
-
     document.getElementById("clear-term").addEventListener("click", () => { termLog.innerHTML = ""; });
-    document.querySelectorAll(".q-btn").forEach((b) => {
-      b.addEventListener("click", () => execCommand(b.dataset.cmd));
-    });
+    document.querySelectorAll(".q-btn").forEach((b) => b.addEventListener("click", () => execCommand(b.dataset.cmd)));
 
     termInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        const val = termInput.value;
-        termInput.value = "";
-        execCommand(val);
-      } else if (e.key === "ArrowUp" && cmdHistory.length) {
+      if (e.key === "Enter") { const v = termInput.value; termInput.value = ""; execCommand(v); }
+      else if (e.key === "ArrowUp" && cmdHistory.length) { e.preventDefault(); histIdx = Math.max(0, histIdx - 1); termInput.value = cmdHistory[histIdx] || ""; }
+      else if (e.key === "ArrowDown" && cmdHistory.length) { e.preventDefault(); histIdx = Math.min(cmdHistory.length, histIdx + 1); termInput.value = cmdHistory[histIdx] || ""; }
+      else if (e.key === "Tab") {
         e.preventDefault();
-        histIdx = Math.max(0, histIdx - 1);
-        termInput.value = cmdHistory[histIdx] || "";
-      } else if (e.key === "ArrowDown" && cmdHistory.length) {
-        e.preventDefault();
-        histIdx = Math.min(cmdHistory.length, histIdx + 1);
-        termInput.value = cmdHistory[histIdx] || "";
-      } else if (e.key === "Tab") {
-        e.preventDefault();
-        const prefix = termInput.value.trim().toLowerCase();
-        const match = allCmds.find((c) => c.startsWith(prefix));
-        if (match) termInput.value = match;
+        const p = termInput.value.trim().toLowerCase();
+        const m = allCmds.find((c) => c.startsWith(p));
+        if (m) termInput.value = m;
       }
     });
 
+    // Cluster simulator
+    const rngNodes = document.getElementById("rng-nodes");
+    const rngRps = document.getElementById("rng-rps");
+    function updateSim() {
+      const nodes = Number(rngNodes.value);
+      const rps = Number(rngRps.value);
+      document.getElementById("lbl-nodes").textContent = nodes;
+      document.getElementById("lbl-rps").textContent = rps;
+      const load = (rps * 1000) / (nodes * 5200);
+      const cpu = Math.min(99, Math.max(8, Math.round(load * 58)));
+      const lat = Math.min(240, Math.max(5, Math.round(8 + load * 26)));
+      const okEl = document.getElementById("kpi-ok");
+      document.getElementById("kpi-cpu").textContent = `${cpu}%`;
+      document.getElementById("kpi-lat").textContent = `${lat}ms`;
+      if (cpu > 85) { okEl.textContent = "WARN"; okEl.style.color = "var(--warn)"; }
+      else { okEl.textContent = "OK"; okEl.style.color = "var(--ok)"; }
+    }
+    rngNodes.addEventListener("input", updateSim);
+    rngRps.addEventListener("input", updateSim);
+    updateSim();
+    document.getElementById("btn-sim-log").addEventListener("click", () => {
+      logTerm(`[sim] nodes=${rngNodes.value} rps=${rngRps.value}k cpu=${document.getElementById("kpi-cpu").textContent} p95=${document.getElementById("kpi-lat").textContent}`, "t-warn");
+    });
+
+    // Karban local todos
+    const todoList = document.getElementById("todo-list");
+    let todos = JSON.parse(localStorage.getItem("mc_karban_todos") || '[{"text":"بررسی ۴۵ قالب Python/PHP/Go","done":false},{"text":"تست پاسخ دستیار AI","done":false}]');
+    function renderTodos() {
+      todoList.innerHTML = "";
+      todos.forEach((t, i) => {
+        const liEl = document.createElement("li");
+        liEl.className = `todo-item ${t.done ? "done" : ""}`;
+        liEl.innerHTML = `<span>${t.text}</span><div style="display:flex;gap:0.35rem;"><button class="chip-btn" data-toggle="${i}">✓</button><button class="chip-btn" data-del="${i}">✕</button></div>`;
+        todoList.appendChild(liEl);
+      });
+      localStorage.setItem("mc_karban_todos", JSON.stringify(todos));
+    }
+    renderTodos();
+    document.getElementById("todo-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("todo-input");
+      if (!inp.value.trim()) return;
+      todos.unshift({ text: inp.value.trim(), done: false });
+      inp.value = "";
+      renderTodos();
+    });
+    todoList.addEventListener("click", (e) => {
+      const tg = e.target.dataset.toggle;
+      const dl = e.target.dataset.del;
+      if (tg !== undefined) { todos[Number(tg)].done = !todos[Number(tg)].done; renderTodos(); }
+      if (dl !== undefined) { todos.splice(Number(dl), 1); renderTodos(); }
+    });
+
+    // AI Chat
     const aiMsgs = document.getElementById("ai-msgs");
     let chatHistory = JSON.parse(localStorage.getItem("mc_ai_history") || "[]");
-
-    function renderChat() {
-      aiMsgs.innerHTML = "";
-      if (!chatHistory.length) {
-        addMsgEl(
-          "bot",
-          "سلام کاربر عزیز! خوش اومدی. اسمت چیه و به چه حوزه‌ای علاقه داری؟ اگر دوست داشته باشی می‌تونیم با هم همکاری کنیم."
-        );
-        return;
-      }
-      chatHistory.forEach((m) => addMsgEl(m.role === "user" ? "user" : "bot", m.text));
-    }
     function addMsgEl(kind, text) {
       const div = document.createElement("div");
       div.className = `msg ${kind}`;
@@ -715,6 +897,14 @@ next_phase:
       aiMsgs.appendChild(div);
       aiMsgs.scrollTop = aiMsgs.scrollHeight;
       return div;
+    }
+    function renderChat() {
+      aiMsgs.innerHTML = "";
+      if (!chatHistory.length) {
+        addMsgEl("bot", "مدل هوش مصنوعی مهرسام آماده است.\nسلام کاربر! اسمت چیه و به چه حوزه‌ای علاقه داری؟ می‌توانیم با هم همکاری کنیم.");
+        return;
+      }
+      chatHistory.forEach((m) => addMsgEl(m.role === "user" ? "user" : "bot", m.text));
     }
     renderChat();
 
@@ -733,7 +923,6 @@ next_phase:
         pending.textContent = `خطا در ارتباط با Worker: ${err.message}`;
       }
     }
-
     document.getElementById("ai-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const inp = document.getElementById("ai-input");
@@ -741,15 +930,42 @@ next_phase:
       inp.value = "";
       sendAiMessage(val);
     });
-    document.querySelectorAll(".ai-quick").forEach((b) => {
-      b.addEventListener("click", () => sendAiMessage(b.dataset.q));
-    });
+    document.querySelectorAll(".ai-quick").forEach((b) => b.addEventListener("click", () => sendAiMessage(b.dataset.q)));
     document.getElementById("ai-clear-chat").addEventListener("click", () => {
       chatHistory = [];
       localStorage.removeItem("mc_ai_history");
       renderChat();
     });
 
+    // Command Palette (Ctrl + K)
+    const palette = document.getElementById("cmd-palette");
+    const cmdSearch = document.getElementById("cmd-search");
+    const cmdResults = document.getElementById("cmd-results");
+    const paletteActions = [
+      { label: "رفتن به کد و خروجی", key: "#arena", fn: () => (location.hash = "#arena") },
+      { label: "رفتن به دستیار AI", key: "#assistant", fn: () => (location.hash = "#assistant") },
+      { label: "تغییر تم Dark / Light", key: "Theme", fn: () => document.getElementById("theme-toggle").click() },
+      { label: "اجرای قالب انتخاب‌شده", key: "Run", fn: runActiveTemplate },
+      { label: "پاک کردن تاریخچه چت", key: "Reset", fn: () => document.getElementById("ai-clear-chat").click() }
+    ];
+    function openPalette() { palette.classList.add("open"); cmdSearch.value = ""; renderPalette(""); setTimeout(() => cmdSearch.focus(), 20); }
+    function closePalette() { palette.classList.remove("open"); }
+    function renderPalette(q) {
+      const list = paletteActions.filter((a) => a.label.includes(q) || a.key.toLowerCase().includes(q.toLowerCase()));
+      cmdResults.innerHTML = list.map((a, i) => `<button class="cmd-item" data-idx="${i}"><span>${a.label}</span><span class="mono">${a.key}</span></button>`).join("");
+      cmdResults.querySelectorAll(".cmd-item").forEach((btn, i) => {
+        btn.addEventListener("click", () => { list[i].fn(); closePalette(); });
+      });
+    }
+    document.getElementById("open-palette").addEventListener("click", openPalette);
+    cmdSearch.addEventListener("input", () => renderPalette(cmdSearch.value));
+    palette.addEventListener("click", (e) => { if (e.target === palette) closePalette(); });
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette.classList.contains("open") ? closePalette() : openPalette(); }
+      if (e.key === "Escape") closePalette();
+    });
+
+    // Three.js 3D Scene
     const canvas = document.getElementById("bg-3d");
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 1000);
@@ -773,8 +989,8 @@ next_phase:
     ringMesh.position.copy(coreMesh.position);
     scene.add(ringMesh);
 
-    const pCount = 900, pos = new Float32Array(pCount * 3);
-    for (let i = 0; i < pCount * 3; i++) pos[i] = (Math.random() - 0.5) * 65;
+    const pCount = 1100, pos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount * 3; i++) pos[i] = (Math.random() - 0.5) * 68;
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     const pMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.16, transparent: true, opacity: 0.65 });
