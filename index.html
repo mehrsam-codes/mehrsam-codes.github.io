@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mehrsam Codes | 3D AI &amp; Core Lab</title>
-  <meta name="description" content="3D interactive portfolio — Python (Pyodide), PHP, Laravel, Go, ML, TensorFlow, Computer Vision, Kafka, RabbitMQ & FastAPI." />
+  <title>Mehrsam Codes | Backend & AI Engineering</title>
+  <meta name="description" content="Mehrsam Codes — Backend engineering, Python, AI, PHP, Laravel, Docker, Kubernetes and software projects." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,10 +160,11 @@
 
     .filter-row { display: flex; justify-content: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
-    .tech-photo-card { padding: 0; display: flex; flex-direction: column; }
-    .tech-photo-card img { width: 100%; height: 144px; object-fit: cover; transition: transform 0.5s ease; }
-    .tech-photo-card:hover img { transform: scale(1.08); }
-    .tech-photo-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.38rem; }
+    .tech-photo-card { padding: 1.1rem; display: flex; flex-direction: column; min-height: 190px; justify-content: space-between; }
+    .skill-icon-stage { min-height: 100px; display: grid; place-items: center; border-radius: 15px; background: radial-gradient(circle at 50% 45%, var(--accent-glow), transparent 68%); border: 1px solid var(--border); }
+    .skill-icon-stage img { width: min(76%, 190px); height: 76px; object-fit: contain; image-rendering: auto; transition: transform .25s ease, filter .25s ease; }
+    .tech-photo-card:hover .skill-icon-stage img { transform: translateY(-4px) scale(1.06); filter: drop-shadow(0 8px 16px var(--accent-glow)); }
+    .tech-photo-body { padding: .85rem .1rem .1rem; display: flex; flex-direction: column; gap: .38rem; }
     .tag { font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(56,189,248,0.14); color: var(--accent); font-weight: 700; width: fit-content; }
 
     .arena { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.3rem; }
@@ -250,14 +251,6 @@
       color: var(--text); font-family: var(--font-mono); font-size: 0.84rem;
     }
 
-    .sim-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.3rem; align-items: start; }
-    .slider-row { margin-bottom: 1rem; }
-    .slider-row label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.35rem; }
-    input[type="range"] { width: 100%; accent-color: var(--accent); }
-    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1rem; }
-    .kpi { padding: 0.85rem; border-radius: 14px; border: 1px solid var(--border); background: rgba(148,163,184,0.06); text-align: center; }
-    .kpi strong { display: block; font-size: 1.25rem; color: var(--accent); }
-
     .challenge-box { padding: 0.95rem; border-radius: 14px; border: 1px solid var(--border); background: rgba(148,163,184,0.05); margin-top: 0.7rem; }
 
     .ai-section-box {
@@ -298,7 +291,7 @@
     @media (max-width:600px) { .ai-code-card pre { max-height:280px; font-size:.76rem; } .msg { max-width:96%; } }
 
     .msg.user { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #050811; align-self: flex-start; font-weight: 600; }
-    .msg.bot  { background: rgba(148,163,184,0.14); color: var(--text); align-self: flex-end; border: 1px solid var(--border); }
+    .msg.chat-error { border-color:var(--err); color:var(--err); }\n    .msg.bot  { background: rgba(148,163,184,0.14); color: var(--text); align-self: flex-end; border: 1px solid var(--border); }
     .ai-form { display: flex; border-top: 1px solid var(--border); }
     .ai-form input { flex: 1; padding: 0.92rem 1.1rem; border: none; outline: none; background: transparent; color: var(--text); font-family: inherit; font-size: 0.92rem; }
     .ai-form button { padding: 0 1.35rem; border: none; background: var(--accent); color: #050811; font-weight: 800; cursor: pointer; font-family: inherit; }
@@ -332,7 +325,7 @@
     .reveal { opacity: 0; transform: translateY(26px); transition: 0.65s cubic-bezier(0.2,0.8,0.2,1); }
     .reveal.show { opacity: 1; transform: none; }
 
-    @media (max-width: 980px) { .hero-grid, .arena, .sim-grid { grid-template-columns: 1fr; } nav ul { display: none; } }
+    @media (max-width: 980px) { .hero-grid, .arena, .challenge-layout { grid-template-columns: 1fr; } nav ul { display: none; } }
     .ai-chat-empty {
       margin: 18px auto;
       padding: 14px 18px;
@@ -344,7 +337,52 @@
       border-radius: 14px;
       background: rgba(148,163,184,.04);
     }
-  </style>
+
+    /* Refined portfolio layer */
+    .hero { position: relative; }
+    .hero::before { content:""; position:absolute; width: min(62vw,720px); height:min(62vw,720px); right:-18%; top:12%; border-radius:50%; background:radial-gradient(circle, var(--accent-glow), transparent 68%); filter:blur(22px); pointer-events:none; opacity:.55; }
+    .tilt-card, .panel, .ai-section-box { transition:border-color .25s ease, box-shadow .25s ease; }
+    .tilt-card:hover, .panel:hover { border-color:color-mix(in srgb, var(--accent) 48%, var(--border)); box-shadow:0 24px 60px rgba(0,0,0,.25), 0 0 28px var(--accent-glow); }
+    .challenge-layout { display:grid; grid-template-columns:1.2fr .8fr; gap:1.2rem; align-items:stretch; }
+    .challenge-actions { margin-top:.85rem; display:flex; gap:.55rem; flex-wrap:wrap; align-items:center; }
+    .challenge-note { display:flex; align-items:center; }
+    .challenge-note p { color:var(--muted); margin:.5rem 0 1rem; }
+    .ai-form { gap:.6rem; padding:.55rem; align-items:center; }
+    .ai-form input { min-width:0; }
+    .ai-form button { min-height:44px; border-radius:12px; padding:0 1.35rem; transition:opacity .2s, transform .2s; }
+    .ai-form button:hover { transform:translateY(-1px); }
+    .ai-form button:disabled, .ai-quick:disabled { opacity:.5; cursor:not-allowed; }
+    .ai-header-actions { display:flex; align-items:center; gap:.5rem; }
+    .ai-msgs { scroll-behavior:smooth; }
+    .msg { overflow-wrap:anywhere; }
+    .msg.bot { max-width:min(92%, 820px); }
+    .msg.user { max-width:min(88%, 700px); }
+    .brand:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .mobile-nav-toggle { display:none; }
+    @media (max-width:980px) {
+      .mobile-nav-toggle { display:inline-flex; }
+      header nav { display:none; position:absolute; top:calc(100% + 8px); inset-inline:1rem; padding:.85rem; border:1px solid var(--border); border-radius:16px; background:var(--surface-strong); box-shadow:0 18px 45px rgba(0,0,0,.3); }
+      header nav.mobile-open { display:block; }
+      header nav ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3rem; }
+      header nav a { display:block; padding:.55rem .7rem; border-radius:9px; }
+      header nav a:hover { background:rgba(148,163,184,.08); }
+      .controls { margin-inline-start:auto; }
+    }
+    @media (max-width:600px) {
+      .container { padding-inline:1rem; }
+      .hero { min-height:auto; padding-top:8.5rem; }
+      .hero h1 { font-size:clamp(2rem,10vw,3rem); }
+      .controls { gap:.25rem; }
+      .controls .accent-btn { display:none; }
+      .ai-prompts { padding:.65rem; }
+      .ai-msgs { min-height:220px; padding:.8rem; }
+      .ai-form { flex-direction:row; }
+      .ai-form button { padding-inline:.9rem; }
+      .challenge-actions { align-items:stretch; }
+      .challenge-actions > * { flex:1; }
+      .msg.bot, .msg.user { max-width:100%; }
+    }
+\n  </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
 </head>
 <body>
@@ -360,13 +398,14 @@
           <li><a href="#rank">پیشرفت</a></li>
           <li><a href="#gallery">تکنولوژی‌ها</a></li>
           <li><a href="#arena">هسته کد و خروجی</a></li>
-          <li><a href="#sim">شبیه‌ساز و چالش</a></li>
+          <li><a href="#challenges">چالش کدنویسی</a></li>
           <li><a href="#assistant">دستیار AI</a></li>
           <li><a href="#roadmap">نقشه راه</a></li>
         </ul>
       </nav>
 
       <div class="controls">
+        <button class="chip-btn mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false"><i data-lucide="menu"></i></button>
         <button class="chip-btn" id="open-palette" title="Ctrl + K"><i data-lucide="command" style="width:14px;height:14px;"></i><span class="mono">Ctrl+K</span></button>
         <button class="chip-btn" id="theme-toggle"><i data-lucide="sun-moon" style="width:15px;height:15px;"></i><span id="theme-label">Dark</span></button>
         <button class="chip-btn accent-btn" data-accent="cyan" title="آبی"><span class="swatch" style="background:#38bdf8"></span></button>
@@ -380,8 +419,8 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="reveal">
-        <span class="pill-tag"><i data-lucide="cpu" style="width:14px;height:14px;"></i>Pyodide Python · PHP &amp; Go Core · 135 Templates</span>
-        <h1>فضای <span class="grad">سه‌بعدی اجرای کد، هوش مصنوعی و بک‌اند</span></h1>
+        <span class="pill-tag"><i data-lucide="cpu" style="width:14px;height:14px;"></i>Python · PHP · Go · Backend &amp; AI Engineering</span>
+        <h1>فضای <span class="grad">مهندسی بک‌اند، هوش مصنوعی و توسعه نرم‌افزار</span></h1>
         <div class="typed-line ltr" id="typed"></div>
         <p>
           تمرکز فعلی روی <strong>Python (ML, DL, TensorFlow, Computer Vision)</strong> و <strong>PHP &amp; Laravel (OOP, MVC)</strong>؛ و در ادامه <strong>RabbitMQ, Kafka, FastAPI</strong> و <strong>Go</strong>.
@@ -447,7 +486,7 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
     <div class="container">
       <div class="sec-head reveal">
         <h2>محیط کدنویسی، هسته Python/PHP/Go و خروجی زنده</h2>
-        <p>کد پایتون با <strong>Pyodide</strong> واقعی اجرا می‌شود و PHP/Go با هسته داخلی + ۴۵ قالب آماده هر زبان ارزیابی می‌شوند.</p>
+        <p>کد پایتون با <strong>Pyodide</strong> واقعی اجرا می‌شود و برای PHP و Go قالب‌های آموزشی و ارزیابی خروجی در دسترس هستند؛ اجرای واقعی Python با Pyodide انجام می‌شود.</p>
       </div>
       <div class="arena reveal">
         <div class="panel">
@@ -515,46 +554,33 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
     </div>
   </section>
 
-  <section id="sim">
+  <section id="challenges">
     <div class="container">
       <div class="sec-head reveal">
-        <h2>شبیه‌ساز هسته زبان‌ها و چالش کدنویسی</h2>
-        <p>تنظیم تعداد Worker Threadها برای Python/PHP/Go و تولید چالش تمرینی فوری.</p>
+        <h2>چالش‌های کدنویسی</h2>
+        <p>تمرین کوتاه متناسب با زبان انتخاب‌شده؛ کد در محیط هسته بارگذاری و خروجی آن بررسی می‌شود.</p>
       </div>
-      <div class="sim-grid">
-        <div class="tilt-card reveal">
+      <div class="challenge-layout">
+        <div class="tilt-card reveal challenge-feature">
           <div class="tilt-inner">
-            <h3 style="margin-bottom:0.9rem;">شبیه‌ساز Worker Pool هسته‌ها</h3>
-            <div class="slider-row">
-              <label><span>تعداد Threadها (Workers)</span><span class="mono" id="lbl-workers">4</span></label>
-              <input type="range" id="rng-workers" min="1" max="16" value="4" />
-            </div>
-            <div class="slider-row">
-              <label><span>صف پردازش (Jobs/s)</span><span class="mono" id="lbl-jobs">24</span></label>
-              <input type="range" id="rng-jobs" min="2" max="120" value="24" />
-            </div>
-            <button class="btn btn-ghost" id="btn-sim-log">ارسال گزارش هسته به ترمینال</button>
-            <div class="kpi-row">
-              <div class="kpi"><small style="color:var(--muted);">Queue Delay</small><strong class="mono" id="kpi-lat">12ms</strong></div>
-              <div class="kpi"><small style="color:var(--muted);">Core Load</small><strong class="mono" id="kpi-cpu">38%</strong></div>
-              <div class="kpi"><small style="color:var(--muted);">Status</small><strong class="mono" id="kpi-ok" style="color:var(--ok);">READY</strong></div>
+            <span class="tag">PRACTICE MODE</span>
+            <h3 style="margin-top:.65rem">یک تمرین، یک قدم جلوتر</h3>
+            <p style="color:var(--muted);margin:.45rem 0 1rem">زبان را در محیط کدنویسی انتخاب کن، سپس چالش جدید بساز و پاسخ را بررسی کن.</p>
+            <div class="challenge-box">
+              <div id="challenge-text">برای دریافت تمرین، روی «چالش جدید» کلیک کن.</div>
+              <div class="challenge-actions">
+                <button class="btn btn-primary" id="btn-challenge" type="button">چالش جدید</button>
+                <button class="chip-btn" id="btn-check-challenge" type="button">بررسی پاسخ</button>
+                <span class="mono" id="challenge-status">idle</span>
+              </div>
             </div>
           </div>
         </div>
-
-        <div class="tilt-card reveal">
+        <div class="tilt-card reveal challenge-note">
           <div class="tilt-inner">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-              <h3>چالش سریع کدنویسی</h3>
-              <button class="btn btn-primary" id="btn-challenge" style="padding:0.48rem 0.9rem;font-size:0.8rem;">چالش جدید</button>
-            </div>
-            <div class="challenge-box">
-              <div id="challenge-text" style="font-size:0.92rem;color:var(--text);">روی «چالش جدید» کلیک کن تا یک تمرین برای زبان فعلی در ادیتور بارگذاری شود.</div>
-              <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
-                <button class="chip-btn" id="btn-check-challenge">بررسی خروجی چالش</button>
-                <span class="mono" id="challenge-status" style="font-size:0.78rem;color:var(--accent);">idle</span>
-              </div>
-            </div>
+            <h3>تمرین واقعی‌تر</h3>
+            <p>تمرین را در ادیتور اصلی اجرا کن. خروجی برنامه مبنای بررسی چالش است؛ شبیه‌ساز ساختگی Worker یا Node در این صفحه وجود ندارد.</p>
+            <a class="btn btn-ghost" href="#arena">رفتن به محیط کدنویسی</a>
           </div>
         </div>
       </div>
@@ -565,7 +591,7 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
     <div class="container">
       <div class="sec-head reveal">
         <h2>دستیار هوش مصنوعی زنده</h2>
-        <p>متصل به Cloudflare Workers AI. مخاطب «کاربر» است و برای همکاری لینک تماس و شماره مستقیم ارائه می‌شود.</p>
+        <p>متصل به Cloudflare Workers AI. مخاطب «کاربر» است و برای همکاری، لینک صفحه تماس در دسترس قرار می‌گیرد.</p>
       </div>
 
       <div class="ai-section-box reveal">
@@ -575,14 +601,14 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
             <strong>AI Assistant</strong>
             <span class="mono" style="font-size:0.72rem;color:var(--muted);">Cloudflare Workers AI</span>
           </div>
-          <button class="chip-btn" id="ai-clear-chat">پاک کردن گفتگو</button>
+          <button class="chip-btn" id="ai-clear-chat" type="button">پاک کردن گفتگو</button>
         </div>
 
         <div class="ai-prompts">
-          <button class="chip-btn ai-quick" data-q="سلام">سلام</button>
-          <button class="chip-btn ai-quick" data-q="مهرسام میرشکار کیه؟">معرفی مهرسام</button>
-          <button class="chip-btn ai-quick" data-q="ریاضی چیه؟">ریاضی چیه؟</button>
-          <button class="chip-btn ai-quick" data-q="دوست دارم با شما همکاری کنم">همکاری</button>
+          <button type="button" class="chip-btn ai-quick" data-q="سلام">سلام</button>
+          <button type="button" class="chip-btn ai-quick" data-q="مهرسام میرشکار کیه؟">معرفی مهرسام</button>
+          <button type="button" class="chip-btn ai-quick" data-q="ریاضی چیه؟">ریاضی چیه؟</button>
+          <button type="button" class="chip-btn ai-quick" data-q="دوست دارم با شما همکاری کنم">همکاری</button>
         </div>
 
         <div class="ai-msgs" id="ai-msgs"></div>
@@ -630,11 +656,12 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
     const AI_WORKER_URL = "https://mehrsam-ai-worker.mehrsamdevelop.workers.dev";
     const CONTACT_URL = "https://mehrsammirshekar.ir/%d8%aa%d9%85%d8%a7%d8%b3-%d8%a8%d8%a7-%d9%85%d9%86/";
     const PHONE_NUMBER = "09961885896";
-    lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
 
     const htmlEl = document.documentElement;
-    const savedTheme = localStorage.getItem("mc_theme") || "dark";
-    const savedAccent = localStorage.getItem("mc_accent") || "cyan";
+    const readPreference = (key, fallback) => { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } };
+    const savedTheme = readPreference("mc_theme", "dark");
+    const savedAccent = readPreference("mc_accent", "cyan");
     htmlEl.dataset.theme = savedTheme;
     htmlEl.dataset.accent = savedAccent;
     document.getElementById("theme-label").textContent = savedTheme === "dark" ? "Dark" : "Light";
@@ -642,19 +669,31 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
     document.getElementById("theme-toggle").addEventListener("click", () => {
       const next = htmlEl.dataset.theme === "dark" ? "light" : "dark";
       htmlEl.dataset.theme = next;
-      localStorage.setItem("mc_theme", next);
+      try { localStorage.setItem("mc_theme", next); } catch {}
       document.getElementById("theme-label").textContent = next === "dark" ? "Dark" : "Light";
       sync3DColors();
     });
     document.querySelectorAll(".accent-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         htmlEl.dataset.accent = btn.dataset.accent;
-        localStorage.setItem("mc_accent", btn.dataset.accent);
+        try { localStorage.setItem("mc_accent", btn.dataset.accent); } catch {}
         sync3DColors();
       });
     });
 
     const header = document.getElementById("header");
+    const mobileNavToggle = document.getElementById("mobile-nav-toggle");
+    const primaryNav = document.querySelector("header nav");
+    mobileNavToggle?.addEventListener("click", () => {
+      const opened = primaryNav.classList.toggle("mobile-open");
+      mobileNavToggle.setAttribute("aria-expanded", String(opened));
+      mobileNavToggle.innerHTML = `<i data-lucide="${opened ? "x" : "menu"}"></i>`;
+      if (window.lucide) lucide.createIcons();
+    });
+    primaryNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      primaryNav.classList.remove("mobile-open");
+      mobileNavToggle?.setAttribute("aria-expanded", "false");
+    }));
     const prog = document.getElementById("scroll-progress");
     window.addEventListener("scroll", () => {
       header.classList.toggle("scrolled", window.scrollY > 30);
@@ -683,44 +722,83 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
     const techItems = [
-      { name: "Python & TensorFlow", tag: "AI / DL", cat: "ai", img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=75" },
-      { name: "Computer Vision", tag: "Vision", cat: "ai", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=75" },
-      { name: "PHP & Laravel", tag: "MVC / OOP", cat: "backend", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75" },
-      { name: "FastAPI", tag: "AI Serving", cat: "backend", img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=75" },
-      { name: "Go (Golang)", tag: "Distributed", cat: "stream", img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=700&q=75" },
-      { name: "Kafka & RabbitMQ", tag: "Streaming", cat: "stream", img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=75" }
+      { name: "Python", tag: "AI / Backend", cat: "ai", icon: "python", description: "زبان اصلی توسعه و پردازش داده" },
+      { name: "TensorFlow", tag: "Deep Learning", cat: "ai", icon: "tensorflow", description: "ساخت و آموزش شبکه‌های عصبی" },
+      { name: "OpenCV", tag: "Computer Vision", cat: "ai", icon: "opencv", description: "پردازش تصویر و بینایی ماشین" },
+      { name: "PHP", tag: "Backend", cat: "backend", icon: "php", description: "توسعه بک‌اند و برنامه‌های وب" },
+      { name: "Laravel", tag: "MVC Framework", cat: "backend", icon: "laravel", description: "ساختارمند کردن پروژه‌های PHP" },
+      { name: "FastAPI", tag: "AI Serving", cat: "backend", icon: "fastapi", description: "ساخت API برای سرویس‌های Python" },
+      { name: "Go", tag: "Systems", cat: "backend", icon: "go", description: "سرویس‌های سریع و مقیاس‌پذیر" },
+      { name: "Docker", tag: "Cloud Native", cat: "stream", icon: "docker", description: "بسته‌بندی و اجرای سرویس‌ها" },
+      { name: "Kubernetes", tag: "Orchestration", cat: "stream", icon: "kubernetes", description: "مدیریت و مقیاس‌دهی کانتینرها" },
+      { name: "Linux", tag: "Infrastructure", cat: "stream", icon: "linux", description: "محیط اصلی توسعه و زیرساخت" },
+      { name: "MySQL", tag: "Database", cat: "backend", icon: "mysql", description: "ذخیره‌سازی و مدیریت داده" },
+      { name: "Git", tag: "Version Control", cat: "backend", icon: "git", description: "مدیریت نسخه و همکاری تیمی" }
     ];
     const galleryEl = document.getElementById("tech-gallery");
+
     function bindTilt(card) {
-      card.addEventListener("mousemove", (e) => {
-        const r = card.getBoundingClientRect();
-        const x = e.clientX - r.left, y = e.clientY - r.top;
-        const rx = ((y / r.height) - 0.5) * -10, ry = ((x / r.width) - 0.5) * 10;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      card.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left, y = event.clientY - rect.top;
+        const rx = ((y / rect.height) - 0.5) * -5;
+        const ry = ((x / rect.width) - 0.5) * 5;
         card.style.setProperty("--gx", `${x}px`);
         card.style.setProperty("--gy", `${y}px`);
-        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.015,1.015,1.015)`;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
       });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)";
-      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
     }
+
     document.querySelectorAll(".tilt-card").forEach(bindTilt);
-    function renderGallery(cat = "all") {
-      galleryEl.innerHTML = "";
-      techItems.filter((t) => cat === "all" || t.cat === cat).forEach((item) => {
-        const card = document.createElement("div");
+
+    function renderGallery(category = "all") {
+      galleryEl.replaceChildren();
+      techItems.filter((item) => category === "all" || item.cat === category).forEach((item) => {
+        const card = document.createElement("article");
         card.className = "tilt-card tech-photo-card reveal show";
-        card.innerHTML = `<img src="${item.img}" alt="${item.name}" loading="lazy" /><div class="tech-photo-body tilt-inner"><span class="tag">${item.tag}</span><strong>${item.name}</strong></div>`;
+
+        const stage = document.createElement("div");
+        stage.className = "skill-icon-stage";
+        const icon = document.createElement("img");
+        icon.src = `https://skillicons.dev/icons?i=${encodeURIComponent(item.icon)}&theme=dark`;
+        icon.alt = `${item.name} icon`;
+        icon.loading = "lazy";
+        icon.decoding = "async";
+        icon.onerror = () => {
+          icon.remove();
+          const fallback = document.createElement("strong");
+          fallback.textContent = item.name;
+          fallback.style.color = "var(--accent)";
+          stage.appendChild(fallback);
+        };
+        stage.appendChild(icon);
+
+        const body = document.createElement("div");
+        body.className = "tech-photo-body";
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = item.tag;
+        const title = document.createElement("strong");
+        title.textContent = item.name;
+        const description = document.createElement("small");
+        description.style.color = "var(--muted)";
+        description.textContent = item.description;
+        body.append(tag, title, description);
+        card.append(stage, body);
         bindTilt(card);
         galleryEl.appendChild(card);
       });
     }
-    renderGallery("all");
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderGallery(btn.dataset.filter);
+
+    renderGallery();
+    document.querySelectorAll(".filter-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        renderGallery(button.dataset.filter);
       });
     });
 
@@ -934,18 +1012,7 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
 
     document.getElementById("run-code").addEventListener("click", runActiveTemplate);
     applyTemplateList("");
-    logTerm("[core-lab] Python (Pyodide) + PHP/Go Core ready. Type 'help'.", "t-acc");
-
-    async function askWorkerAI(promptText) {
-      const res = await fetch(AI_WORKER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: promptText, history: chatHistory.slice(-4) })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
-      return data.reply || "پاسخی دریافت نشد.";
-    }
+    logTerm("[core-lab] Python (Pyodide) + PHP/Go template evaluator ready. Type 'help'.", "t-acc");
 
     async function execCommand(raw) {
       const cmdStr = raw.trim();
@@ -954,9 +1021,9 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
       histIdx = cmdHistory.length;
       logTerm(`core@lab:~$ ${cmdStr}`, "t-acc");
       const lower = cmdStr.toLowerCase();
-      if (lower === "clear") { termLog.innerHTML = ""; return; }
+      if (lower === "clear") { termLog.replaceChildren(); return; }
       if (lower === "help") { logTerm("Commands: help | cores | templates | run | stack | ask <q> | clear"); return; }
-      if (lower === "cores") { logTerm("python: pyodide-wasm | php: eval-core | go: eval-core", "t-ok"); return; }
+      if (lower === "cores") { logTerm("python: Pyodide WebAssembly | PHP/Go: template-based evaluator", "t-ok"); return; }
       if (lower === "templates") { logTerm(`Python: ${(fallbackBank.python||[]).length} | PHP: ${(fallbackBank.php||[]).length} | Go: ${(fallbackBank.go||[]).length}`, "t-ok"); return; }
       if (lower === "run") { await runActiveTemplate(); return; }
       if (lower === "stack") { logTerm("Python · TensorFlow · CV · PHP · OOP · MVC · Laravel · RabbitMQ · Kafka · FastAPI · Go"); return; }
@@ -970,83 +1037,58 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
       logTerm(`Command not found: ${cmdStr}. Type 'help'.`, "t-err");
     }
 
-    document.getElementById("clear-term").addEventListener("click", () => { termLog.innerHTML = ""; });
-    document.querySelectorAll(".q-btn").forEach((b) => b.addEventListener("click", () => execCommand(b.dataset.cmd)));
-    termInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { const v = termInput.value; termInput.value = ""; execCommand(v); }
-      else if (e.key === "ArrowUp" && cmdHistory.length) { e.preventDefault(); histIdx = Math.max(0, histIdx - 1); termInput.value = cmdHistory[histIdx] || ""; }
-      else if (e.key === "ArrowDown" && cmdHistory.length) { e.preventDefault(); histIdx = Math.min(cmdHistory.length, histIdx + 1); termInput.value = cmdHistory[histIdx] || ""; }
-      else if (e.key === "Tab") { e.preventDefault(); const p = termInput.value.trim().toLowerCase(); const m = allCmds.find((c) => c.startsWith(p)); if (m) termInput.value = m; }
+    document.getElementById("clear-term").addEventListener("click", () => termLog.replaceChildren());
+    document.querySelectorAll(".q-btn").forEach((button) => button.addEventListener("click", () => execCommand(button.dataset.cmd)));
+    termInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") { const value = termInput.value; termInput.value = ""; execCommand(value); }
+      else if (event.key === "ArrowUp" && cmdHistory.length) { event.preventDefault(); histIdx = Math.max(0, histIdx - 1); termInput.value = cmdHistory[histIdx] || ""; }
+      else if (event.key === "ArrowDown" && cmdHistory.length) { event.preventDefault(); histIdx = Math.min(cmdHistory.length, histIdx + 1); termInput.value = cmdHistory[histIdx] || ""; }
+      else if (event.key === "Tab") { event.preventDefault(); const prefix = termInput.value.trim().toLowerCase(); const match = allCmds.find((command) => command.startsWith(prefix)); if (match) termInput.value = match; }
     });
 
-    // Worker pool simulator
-    const rngWorkers = document.getElementById("rng-workers");
-    const rngJobs = document.getElementById("rng-jobs");
-    function updateSim() {
-      const workers = Number(rngWorkers.value);
-      const jobs = Number(rngJobs.value);
-      document.getElementById("lbl-workers").textContent = workers;
-      document.getElementById("lbl-jobs").textContent = jobs;
-      const load = jobs / (workers * 18);
-      const cpu = Math.min(99, Math.max(6, Math.round(load * 55)));
-      const lat = Math.min(220, Math.max(4, Math.round(6 + load * 22)));
-      const okEl = document.getElementById("kpi-ok");
-      document.getElementById("kpi-cpu").textContent = `${cpu}%`;
-      document.getElementById("kpi-lat").textContent = `${lat}ms`;
-      if (cpu > 85) { okEl.textContent = "BUSY"; okEl.style.color = "var(--warn)"; }
-      else { okEl.textContent = "READY"; okEl.style.color = "var(--ok)"; }
-    }
-    rngWorkers.addEventListener("input", updateSim);
-    rngJobs.addEventListener("input", updateSim);
-    updateSim();
-    document.getElementById("btn-sim-log").addEventListener("click", () => {
-      logTerm(`[core-sim] workers=${rngWorkers.value} jobs=${rngJobs.value}/s load=${document.getElementById("kpi-cpu").textContent} delay=${document.getElementById("kpi-lat").textContent}`, "t-warn");
-    });
-
-    // Mini challenge
-    const challenges = {
-      python: { prompt: "تابعی بنویس که مجموع اعداد ۱ تا ۵ را برگرداند و چاپ کند.", expected: "15", starter: "def total():\n    return sum(range(1, 6))\nprint(total())" },
-      php:    { prompt: "متغیر $x = 12 را تعریف کن و مقدارش را echo کن.", expected: "12", starter: "<?php\n$x = 12;\necho $x;" },
-      go:     { prompt: "پیام core-ok را با println چاپ کن.", expected: "core-ok", starter: "package main\nfunc main(){ println(\"core-ok\") }" }
-    };
-    const chText = document.getElementById("challenge-text");
-    const chStatus = document.getElementById("challenge-status");
-    document.getElementById("btn-challenge").addEventListener("click", () => {
-      const ch = challenges[activeLang] || challenges.python;
-      chText.textContent = ch.prompt;
-      editor.value = ch.starter;
-      saveScratch();
-      updateLineNums();
-      chStatus.textContent = `expected: ${ch.expected}`;
-    });
-    document.getElementById("btn-check-challenge").addEventListener("click", async () => {
-      const ch = challenges[activeLang] || challenges.python;
-      const out = await runActiveTemplate();
-      if (String(out || "").includes(ch.expected)) {
-        chStatus.textContent = "PASSED ✓";
-        chStatus.style.color = "var(--ok)";
-      } else {
-        chStatus.textContent = `RETRY (expected ${ch.expected})`;
-        chStatus.style.color = "var(--warn)";
-      }
-    });
-
-    // AI Chat
+    // AI Chat: persistent history, request cancellation and safe rendering.
     const aiMsgs = document.getElementById("ai-msgs");
+    const aiForm = document.getElementById("ai-form");
+    const aiInput = document.getElementById("ai-input");
+    const aiSubmit = aiForm.querySelector('button[type="submit"], button:not([type])');
+    const clearChatButton = document.getElementById("ai-clear-chat");
     let chatHistory = [];
-    // Incremented whenever the user clears the chat so stale AI replies cannot restore it.
     let chatSessionVersion = 0;
+    let activeChatController = null;
+    let chatBusy = false;
+
     try {
       const stored = JSON.parse(localStorage.getItem("mc_ai_history") || "[]");
-      chatHistory = Array.isArray(stored) ? stored.filter((m) =>
-        m && (m.role === "user" || m.role === "assistant") && typeof m.text === "string"
-      ).slice(-20) : [];
-    } catch { chatHistory = []; }
+      chatHistory = Array.isArray(stored)
+        ? stored.filter((item) =>
+            item && (item.role === "user" || item.role === "assistant") &&
+            typeof item.text === "string" && item.text.trim()
+          ).slice(-20)
+        : [];
+    } catch {
+      chatHistory = [];
+    }
+
+    function persistChat() {
+      try {
+        localStorage.setItem("mc_ai_history", JSON.stringify(chatHistory.slice(-20)));
+      } catch (error) {
+        console.warn("Chat history could not be saved:", error);
+      }
+    }
+
+    function setChatBusy(busy) {
+      chatBusy = busy;
+      aiSubmit.disabled = busy;
+      aiSubmit.textContent = busy ? "در حال ارسال..." : "ارسال";
+      document.querySelectorAll(".ai-quick").forEach((button) => { button.disabled = busy; });
+      aiInput.setAttribute("aria-busy", String(busy));
+    }
 
     function escapeAiHtml(value) {
-      return String(value).replace(/[&<>"']/g, (ch) => ({
+      return String(value).replace(/[&<>"']/g, (character) => ({
         "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-      })[ch]);
+      })[character]);
     }
 
     function renderInlineMarkdown(value) {
@@ -1061,41 +1103,42 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
 
     function renderAiMarkdown(source) {
       const text = String(source || "").replace(/\r\n?/g, "\n");
-      const blocks = [];
-      const withoutFences = text.replace(/```([^\n`]*)\n([\s\S]*?)```/g, (_, language, code) => {
-        const index = blocks.length;
-        blocks.push({ language: (language || "code").trim().split(/\s+/)[0] || "code", code: code.replace(/\n$/, "") });
+      const codeBlocks = [];
+      const plain = text.replace(/```([^\n`]*)\n([\s\S]*?)```/g, (_, language, code) => {
+        const index = codeBlocks.length;
+        codeBlocks.push({
+          language: (language || "code").trim().split(/\s+/)[0] || "code",
+          code: code.replace(/\n$/, "")
+        });
         return `\n@@AI_CODE_BLOCK_${index}@@\n`;
       });
 
-      const lines = withoutFences.split("\n");
-      const out = [];
+      const output = [];
       let paragraph = [];
       let listType = null;
       const flushParagraph = () => {
         if (paragraph.length) {
-          out.push(`<p>${renderInlineMarkdown(paragraph.join(" "))}</p>`);
+          output.push(`<p>${renderInlineMarkdown(paragraph.join(" "))}</p>`);
           paragraph = [];
         }
       };
       const closeList = () => {
-        if (listType) { out.push(`</${listType}>`); listType = null; }
+        if (listType) { output.push(`</${listType}>`); listType = null; }
       };
 
-      for (const line of lines) {
+      for (const line of plain.split("\n")) {
         const marker = line.match(/^@@AI_CODE_BLOCK_(\d+)@@$/);
         if (marker) {
           flushParagraph(); closeList();
-          const b = blocks[Number(marker[1])];
-          const safeCode = escapeAiHtml(b.code);
-          const id = `ai-code-${Math.random().toString(36).slice(2, 10)}`;
-          const lineCount = b.code ? b.code.split("\n").length : 1;
-          out.push(
-            `<div class="ai-code-card" id="${id}">` +
-              `<div class="ai-code-head"><span class="ai-code-lang">${escapeAiHtml(b.language)}</span>` +
-              `<div class="ai-code-actions"><button type="button" class="ai-code-copy" data-copy-code="${id}">کپی کد</button>` +
-              `<button type="button" class="ai-code-expand" data-expand-code="${id}">باز کردن</button></div></div>` +
-              `<pre><code class="language-${escapeAiHtml(b.language.toLowerCase())}">${safeCode}</code></pre>` +
+          const block = codeBlocks[Number(marker[1])];
+          const codeId = `ai-code-${crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)}`;
+          const lineCount = block.code ? block.code.split("\n").length : 1;
+          output.push(
+            `<div class="ai-code-card" id="${codeId}">` +
+              `<div class="ai-code-head"><span class="ai-code-lang">${escapeAiHtml(block.language)}</span>` +
+              `<div class="ai-code-actions"><button type="button" class="ai-code-copy" data-copy-code="${codeId}">کپی کد</button>` +
+              `<button type="button" class="ai-code-expand" data-expand-code="${codeId}">باز کردن</button></div></div>` +
+              `<pre><code class="language-${escapeAiHtml(block.language.toLowerCase())}">${escapeAiHtml(block.code)}</code></pre>` +
               `<div class="ai-code-foot"><span>${lineCount} lines</span><span>mehrsam.codes · code</span></div></div>`
           );
           continue;
@@ -1103,88 +1146,87 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
 
         if (!line.trim()) { flushParagraph(); closeList(); continue; }
         const heading = line.match(/^(#{1,3})\s+(.+)$/);
-        if (heading) {
-          flushParagraph(); closeList();
-          const level = heading[1].length;
-          out.push(`<h${level}>${renderInlineMarkdown(heading[2])}</h${level}>`);
-          continue;
-        }
+        if (heading) { flushParagraph(); closeList(); const level = heading[1].length; output.push(`<h${level}>${renderInlineMarkdown(heading[2])}</h${level}>`); continue; }
         const bullet = line.match(/^\s*[-*]\s+(.+)$/);
         const numbered = line.match(/^\s*\d+[.)]\s+(.+)$/);
         if (bullet || numbered) {
           flushParagraph();
           const nextType = bullet ? "ul" : "ol";
-          if (listType !== nextType) { closeList(); out.push(`<${nextType}>`); listType = nextType; }
-          out.push(`<li>${renderInlineMarkdown((bullet || numbered)[1])}</li>`);
+          if (listType !== nextType) { closeList(); output.push(`<${nextType}>`); listType = nextType; }
+          output.push(`<li>${renderInlineMarkdown((bullet || numbered)[1])}</li>`);
           continue;
         }
-        const quote = line.match(/^\s*&gt;\s?(.*)$/);
-        if (quote) {
-          flushParagraph(); closeList();
-          out.push(`<blockquote>${renderInlineMarkdown(quote[1])}</blockquote>`);
-          continue;
-        }
+        const quote = line.match(/^\s*>\s?(.*)$/);
+        if (quote) { flushParagraph(); closeList(); output.push(`<blockquote>${renderInlineMarkdown(quote[1])}</blockquote>`); continue; }
         closeList();
         paragraph.push(line.trim());
       }
       flushParagraph(); closeList();
-
-      let rendered = out.join("");
-      // Keep ordinary paragraphs readable while preserving source line breaks.
-      return `<div class="ai-rich-text">${rendered}</div>`;
+      return `<div class="ai-rich-text">${output.join("")}</div>`;
     }
 
     async function copyAiText(text, button) {
       try {
-        await navigator.clipboard.writeText(text);
-        const old = button.textContent;
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const temporary = document.createElement("textarea");
+          temporary.value = text;
+          temporary.style.position = "fixed";
+          temporary.style.opacity = "0";
+          document.body.appendChild(temporary);
+          temporary.select();
+          const copied = document.execCommand("copy");
+          temporary.remove();
+          if (!copied) throw new Error("Clipboard unavailable");
+        }
+        const oldText = button.textContent;
         button.textContent = "کپی شد ✓";
-        button.classList.add("copied");
-        setTimeout(() => { button.textContent = old; button.classList.remove("copied"); }, 1500);
+        setTimeout(() => { button.textContent = oldText; }, 1300);
       } catch {
         button.textContent = "کپی ناموفق";
       }
     }
 
     function addMsgEl(kind, text) {
-      const div = document.createElement("div");
-      div.className = `msg ${kind}`;
+      const element = document.createElement("div");
+      element.className = `msg ${kind}`;
       if (kind === "bot") {
-        div.innerHTML = renderAiMarkdown(text);
+        element.innerHTML = renderAiMarkdown(text);
         const copyAll = document.createElement("button");
         copyAll.type = "button";
         copyAll.className = "ai-copy-all";
         copyAll.textContent = "کپی کل پاسخ";
         copyAll.addEventListener("click", () => copyAiText(text, copyAll));
-        div.appendChild(copyAll);
+        element.appendChild(copyAll);
       } else {
-        div.textContent = text;
+        element.textContent = text;
       }
-      aiMsgs.appendChild(div);
+      aiMsgs.appendChild(element);
       if (kind === "bot" && window.Prism) {
-        div.querySelectorAll(".ai-code-card pre code").forEach((code) => window.Prism.highlightElement(code));
+        element.querySelectorAll(".ai-code-card pre code").forEach((code) => window.Prism.highlightElement(code));
       }
       aiMsgs.scrollTop = aiMsgs.scrollHeight;
-      return div;
+      return element;
     }
 
     aiMsgs.addEventListener("click", (event) => {
       const copyButton = event.target.closest("[data-copy-code]");
       if (copyButton) {
-        const card = document.getElementById(copyButton.dataset.copyCode);
-        const code = card?.querySelector("pre code")?.textContent || "";
-        copyAiText(code, copyButton);
+        const card = copyButton.closest(".ai-code-card");
+        copyAiText(card?.querySelector("pre code")?.textContent || "", copyButton);
         return;
       }
       const expandButton = event.target.closest("[data-expand-code]");
       if (expandButton) {
-        const card = document.getElementById(expandButton.dataset.expandCode);
+        const card = expandButton.closest(".ai-code-card");
         const expanded = card?.classList.toggle("expanded");
         expandButton.textContent = expanded ? "بستن" : "باز کردن";
       }
     });
+
     function renderChat() {
-      aiMsgs.innerHTML = "";
+      aiMsgs.replaceChildren();
       if (!chatHistory.length) {
         const empty = document.createElement("div");
         empty.className = "ai-chat-empty";
@@ -1192,60 +1234,99 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
         aiMsgs.appendChild(empty);
         return;
       }
-      chatHistory.forEach((m) => addMsgEl(m.role === "user" ? "user" : "bot", m.text));
+      chatHistory.forEach((item) => addMsgEl(item.role === "user" ? "user" : "bot", item.text));
     }
-    renderChat();
 
-    async function sendAiMessage(q) {
-      const text = q.trim();
-      if (!text) return;
-      const requestSessionVersion = chatSessionVersion;
-      addMsgEl("user", text);
-      const pending = addMsgEl("bot", "در حال پردازش...");
+    async function sendAiMessage(value) {
+      const message = String(value || "").trim();
+      if (!message || chatBusy) return;
+
+      const sessionAtStart = chatSessionVersion;
+      const historyForRequest = chatHistory.slice(-8);
+      chatHistory.push({ role: "user", text: message });
+      chatHistory = chatHistory.slice(-20);
+      persistChat();
+      const empty = aiMsgs.querySelector(".ai-chat-empty");
+      empty?.remove();
+      addMsgEl("user", message);
+      const pendingBubble = addMsgEl("bot", "در حال دریافت پاسخ از MEHRSAM AI...");
+      activeChatController = new AbortController();
+      setChatBusy(true);
+
       try {
-        const reply = await askWorkerAI(text);
-        // Ignore responses belonging to a conversation that has since been cleared.
-        if (requestSessionVersion !== chatSessionVersion) {
-          pending.remove();
-          return;
+        const reply = await askWorkerAI(message, {
+          signal: activeChatController.signal,
+          history: historyForRequest
+        });
+        if (sessionAtStart !== chatSessionVersion) return;
+        pendingBubble.remove();
+        chatHistory.push({ role: "assistant", text: reply });
+        chatHistory = chatHistory.slice(-20);
+        persistChat();
+        addMsgEl("bot", reply);
+      } catch (error) {
+        if (sessionAtStart !== chatSessionVersion || error.name === "AbortError") return;
+        pendingBubble.textContent = `ارتباط با دستیار برقرار نشد: ${error.message}`;
+        pendingBubble.classList.add("chat-error");
+      } finally {
+        if (sessionAtStart === chatSessionVersion) {
+          activeChatController = null;
+          setChatBusy(false);
         }
-        pending.innerHTML = renderAiMarkdown(reply);
-        const copyAll = document.createElement("button");
-        copyAll.type = "button";
-        copyAll.className = "ai-copy-all";
-        copyAll.textContent = "کپی کل پاسخ";
-        copyAll.addEventListener("click", () => copyAiText(reply, copyAll));
-        pending.appendChild(copyAll);
-        if (window.Prism) pending.querySelectorAll(".ai-code-card pre code").forEach((code) => window.Prism.highlightElement(code));
-        chatHistory.push({ role: "user", text }, { role: "assistant", text: reply });
-        if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
-        localStorage.setItem("mc_ai_history", JSON.stringify(chatHistory));
-      } catch (err) {
-        if (requestSessionVersion !== chatSessionVersion) {
-          pending.remove();
-          return;
-        }
-        pending.textContent = `خطا در ارتباط با Worker: ${err.message}`;
       }
     }
-    document.getElementById("ai-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("ai-input");
-      const val = inp.value;
-      inp.value = "";
-      sendAiMessage(val);
-    });
-    document.querySelectorAll(".ai-quick").forEach((b) => b.addEventListener("click", () => sendAiMessage(b.dataset.q)));
-    document.getElementById("ai-clear-chat").addEventListener("click", () => {
-      chatSessionVersion++;
-      chatHistory = [];
-      try {
-        localStorage.removeItem("mc_ai_history");
-      } catch (err) {
-        console.warn("Could not clear saved chat history:", err);
+
+    async function askWorkerAI(promptText, options = {}) {
+      const response = await fetch(AI_WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: promptText,
+          history: Array.isArray(options.history) ? options.history : chatHistory.slice(-8)
+        }),
+        signal: options.signal
+      });
+      const raw = await response.text();
+      let data;
+      try { data = raw ? JSON.parse(raw) : {}; }
+      catch { throw new Error(`پاسخ Worker معتبر نیست (HTTP ${response.status}).`); }
+      if (!response.ok || data.success === false) {
+        throw new Error(data.error || `درخواست ناموفق بود (HTTP ${response.status}).`);
       }
-      renderChat();
+      if (typeof data.reply !== "string" || !data.reply.trim()) {
+        throw new Error("پاسخ خالی از Worker دریافت شد.");
+      }
+      return data.reply.trim();
+    }
+
+    aiForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const value = aiInput.value;
+      if (!value.trim()) return;
+      aiInput.value = "";
+      sendAiMessage(value);
+      aiInput.focus();
     });
+
+    document.querySelectorAll(".ai-quick").forEach((button) => {
+      button.addEventListener("click", () => sendAiMessage(button.dataset.q));
+    });
+
+    clearChatButton.addEventListener("click", () => {
+      chatSessionVersion++;
+      activeChatController?.abort();
+      activeChatController = null;
+      chatHistory = [];
+      try { localStorage.removeItem("mc_ai_history"); } catch (error) { console.warn("Chat history could not be removed:", error); }
+      aiMsgs.replaceChildren();
+      const empty = document.createElement("div");
+      empty.className = "ai-chat-empty";
+      empty.textContent = "تاریخچه گفتگو پاک شد. می‌توانی گفتگوی تازه‌ای شروع کنی.";
+      aiMsgs.appendChild(empty);
+      setChatBusy(false);
+    });
+
+    renderChat();
 
     // Command Palette
     const palette = document.getElementById("cmd-palette");
