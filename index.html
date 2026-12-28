@@ -13,7 +13,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-  <script src="./templates.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
@@ -1102,16 +1101,42 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
     }
 
     function renderAiMarkdown(source) {
-      const text = String(source || "").replace(/\r\n?/g, "\n");
+      const lines = String(source || "").replace(/\r\n?/g, "\n").split("\n");
       const codeBlocks = [];
-      const plain = text.replace(/```([^\n`]*)\n([\s\S]*?)```/g, (_, language, code) => {
-        const index = codeBlocks.length;
-        codeBlocks.push({
-          language: (language || "code").trim().split(/\s+/)[0] || "code",
-          code: code.replace(/\n$/, "")
-        });
-        return `\n@@AI_CODE_BLOCK_${index}@@\n`;
-      });
+      const plainLines = [];
+      let fence = null;
+      let fenceCode = [];
+
+      // Accept Markdown fences using backticks or tildes, with optional language
+      // labels and even responses whose closing fence is missing.
+      for (const line of lines) {
+        const match = line.match(/^\s{0,3}(`{3,}|~{3,})\s*([^\s`]*)?.*$/);
+        if (!fence && match) {
+          fence = { marker: match[1][0], length: match[1].length, language: (match[2] || "text").trim() || "text" };
+          fenceCode = [];
+          continue;
+        }
+        if (fence) {
+          const close = line.match(/^\s{0,3}(`{3,}|~{3,})\s*$/);
+          if (close && close[1][0] === fence.marker && close[1].length >= fence.length) {
+            codeBlocks.push({ language: fence.language, code: fenceCode.join("\n").replace(/\n$/, "") });
+            plainLines.push(`@@AI_CODE_BLOCK_${codeBlocks.length - 1}@@`);
+            fence = null;
+            fenceCode = [];
+          } else {
+            fenceCode.push(line);
+          }
+          continue;
+        }
+        plainLines.push(line);
+      }
+
+      // A model occasionally forgets the closing fence. Preserve the code
+      // instead of rendering the entire remainder as ordinary prose.
+      if (fence) {
+        codeBlocks.push({ language: fence.language, code: fenceCode.join("\n").replace(/\n$/, "") });
+        plainLines.push(`@@AI_CODE_BLOCK_${codeBlocks.length - 1}@@`);
+      }
 
       const output = [];
       let paragraph = [];
@@ -1126,11 +1151,14 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
         if (listType) { output.push(`</${listType}>`); listType = null; }
       };
 
-      for (const line of plain.split("\n")) {
+      for (const line of plainLines) {
         const marker = line.match(/^@@AI_CODE_BLOCK_(\d+)@@$/);
         if (marker) {
           flushParagraph(); closeList();
           const block = codeBlocks[Number(marker[1])];
+          const rawLanguage = (block.language || "text").toLowerCase();
+          const aliases = { golang: "go", py: "python", js: "javascript", ts: "typescript", sh: "bash", shell: "bash", html: "markup", xml: "markup", txt: "text" };
+          const language = aliases[rawLanguage] || rawLanguage;
           const codeId = `ai-code-${crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)}`;
           const lineCount = block.code ? block.code.split("\n").length : 1;
           output.push(
@@ -1138,7 +1166,7 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
               `<div class="ai-code-head"><span class="ai-code-lang">${escapeAiHtml(block.language)}</span>` +
               `<div class="ai-code-actions"><button type="button" class="ai-code-copy" data-copy-code="${codeId}">کپی کد</button>` +
               `<button type="button" class="ai-code-expand" data-expand-code="${codeId}">باز کردن</button></div></div>` +
-              `<pre><code class="language-${escapeAiHtml(block.language.toLowerCase())}">${escapeAiHtml(block.code)}</code></pre>` +
+              `<pre><code class="language-${escapeAiHtml(language)}">${escapeAiHtml(block.code)}</code></pre>` +
               `<div class="ai-code-foot"><span>${lineCount} lines</span><span>mehrsam.codes · code</span></div></div>`
           );
           continue;
