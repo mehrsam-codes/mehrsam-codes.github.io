@@ -14,6 +14,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
   <script src="./templates.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-go.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
 
   <style>
     :root {
@@ -265,6 +272,31 @@
       min-height: 260px; max-height: 420px; font-size: 0.9rem;
     }
     .msg { padding: 0.78rem 1rem; border-radius: 15px; max-width: 88%; white-space: pre-wrap; line-height: 1.75; }
+    /* AI response renderer: readable Markdown + copyable code blocks */
+    .msg.bot { white-space: normal; overflow-wrap: anywhere; }
+    .msg.bot .ai-rich-text { direction: rtl; text-align: right; }
+    .msg.bot .ai-rich-text p { margin: 0.35rem 0 0.75rem; }
+    .msg.bot .ai-rich-text h1, .msg.bot .ai-rich-text h2, .msg.bot .ai-rich-text h3 { margin: 0.8rem 0 0.45rem; line-height: 1.45; }
+    .msg.bot .ai-rich-text ul, .msg.bot .ai-rich-text ol { margin: 0.4rem 1.2rem 0.7rem 0; padding: 0; }
+    .msg.bot .ai-rich-text li { margin: 0.2rem 0; }
+    .msg.bot .ai-rich-text blockquote { margin: 0.6rem 0; padding: 0.45rem 0.8rem; border-right: 3px solid var(--accent); background: rgba(148,163,184,.08); border-radius: 8px; }
+    .msg.bot .ai-rich-text a { color: var(--accent); text-decoration: underline; }
+    .msg.bot .ai-rich-text code.ai-inline-code { direction: ltr; unicode-bidi: isolate; display: inline-block; padding: .08rem .35rem; border-radius: 5px; background: rgba(0,0,0,.22); font-family: var(--font-mono); font-size: .88em; }
+    .ai-code-card { direction: ltr; text-align: left; margin: .75rem 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--code-bg); box-shadow: 0 8px 22px rgba(0,0,0,.16); }
+    .ai-code-head { display:flex; justify-content:space-between; align-items:center; gap:.6rem; padding:.5rem .7rem; background:rgba(148,163,184,.09); border-bottom:1px solid var(--border); }
+    .ai-code-lang { color:var(--accent); font:700 .72rem var(--font-mono); text-transform:uppercase; letter-spacing:.04em; }
+    .ai-code-actions { display:flex; gap:.35rem; }
+    .ai-code-copy, .ai-code-expand { border:1px solid var(--border); border-radius:7px; padding:.28rem .55rem; background:var(--surface); color:var(--text); cursor:pointer; font: .72rem var(--font-mono); }
+    .ai-code-copy:hover, .ai-code-expand:hover { border-color:var(--accent); color:var(--accent); }
+    .ai-code-card pre { margin:0; padding:.85rem 1rem; overflow:auto; max-height:360px; color:var(--text); font: .82rem/1.7 var(--font-mono); tab-size:2; }
+    .ai-code-card pre code { white-space:pre; }
+    .ai-code-card.expanded pre { max-height:none; }
+    .ai-code-card .ai-code-foot { display:flex; justify-content:space-between; padding:.35rem .75rem; border-top:1px solid var(--border); color:var(--muted); font:.68rem var(--font-mono); }
+    .ai-copy-all { margin-top:.45rem; border:1px solid var(--border); border-radius:8px; padding:.3rem .6rem; color:var(--muted); background:transparent; cursor:pointer; font: .72rem var(--font-mono); }
+    .ai-copy-all:hover { color:var(--accent); border-color:var(--accent); }
+    .ai-copy-feedback { color:var(--ok); font-size:.7rem; margin-inline-start:.4rem; }
+    @media (max-width:600px) { .ai-code-card pre { max-height:280px; font-size:.76rem; } .msg { max-width:96%; } }
+
     .msg.user { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #050811; align-self: flex-start; font-weight: 600; }
     .msg.bot  { background: rgba(148,163,184,0.14); color: var(--text); align-self: flex-end; border: 1px solid var(--border); }
     .ai-form { display: flex; border-top: 1px solid var(--border); }
@@ -302,6 +334,7 @@
 
     @media (max-width: 980px) { .hero-grid, .arena, .sim-grid { grid-template-columns: 1fr; } nav ul { display: none; } }
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
 </head>
 <body>
   <div id="scroll-progress"></div>
@@ -989,15 +1022,154 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
 
     // AI Chat
     const aiMsgs = document.getElementById("ai-msgs");
-    let chatHistory = JSON.parse(localStorage.getItem("mc_ai_history") || "[]");
+    let chatHistory = [];
+    try {
+      const stored = JSON.parse(localStorage.getItem("mc_ai_history") || "[]");
+      chatHistory = Array.isArray(stored) ? stored.filter((m) =>
+        m && (m.role === "user" || m.role === "assistant") && typeof m.text === "string"
+      ).slice(-20) : [];
+    } catch { chatHistory = []; }
+
+    function escapeAiHtml(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      })[ch]);
+    }
+
+    function renderInlineMarkdown(value) {
+      let safe = escapeAiHtml(value);
+      safe = safe.replace(/`([^`\n]+)`/g, '<code class="ai-inline-code">$1</code>');
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+      safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      return safe;
+    }
+
+    function renderAiMarkdown(source) {
+      const text = String(source || "").replace(/\r\n?/g, "\n");
+      const blocks = [];
+      const withoutFences = text.replace(/```([^\n`]*)\n([\s\S]*?)```/g, (_, language, code) => {
+        const index = blocks.length;
+        blocks.push({ language: (language || "code").trim().split(/\s+/)[0] || "code", code: code.replace(/\n$/, "") });
+        return `\n@@AI_CODE_BLOCK_${index}@@\n`;
+      });
+
+      const lines = withoutFences.split("\n");
+      const out = [];
+      let paragraph = [];
+      let listType = null;
+      const flushParagraph = () => {
+        if (paragraph.length) {
+          out.push(`<p>${renderInlineMarkdown(paragraph.join(" "))}</p>`);
+          paragraph = [];
+        }
+      };
+      const closeList = () => {
+        if (listType) { out.push(`</${listType}>`); listType = null; }
+      };
+
+      for (const line of lines) {
+        const marker = line.match(/^@@AI_CODE_BLOCK_(\d+)@@$/);
+        if (marker) {
+          flushParagraph(); closeList();
+          const b = blocks[Number(marker[1])];
+          const safeCode = escapeAiHtml(b.code);
+          const id = `ai-code-${Math.random().toString(36).slice(2, 10)}`;
+          const lineCount = b.code ? b.code.split("\n").length : 1;
+          out.push(
+            `<div class="ai-code-card" id="${id}">` +
+              `<div class="ai-code-head"><span class="ai-code-lang">${escapeAiHtml(b.language)}</span>` +
+              `<div class="ai-code-actions"><button type="button" class="ai-code-copy" data-copy-code="${id}">کپی کد</button>` +
+              `<button type="button" class="ai-code-expand" data-expand-code="${id}">باز کردن</button></div></div>` +
+              `<pre><code class="language-${escapeAiHtml(b.language.toLowerCase())}">${safeCode}</code></pre>` +
+              `<div class="ai-code-foot"><span>${lineCount} lines</span><span>mehrsam.codes · code</span></div></div>`
+          );
+          continue;
+        }
+
+        if (!line.trim()) { flushParagraph(); closeList(); continue; }
+        const heading = line.match(/^(#{1,3})\s+(.+)$/);
+        if (heading) {
+          flushParagraph(); closeList();
+          const level = heading[1].length;
+          out.push(`<h${level}>${renderInlineMarkdown(heading[2])}</h${level}>`);
+          continue;
+        }
+        const bullet = line.match(/^\s*[-*]\s+(.+)$/);
+        const numbered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+        if (bullet || numbered) {
+          flushParagraph();
+          const nextType = bullet ? "ul" : "ol";
+          if (listType !== nextType) { closeList(); out.push(`<${nextType}>`); listType = nextType; }
+          out.push(`<li>${renderInlineMarkdown((bullet || numbered)[1])}</li>`);
+          continue;
+        }
+        const quote = line.match(/^\s*&gt;\s?(.*)$/);
+        if (quote) {
+          flushParagraph(); closeList();
+          out.push(`<blockquote>${renderInlineMarkdown(quote[1])}</blockquote>`);
+          continue;
+        }
+        closeList();
+        paragraph.push(line.trim());
+      }
+      flushParagraph(); closeList();
+
+      let rendered = out.join("");
+      // Keep ordinary paragraphs readable while preserving source line breaks.
+      return `<div class="ai-rich-text">${rendered}</div>`;
+    }
+
+    async function copyAiText(text, button) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = button.textContent;
+        button.textContent = "کپی شد ✓";
+        button.classList.add("copied");
+        setTimeout(() => { button.textContent = old; button.classList.remove("copied"); }, 1500);
+      } catch {
+        button.textContent = "کپی ناموفق";
+      }
+    }
+
     function addMsgEl(kind, text) {
       const div = document.createElement("div");
       div.className = `msg ${kind}`;
-      div.textContent = text;
+      if (kind === "bot") {
+        div.innerHTML = renderAiMarkdown(text);
+        const copyAll = document.createElement("button");
+        copyAll.type = "button";
+        copyAll.className = "ai-copy-all";
+        copyAll.textContent = "کپی کل پاسخ";
+        copyAll.addEventListener("click", () => copyAiText(text, copyAll));
+        div.appendChild(copyAll);
+      } else {
+        div.textContent = text;
+      }
       aiMsgs.appendChild(div);
+      if (kind === "bot" && window.Prism) {
+        div.querySelectorAll(".ai-code-card pre code").forEach((code) => window.Prism.highlightElement(code));
+      }
       aiMsgs.scrollTop = aiMsgs.scrollHeight;
       return div;
     }
+
+    aiMsgs.addEventListener("click", (event) => {
+      const copyButton = event.target.closest("[data-copy-code]");
+      if (copyButton) {
+        const card = document.getElementById(copyButton.dataset.copyCode);
+        const code = card?.querySelector("pre code")?.textContent || "";
+        copyAiText(code, copyButton);
+        return;
+      }
+      const expandButton = event.target.closest("[data-expand-code]");
+      if (expandButton) {
+        const card = document.getElementById(expandButton.dataset.expandCode);
+        const expanded = card?.classList.toggle("expanded");
+        expandButton.textContent = expanded ? "بستن" : "باز کردن";
+      }
+    });
     function renderChat() {
       aiMsgs.innerHTML = "";
       if (!chatHistory.length) {
@@ -1015,7 +1187,14 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
       const pending = addMsgEl("bot", "در حال پردازش...");
       try {
         const reply = await askWorkerAI(text);
-        pending.textContent = reply;
+        pending.innerHTML = renderAiMarkdown(reply);
+        const copyAll = document.createElement("button");
+        copyAll.type = "button";
+        copyAll.className = "ai-copy-all";
+        copyAll.textContent = "کپی کل پاسخ";
+        copyAll.addEventListener("click", () => copyAiText(reply, copyAll));
+        pending.appendChild(copyAll);
+        if (window.Prism) pending.querySelectorAll(".ai-code-card pre code").forEach((code) => window.Prism.highlightElement(code));
         chatHistory.push({ role: "user", text }, { role: "assistant", text: reply });
         if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
         localStorage.setItem("mc_ai_history", JSON.stringify(chatHistory));
