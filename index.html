@@ -333,6 +333,17 @@
     .reveal.show { opacity: 1; transform: none; }
 
     @media (max-width: 980px) { .hero-grid, .arena, .sim-grid { grid-template-columns: 1fr; } nav ul { display: none; } }
+    .ai-chat-empty {
+      margin: 18px auto;
+      padding: 14px 18px;
+      max-width: 520px;
+      text-align: center;
+      color: var(--muted, #94a3b8);
+      font-size: 13px;
+      border: 1px dashed var(--border, rgba(148,163,184,.25));
+      border-radius: 14px;
+      background: rgba(148,163,184,.04);
+    }
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
 </head>
@@ -1023,6 +1034,8 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
     // AI Chat
     const aiMsgs = document.getElementById("ai-msgs");
     let chatHistory = [];
+    // Incremented whenever the user clears the chat so stale AI replies cannot restore it.
+    let chatSessionVersion = 0;
     try {
       const stored = JSON.parse(localStorage.getItem("mc_ai_history") || "[]");
       chatHistory = Array.isArray(stored) ? stored.filter((m) =>
@@ -1173,7 +1186,10 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
     function renderChat() {
       aiMsgs.innerHTML = "";
       if (!chatHistory.length) {
-        addMsgEl("bot", `مدل هوش مصنوعی مهرسام آماده است.\nسلام کاربر! اسمت چیه و به چه حوزه‌ای علاقه داری؟ می‌توانیم با هم همکاری کنیم.\nتماس: ${CONTACT_URL}\nتلفن: ${PHONE_NUMBER}`);
+        const empty = document.createElement("div");
+        empty.className = "ai-chat-empty";
+        empty.textContent = "گفتگو خالی است؛ پیام جدیدت را بنویس.";
+        aiMsgs.appendChild(empty);
         return;
       }
       chatHistory.forEach((m) => addMsgEl(m.role === "user" ? "user" : "bot", m.text));
@@ -1183,10 +1199,16 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
     async function sendAiMessage(q) {
       const text = q.trim();
       if (!text) return;
+      const requestSessionVersion = chatSessionVersion;
       addMsgEl("user", text);
       const pending = addMsgEl("bot", "در حال پردازش...");
       try {
         const reply = await askWorkerAI(text);
+        // Ignore responses belonging to a conversation that has since been cleared.
+        if (requestSessionVersion !== chatSessionVersion) {
+          pending.remove();
+          return;
+        }
         pending.innerHTML = renderAiMarkdown(reply);
         const copyAll = document.createElement("button");
         copyAll.type = "button";
@@ -1199,6 +1221,10 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
         if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
         localStorage.setItem("mc_ai_history", JSON.stringify(chatHistory));
       } catch (err) {
+        if (requestSessionVersion !== chatSessionVersion) {
+          pending.remove();
+          return;
+        }
         pending.textContent = `خطا در ارتباط با Worker: ${err.message}`;
       }
     }
@@ -1211,8 +1237,13 @@ next_stack: [RabbitMQ, Kafka, FastAPI, Go]</pre>
     });
     document.querySelectorAll(".ai-quick").forEach((b) => b.addEventListener("click", () => sendAiMessage(b.dataset.q)));
     document.getElementById("ai-clear-chat").addEventListener("click", () => {
+      chatSessionVersion++;
       chatHistory = [];
-      localStorage.removeItem("mc_ai_history");
+      try {
+        localStorage.removeItem("mc_ai_history");
+      } catch (err) {
+        console.warn("Could not clear saved chat history:", err);
+      }
       renderChat();
     });
 
